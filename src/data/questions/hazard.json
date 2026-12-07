@@ -1,0 +1,497 @@
+[
+  {
+    "id": "scene-0001",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "交差点で右折するため、交差点の中心付近で止まっています。対向車線のトラックが止まって、道を譲ってくれています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{交差点|こうさてん}で{右折|うせつ}するため、{交差点|こうさてん}の{中心|ちゅうしん}{付近|ふきん}で{止|と}まっています。{対向車線|たいこうしゃせん}のトラックが{止|と}まって、{道|みち}を{譲|ゆず}ってくれています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You have stopped near the centre of an intersection to turn right. A truck in the oncoming lane has stopped and is letting you go. What should you watch out for?",
+    "image": "scenes/0001.svg",
+    "statements": [
+      {
+        "text": "トラックが道を譲ってくれたので、すぐに右折する。",
+        "reading": "トラックが{道|みち}を{譲|ゆず}ってくれたので、すぐに{右折|うせつ}する。",
+        "textEn": "The truck is letting you go, so you turn right at once.",
+        "answer": false
+      },
+      {
+        "text": "トラックの陰から二輪車が直進してくるかもしれないので、トラックの横の安全を確かめてから右折する。",
+        "reading": "トラックの{陰|かげ}から{二輪車|にりんしゃ}が{直進|ちょくしん}してくるかもしれないので、トラックの{横|よこ}の{安全|あんぜん}を{確|たし}かめてから{右折|うせつ}する。",
+        "textEn": "A motorcycle may come straight through from behind the truck, so you make sure it is safe beside the truck before turning right.",
+        "answer": true
+      },
+      {
+        "text": "先に交差点に入っている右折車が優先なので、二輪車が直進してきても先に右折する。",
+        "reading": "{先|さき}に{交差点|こうさてん}に{入|はい}っている{右折車|うせつしゃ}が{優先|ゆうせん}なので、{二輪車|にりんしゃ}が{直進|ちょくしん}してきても{先|さき}に{右折|うせつ}する。",
+        "textEn": "A right-turning car that entered the intersection first has priority, so you turn first even if a motorcycle is coming straight through.",
+        "answer": false
+      }
+    ],
+    "explanation": "右折するときは、対向車線を直進してくる二輪車が見えにくくなることがあるので、十分注意します。トラックが道を譲ってくれても、その陰から二輪車が直進してくるかもしれないので、安全を確かめてから右折します。右折する車は、先に交差点に入っていても、直進する車の進行を妨げてはいけません。",
+    "explanationEn": "When turning right, motorcycles going straight in the oncoming lane can be hard to see, so take great care. Even though the truck is letting you go, a motorcycle may come straight through from behind it, so check that it is safe before turning. A right-turning vehicle must not obstruct vehicles going straight, even if it entered the intersection first.",
+    "source": "教則 第5章 第7節 1(1)・2(5)",
+    "verified": false
+  },
+  {
+    "id": "scene-0002",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "時速30キロメートルで進行しています。前方の停留所に路線バスが止まっていて、右の方向指示器を出しています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{時速|じそく}30キロメートルで{進行|しんこう}しています。{前方|ぜんぽう}の{停留所|ていりゅうじょ}に{路線|ろせん}バスが{止|と}まっていて、{右|みぎ}の{方向指示器|ほうこうしじき}を{出|だ}しています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 30 km/h. A route bus is stopped at the bus stop ahead with its right turn signal on. What should you watch out for?",
+    "image": "scenes/0002.svg",
+    "statements": [
+      {
+        "text": "バスが発進の合図をしているので、その発進を妨げないよう、速度を落としてバスを先に発進させる。",
+        "reading": "バスが{発進|はっしん}の{合図|あいず}をしているので、その{発進|はっしん}を{妨|さまた}げないよう、{速度|そくど}を{落|お}としてバスを{先|さき}に{発進|はっしん}させる。",
+        "textEn": "The bus is signalling that it is pulling out, so you slow down and let it go first so as not to obstruct it.",
+        "answer": true
+      },
+      {
+        "text": "バスが動き出す前に、加速してバスの横を通り過ぎる。",
+        "reading": "バスが{動|うご}き{出|だ}す{前|まえ}に、{加速|かそく}してバスの{横|よこ}を{通|とお}り{過|す}ぎる。",
+        "textEn": "You speed up and get past the bus before it starts moving.",
+        "answer": false
+      },
+      {
+        "text": "バスを降りた人が、バスの前から道路を横断してくるかもしれないので注意する。",
+        "reading": "バスを{降|お}りた{人|ひと}が、バスの{前|まえ}から{道路|どうろ}を{横断|おうだん}してくるかもしれないので{注意|ちゅうい}する。",
+        "textEn": "Someone who has got off the bus may cross the road from in front of it, so you watch out for that.",
+        "answer": true
+      }
+    ],
+    "explanation": "停留所で止まっている路線バスが方向指示器などで発進の合図をしたときは、急ブレーキや急ハンドルで避けなければならない場合を除き、その発進を妨げてはいけません。また、止まっている車のそばを通るときは、車の陰から人が飛び出してくることがあるので注意します。加速してバスの横を通り過ぎようとするのは危険です。",
+    "explanationEn": "When a route bus stopped at a bus stop signals with its indicator that it is pulling out, you must not obstruct it, unless you would have to brake or swerve suddenly to avoid it. When passing a stopped vehicle, people may dash out from behind it, so take care. Speeding up to get past the bus is dangerous.",
+    "source": "教則 第5章 第2節 6(1)・第3節 1(5)",
+    "verified": false
+  },
+  {
+    "id": "scene-0003",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "時速30キロメートルで進行しています。前方の左側に車が止まっていて、対向車が近づいてきています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{時速|じそく}30キロメートルで{進行|しんこう}しています。{前方|ぜんぽう}の{左側|ひだりがわ}に{車|くるま}が{止|と}まっていて、{対向車|たいこうしゃ}が{近|ちか}づいてきています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 30 km/h. A car is stopped on the left ahead, and an oncoming car is approaching. What should you watch out for?",
+    "image": "scenes/0003.svg",
+    "statements": [
+      {
+        "text": "対向車より先に止まっている車の横を通過するため、加速して進行する。",
+        "reading": "{対向車|たいこうしゃ}より{先|さき}に{止|と}まっている{車|くるま}の{横|よこ}を{通過|つうか}するため、{加速|かそく}して{進行|しんこう}する。",
+        "textEn": "You speed up so as to get past the stopped car before the oncoming car arrives.",
+        "answer": false
+      },
+      {
+        "text": "止まっている車の手前で一時停止か減速をして、対向車を先に通過させる。",
+        "reading": "{止|と}まっている{車|くるま}の{手前|てまえ}で{一時停止|いちじていし}か{減速|げんそく}をして、{対向車|たいこうしゃ}を{先|さき}に{通過|つうか}させる。",
+        "textEn": "You stop or slow down before reaching the stopped car and let the oncoming car pass first.",
+        "answer": true
+      },
+      {
+        "text": "止まっている車のドアが急に開いたり、車の陰から人が出てきたりするかもしれないので、注意して通過する。",
+        "reading": "{止|と}まっている{車|くるま}のドアが{急|きゅう}に{開|ひら}いたり、{車|くるま}の{陰|かげ}から{人|ひと}が{出|で}てきたりするかもしれないので、{注意|ちゅうい}して{通過|つうか}する。",
+        "textEn": "The stopped car's door may open suddenly, or someone may come out from behind it, so you pass it carefully.",
+        "answer": true
+      }
+    ],
+    "explanation": "進路の前方に障害物があるときは、あらかじめ一時停止か減速をして、反対方向からの車に道を譲ります。止まっている車のそばを通るときは、急にドアが開いたり、車の陰から人が飛び出したりすることがあるので注意します。",
+    "explanationEn": "When there is an obstacle ahead in your path, stop or slow down beforehand and give way to vehicles coming from the opposite direction. When passing a stopped car, a door may suddenly open or someone may dash out from behind it, so take care.",
+    "source": "教則 第5章 第6節 5(2)・第3節 1(5)",
+    "verified": false
+  },
+  {
+    "id": "scene-0004",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "片側2車線の道路の左側の車線を、時速40キロメートルで進行しています。右側の車線の車が、横断歩道の手前で止まっています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{片側|かたがわ}2{車線|しゃせん}の{道路|どうろ}の{左側|ひだりがわ}の{車線|しゃせん}を、{時速|じそく}40キロメートルで{進行|しんこう}しています。{右側|みぎがわ}の{車線|しゃせん}の{車|くるま}が、{横断歩道|おうだんほどう}の{手前|てまえ}で{止|と}まっています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 40 km/h in the left lane of a road with two lanes in each direction. A car in the right lane has stopped before a crosswalk. What should you watch out for?",
+    "image": "scenes/0004.svg",
+    "statements": [
+      {
+        "text": "横断する人がいないことが明らかではないので、横断歩道の手前で停止できるように速度を落とす。",
+        "reading": "{横断|おうだん}する{人|ひと}がいないことが{明|あき}らかではないので、{横断歩道|おうだんほどう}の{手前|てまえ}で{停止|ていし}できるように{速度|そくど}を{落|お}とす。",
+        "textEn": "It is not clear that nobody is crossing, so you slow down so that you can stop before the crosswalk.",
+        "answer": true
+      },
+      {
+        "text": "止まっている車の前を歩行者が横断しているかもしれないので、その車の横を通って前方に出る前に一時停止する。",
+        "reading": "{止|と}まっている{車|くるま}の{前|まえ}を{歩行者|ほこうしゃ}が{横断|おうだん}しているかもしれないので、その{車|くるま}の{横|よこ}を{通|とお}って{前方|ぜんぽう}に{出|で}る{前|まえ}に{一時停止|いちじていし}する。",
+        "textEn": "A pedestrian may be crossing in front of the stopped car, so you stop before passing beside it and moving ahead of it.",
+        "answer": true
+      },
+      {
+        "text": "自分の車線の前方には歩行者が見えないので、そのままの速度で横断歩道を通過する。",
+        "reading": "{自分|じぶん}の{車線|しゃせん}の{前方|ぜんぽう}には{歩行者|ほこうしゃ}が{見|み}えないので、そのままの{速度|そくど}で{横断歩道|おうだんほどう}を{通過|つうか}する。",
+        "textEn": "You cannot see any pedestrians ahead in your own lane, so you go over the crosswalk at the same speed.",
+        "answer": false
+      }
+    ],
+    "explanation": "横断歩道に近づいたときは、横断する人がいないことが明らかな場合のほかは、その手前で停止できるように速度を落とさなければなりません。横断歩道の手前で止まっている車があるときは、そのそばを通って前方に出る前に一時停止をしなければなりません。止まっている車の陰で、歩行者が横断しているかもしれません。",
+    "explanationEn": "When approaching a crosswalk, unless it is clear that nobody is crossing, you must slow down so that you can stop before it. When a vehicle is stopped at or just before a crosswalk, you must stop before passing beside it and moving ahead. A pedestrian may be crossing out of sight in front of the stopped car.",
+    "source": "教則 第5章 第3節 2(2)(3)",
+    "verified": false
+  },
+  {
+    "id": "scene-0005",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "中央線のない住宅街の道路を、時速30キロメートルで進行しています。左側の公園からボールが転がり出てきました。どのようなことに注意して運転しますか。",
+    "sceneReading": "{中央線|ちゅうおうせん}のない{住宅街|じゅうたくがい}の{道路|どうろ}を、{時速|じそく}30キロメートルで{進行|しんこう}しています。{左側|ひだりがわ}の{公園|こうえん}からボールが{転|ころ}がり{出|で}てきました。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 30 km/h on a residential road with no centre line. A ball has rolled out of the park on the left. What should you watch out for?",
+    "image": "scenes/0005.svg",
+    "statements": [
+      {
+        "text": "ボールを追って子どもが飛び出してくるかもしれないので、すぐに止まれるように速度を落とす。",
+        "reading": "ボールを{追|お}って{子|こ}どもが{飛|と}び{出|だ}してくるかもしれないので、すぐに{止|と}まれるように{速度|そくど}を{落|お}とす。",
+        "textEn": "A child may run out after the ball, so you slow down so that you can stop at once.",
+        "answer": true
+      },
+      {
+        "text": "中央線のない道路の最高速度である時速30キロメートルを超えていないので、そのままの速度で進行する。",
+        "reading": "{中央線|ちゅうおうせん}のない{道路|どうろ}の{最高速度|さいこうそくど}である{時速|じそく}30キロメートルを{超|こ}えていないので、そのままの{速度|そくど}で{進行|しんこう}する。",
+        "textEn": "You are not exceeding 30 km/h, the maximum speed on a road with no centre line, so you carry on at the same speed.",
+        "answer": false
+      },
+      {
+        "text": "警音器を鳴らして子どもに車の接近を知らせ、そのままの速度で進行する。",
+        "reading": "{警音器|けいおんき}を{鳴|な}らして{子|こ}どもに{車|くるま}の{接近|せっきん}を{知|し}らせ、そのままの{速度|そくど}で{進行|しんこう}する。",
+        "textEn": "You sound the horn to warn the child that a car is coming and carry on at the same speed.",
+        "answer": false
+      }
+    ],
+    "explanation": "子どもは興味をひくものに夢中になり、突然道路に飛び出すことがあるので、すぐに止まれる速度に落とします。決められた最高速度の範囲内であっても、特に生活道路では歩行者が優先という意識を持って、安全な速度で走ります。警音器は、危険を避けるためやむを得ない場合などのほかは鳴らしてはいけません。",
+    "explanationEn": "Children absorbed in something that catches their interest may suddenly run into the road, so slow to a speed at which you can stop at once. Even within the speed limit, drive at a safe speed, keeping in mind — especially on residential roads — that pedestrians come first. The horn must not be sounded except where required or when unavoidable to avoid danger.",
+    "source": "教則 第5章 第3節 4(1)・第4節 1(1)(3)・第5節 1(5)",
+    "verified": false
+  },
+  {
+    "id": "scene-0006",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "交差点を左折するため、速度を落として左の方向指示器を出しています。左後方から自転車が来ています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{交差点|こうさてん}を{左折|させつ}するため、{速度|そくど}を{落|お}として{左|ひだり}の{方向指示器|ほうこうしじき}を{出|だ}しています。{左後方|ひだりこうほう}から{自転車|じてんしゃ}が{来|き}ています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You have slowed down with your left turn signal on to turn left at an intersection. A bicycle is coming up on your left rear. What should you watch out for?",
+    "image": "scenes/0006.svg",
+    "statements": [
+      {
+        "text": "自転車は方向指示器を見て止まってくれるはずなので、そのまま左折する。",
+        "reading": "{自転車|じてんしゃ}は{方向指示器|ほうこうしじき}を{見|み}て{止|と}まってくれるはずなので、そのまま{左折|させつ}する。",
+        "textEn": "The cyclist will surely see your turn signal and stop, so you turn left as you are.",
+        "answer": false
+      },
+      {
+        "text": "自転車を巻き込むおそれがあるので、自転車を先に行かせてから左折する。",
+        "reading": "{自転車|じてんしゃ}を{巻|ま}き{込|こ}むおそれがあるので、{自転車|じてんしゃ}を{先|さき}に{行|い}かせてから{左折|させつ}する。",
+        "textEn": "You could catch the bicycle as you turn, so you let it go ahead before turning left.",
+        "answer": true
+      },
+      {
+        "text": "左折先の横断歩道を歩行者が渡ろうとしているので、横断歩道の手前で一時停止して道を譲る。",
+        "reading": "{左折先|させつさき}の{横断歩道|おうだんほどう}を{歩行者|ほこうしゃ}が{渡|わた}ろうとしているので、{横断歩道|おうだんほどう}の{手前|てまえ}で{一時停止|いちじていし}して{道|みち}を{譲|ゆず}る。",
+        "textEn": "A pedestrian is about to cross at the crosswalk on the road you are turning into, so you stop before the crosswalk and give way.",
+        "answer": true
+      }
+    ],
+    "explanation": "交差点を通行するときは、左側を通行している自転車の巻き込みに十分注意し、自転車の運転者が自動車の存在に気付いているかどうかを確かめながら通行します。自転車が止まってくれると考えて左折するのは危険です。歩行者が横断歩道を横断しようとしているときは、その手前で一時停止をして道を譲らなければなりません。",
+    "explanationEn": "When going through an intersection, take great care not to catch bicycles travelling on your left, and check whether the cyclist has noticed your car. Turning on the assumption that the cyclist will stop is dangerous. When a pedestrian is about to cross at a crosswalk, you must stop before it and give way.",
+    "source": "教則 第5章 第3節 7(5)・2(2), 第7節 1(3)",
+    "verified": false
+  },
+  {
+    "id": "scene-0007",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "雨の降る夜、信号機のない交差点の手前を進行しています。対向車が近づいてきています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{雨|あめ}の{降|ふ}る{夜|よる}、{信号機|しんごうき}のない{交差点|こうさてん}の{手前|てまえ}を{進行|しんこう}しています。{対向車|たいこうしゃ}が{近|ちか}づいてきています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "On a rainy night you are approaching an intersection without traffic signals. An oncoming car is approaching. What should you watch out for?",
+    "image": "scenes/0007.svg",
+    "statements": [
+      {
+        "text": "自分の車と対向車のライトで、道路の中央付近にいる歩行者が見えにくくなることがあるので注意する。",
+        "reading": "{自分|じぶん}の{車|くるま}と{対向車|たいこうしゃ}のライトで、{道路|どうろ}の{中央|ちゅうおう}{付近|ふきん}にいる{歩行者|ほこうしゃ}が{見|み}えにくくなることがあるので{注意|ちゅうい}する。",
+        "textEn": "The lights of your car and the oncoming car can make a pedestrian near the middle of the road hard to see, so you watch out for that.",
+        "answer": true
+      },
+      {
+        "text": "雨の夜は視界が悪く歩行者などの発見が遅れやすいので、昼間よりも速度を落として慎重に運転する。",
+        "reading": "{雨|あめ}の{夜|よる}は{視界|しかい}が{悪|わる}く{歩行者|ほこうしゃ}などの{発見|はっけん}が{遅|おく}れやすいので、{昼間|ひるま}よりも{速度|そくど}を{落|お}として{慎重|しんちょう}に{運転|うんてん}する。",
+        "textEn": "On a rainy night visibility is poor and you are slow to spot pedestrians, so you drive more slowly and carefully than in the daytime.",
+        "answer": true
+      },
+      {
+        "text": "歩行者を少しでも早く発見するため、対向車と行き違うときも前照灯を上向きにしたままにする。",
+        "reading": "{歩行者|ほこうしゃ}を{少|すこ}しでも{早|はや}く{発見|はっけん}するため、{対向車|たいこうしゃ}と{行|ゆ}き{違|ちが}うときも{前照灯|ぜんしょうとう}を{上向|うわむ}きにしたままにする。",
+        "textEn": "To spot pedestrians as early as possible, you keep your headlights on high beam even while passing the oncoming car.",
+        "answer": false
+      }
+    ],
+    "explanation": "夜間は視界が悪く歩行者などの発見が遅れるので、昼間より速度を落として慎重に運転します。自分の車と対向車のライトで、道路の中央付近の歩行者が見えなくなることがあるので注意します。対向車と行き違うときは、前照灯を減光するか下向きに切り替えなければなりません。",
+    "explanationEn": "At night visibility is poor and you are slower to spot pedestrians, so drive more slowly and carefully than by day. The lights of your car and an oncoming car can hide a pedestrian near the middle of the road. When passing an oncoming vehicle you must dim your headlights or switch them to low beam.",
+    "source": "教則 第6章 第3節 1(1)(2)・2(2), 第4節 1(2)",
+    "verified": false
+  },
+  {
+    "id": "scene-0008",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "踏切の手前で一時停止しています。警報機は鳴っていませんが、踏切の向こう側は車が渋滞しています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{踏切|ふみきり}の{手前|てまえ}で{一時停止|いちじていし}しています。{警報機|けいほうき}は{鳴|な}っていませんが、{踏切|ふみきり}の{向|む}こう{側|がわ}は{車|くるま}が{渋滞|じゅうたい}しています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You have stopped before a level crossing. The warning signal is not sounding, but traffic is backed up on the far side of the crossing. What should you watch out for?",
+    "image": "scenes/0008.svg",
+    "statements": [
+      {
+        "text": "踏切の向こう側に自分の車が入れる余地ができるまで、踏切の手前で待つ。",
+        "reading": "{踏切|ふみきり}の{向|む}こう{側|がわ}に{自分|じぶん}の{車|くるま}が{入|はい}れる{余地|よち}ができるまで、{踏切|ふみきり}の{手前|てまえ}で{待|ま}つ。",
+        "textEn": "You wait before the crossing until there is room for your car on the far side.",
+        "answer": true
+      },
+      {
+        "text": "前の車が少しでも進んだら、すぐにその後に続いて踏切に入る。",
+        "reading": "{前|まえ}の{車|くるま}が{少|すこ}しでも{進|すす}んだら、すぐにその{後|あと}に{続|つづ}いて{踏切|ふみきり}に{入|はい}る。",
+        "textEn": "As soon as the car ahead moves forward even a little, you follow right behind it onto the crossing.",
+        "answer": false
+      },
+      {
+        "text": "警報機が鳴っていないので、踏切の中で止まることになっても、そのまま踏切に入る。",
+        "reading": "{警報機|けいほうき}が{鳴|な}っていないので、{踏切|ふみきり}の{中|なか}で{止|と}まることになっても、そのまま{踏切|ふみきり}に{入|はい}る。",
+        "textEn": "The warning signal is not sounding, so you go onto the crossing even though you may have to stop on it.",
+        "answer": false
+      }
+    ],
+    "explanation": "踏切の向こう側が混雑しているため、そのまま進むと踏切内で動きがとれなくなるおそれがあるときは、踏切に入ってはいけません。前の車が少し進んでも、向こう側に自分の車が入れる余地ができるまで踏切の手前で待ちます。前の車に続いて通過するときでも、一時停止をして安全を確かめなければなりません。",
+    "explanationEn": "If traffic on the far side means you could get stuck on the crossing, you must not enter it. Even if the car ahead moves a little, wait before the crossing until there is room for your car on the other side. Even when following another car over a crossing, you must stop and check that it is safe.",
+    "source": "教則 第6章 第1節 1(4)",
+    "verified": false
+  },
+  {
+    "id": "scene-0009",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "高速道路の加速車線を走行しています。本線車道の左側の車線を、後方から車が走ってきています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{高速道路|こうそくどうろ}の{加速車線|かそくしゃせん}を{走行|そうこう}しています。{本線車道|ほんせんしゃどう}の{左側|ひだりがわ}の{車線|しゃせん}を、{後方|こうほう}から{車|くるま}が{走|はし}ってきています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving in the acceleration lane of an expressway. A car is coming up from behind in the left lane of the main carriageway. What should you watch out for?",
+    "image": "scenes/0009.svg",
+    "statements": [
+      {
+        "text": "本線車道の車が速度を落として入れてくれるはずなので、合図をしてすぐに本線車道に入る。",
+        "reading": "{本線車道|ほんせんしゃどう}の{車|くるま}が{速度|そくど}を{落|お}として{入|い}れてくれるはずなので、{合図|あいず}をしてすぐに{本線車道|ほんせんしゃどう}に{入|はい}る。",
+        "textEn": "The car on the main carriageway will surely slow down to let you in, so you signal and move onto the main carriageway at once.",
+        "answer": false
+      },
+      {
+        "text": "加速車線で十分に加速し、本線車道を走ってくる車の進行を妨げないようにして本線車道に入る。",
+        "reading": "{加速車線|かそくしゃせん}で{十分|じゅうぶん}に{加速|かそく}し、{本線車道|ほんせんしゃどう}を{走|はし}ってくる{車|くるま}の{進行|しんこう}を{妨|さまた}げないようにして{本線車道|ほんせんしゃどう}に{入|はい}る。",
+        "textEn": "You build up enough speed in the acceleration lane and join the main carriageway without obstructing the car coming along it.",
+        "answer": true
+      },
+      {
+        "text": "加速車線では加速せず、本線車道に入ってから加速する。",
+        "reading": "{加速車線|かそくしゃせん}では{加速|かそく}せず、{本線車道|ほんせんしゃどう}に{入|はい}ってから{加速|かそく}する。",
+        "textEn": "You do not accelerate in the acceleration lane, but speed up after joining the main carriageway.",
+        "answer": false
+      }
+    ],
+    "explanation": "本線車道へ入ろうとする場合で加速車線があるときは、加速車線を通行して十分加速しなければなりません。また、本線車道へ入るときは、本線車道を通行している車の進行を妨げてはいけません。本線車道の車が入れてくれると考えて合流するのは危険です。",
+    "explanationEn": "When joining the main carriageway where there is an acceleration lane, you must use it to build up enough speed. When joining, you must not obstruct vehicles travelling on the main carriageway. Merging on the assumption that they will let you in is dangerous.",
+    "source": "教則 第7章 第2節 1(1)(2)",
+    "verified": false
+  },
+  {
+    "id": "scene-0010",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "時速40キロメートルで進行しています。前方は見通しの悪い左カーブで、対向車が近づいてきています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{時速|じそく}40キロメートルで{進行|しんこう}しています。{前方|ぜんぽう}は{見通|みとお}しの{悪|わる}い{左|ひだり}カーブで、{対向車|たいこうしゃ}が{近|ちか}づいてきています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 40 km/h. Ahead is a blind left-hand bend, and an oncoming vehicle is approaching. What should you watch out for?",
+    "image": "scenes/0010.svg",
+    "statements": [
+      {
+        "text": "カーブの手前の直線部分で、十分に速度を落とす。",
+        "reading": "カーブの{手前|てまえ}の{直線|ちょくせん}{部分|ぶぶん}で、{十分|じゅうぶん}に{速度|そくど}を{落|お}とす。",
+        "textEn": "You slow down sufficiently on the straight section before the bend.",
+        "answer": true
+      },
+      {
+        "text": "対向車が道路の中央からはみ出してくるかもしれないので、その動きに注意して進行する。",
+        "reading": "{対向車|たいこうしゃ}が{道路|どうろ}の{中央|ちゅうおう}からはみ{出|だ}してくるかもしれないので、その{動|うご}きに{注意|ちゅうい}して{進行|しんこう}する。",
+        "textEn": "The oncoming vehicle may cross over the middle of the road, so you watch its movements as you go.",
+        "answer": true
+      },
+      {
+        "text": "カーブに入ってから、ハンドルを切りながらブレーキを掛けて速度を落とす。",
+        "reading": "カーブに{入|はい}ってから、ハンドルを{切|き}りながらブレーキを{掛|か}けて{速度|そくど}を{落|お}とす。",
+        "textEn": "You slow down only after entering the bend, braking while turning the steering wheel.",
+        "answer": false
+      }
+    ],
+    "explanation": "曲がり角やカーブに近づくときは、その手前の直線部分で十分速度を落とします。ハンドルを切りながらブレーキを掛けると、横転や横滑りを起こしやすくなります。カーブでは、対向車が道路の中央からはみ出して来ることがあるので注意します。",
+    "explanationEn": "When approaching a corner or bend, slow down sufficiently on the straight before it. Braking while turning the wheel easily causes the car to roll over or skid. On bends, oncoming vehicles may cross over the middle of the road, so take care.",
+    "source": "教則 第6章 第2節 2(1)(3)",
+    "verified": false
+  },
+  {
+    "id": "scene-0011",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "交差点を右折しようとしています。右折する道路の横断歩道の歩行者用信号が青の点滅をしていて、歩行者が横断歩道に向かって走っています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{交差点|こうさてん}を{右折|うせつ}しようとしています。{右折|うせつ}する{道路|どうろ}の{横断歩道|おうだんほどう}の{歩行者用信号|ほこうしゃようしんごう}が{青|あお}の{点滅|てんめつ}をしていて、{歩行者|ほこうしゃ}が{横断歩道|おうだんほどう}に{向|む}かって{走|はし}っています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are about to turn right at an intersection. The pedestrian signal at the crosswalk on the road you are turning into is flashing green, and a pedestrian is running towards the crosswalk. What should you watch out for?",
+    "image": "scenes/0011.svg",
+    "statements": [
+      {
+        "text": "歩行者用信号が点滅しているので、歩行者は横断を始めないと考え、速度を落とさずに右折する。",
+        "reading": "{歩行者用信号|ほこうしゃようしんごう}が{点滅|てんめつ}しているので、{歩行者|ほこうしゃ}は{横断|おうだん}を{始|はじ}めないと{考|かんが}え、{速度|そくど}を{落|お}とさずに{右折|うせつ}する。",
+        "textEn": "The pedestrian signal is flashing, so you assume the pedestrian will not start to cross and turn right without slowing down.",
+        "answer": false
+      },
+      {
+        "text": "信号が変わる前に交差点を通過するため、急いで右折する。",
+        "reading": "{信号|しんごう}が{変|か}わる{前|まえ}に{交差点|こうさてん}を{通過|つうか}するため、{急|いそ}いで{右折|うせつ}する。",
+        "textEn": "You turn right quickly so as to clear the intersection before the signal changes.",
+        "answer": false
+      },
+      {
+        "text": "歩行者が急いで横断してくるかもしれないので、横断歩道の手前で停止できるように速度を落として右折する。",
+        "reading": "{歩行者|ほこうしゃ}が{急|いそ}いで{横断|おうだん}してくるかもしれないので、{横断歩道|おうだんほどう}の{手前|てまえ}で{停止|ていし}できるように{速度|そくど}を{落|お}として{右折|うせつ}する。",
+        "textEn": "The pedestrian may hurry across, so you turn right slowly enough to be able to stop before the crosswalk.",
+        "answer": true
+      }
+    ],
+    "explanation": "歩行者用信号の青の点滅は横断を始めてはいけないという意味ですが、急いで渡ろうとする歩行者がいるかもしれません。横断歩道に近づくときは、横断する人がいないことが明らかな場合のほかは、その手前で停止できるように速度を落とし、横断しようとしている歩行者がいるときは一時停止をして道を譲ります。右折するときは、交差点の中心のすぐ内側を徐行しながら通行しなければなりません。",
+    "explanationEn": "A flashing green pedestrian signal means pedestrians must not start to cross, but some may still hurry across. When approaching a crosswalk, unless it is clear that nobody is crossing, slow down so you can stop before it, and stop to give way to anyone about to cross. When turning right you must go at a crawl just inside the centre of the intersection.",
+    "source": "教則 第5章 第3節 2(2)・第7節 2(2), 付表1",
+    "verified": false
+  },
+  {
+    "id": "scene-0012",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "小学校の近くの道路を、時速30キロメートルで進行しています。左側の路側帯を子どもたちが列になって歩いていて、前方から対向車が来ています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{小学校|しょうがっこう}の{近|ちか}くの{道路|どうろ}を、{時速|じそく}30キロメートルで{進行|しんこう}しています。{左側|ひだりがわ}の{路側帯|ろそくたい}を{子|こ}どもたちが{列|れつ}になって{歩|ある}いていて、{前方|ぜんぽう}から{対向車|たいこうしゃ}が{来|き}ています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 30 km/h on a road near a primary school. Children are walking in a line on the side strip on the left, and an oncoming car is coming towards you. What should you watch out for?",
+    "image": "scenes/0012.svg",
+    "statements": [
+      {
+        "text": "子どもが急に列から車道に出てくるかもしれないので、速度を落として進行する。",
+        "reading": "{子|こ}どもが{急|きゅう}に{列|れつ}から{車道|しゃどう}に{出|で}てくるかもしれないので、{速度|そくど}を{落|お}として{進行|しんこう}する。",
+        "textEn": "A child may suddenly step out of the line into the roadway, so you slow down.",
+        "answer": true
+      },
+      {
+        "text": "子どもたちは路側帯を歩いているので、車道に出てくることはないと考え、そのままの速度で進行する。",
+        "reading": "{子|こ}どもたちは{路側帯|ろそくたい}を{歩|ある}いているので、{車道|しゃどう}に{出|で}てくることはないと{考|かんが}え、そのままの{速度|そくど}で{進行|しんこう}する。",
+        "textEn": "The children are walking on the side strip, so you assume they will not come into the roadway and carry on at the same speed.",
+        "answer": false
+      },
+      {
+        "text": "対向車がいるために子どもたちとの間に安全な間隔を空けられないときは、徐行して通過する。",
+        "reading": "{対向車|たいこうしゃ}がいるために{子|こ}どもたちとの{間|あいだ}に{安全|あんぜん}な{間隔|かんかく}を{空|あ}けられないときは、{徐行|じょこう}して{通過|つうか}する。",
+        "textEn": "If the oncoming car means you cannot leave a safe gap between you and the children, you pass them at a crawl.",
+        "answer": true
+      }
+    ],
+    "explanation": "学校の付近などでは、子どもが突然飛び出してくることがあるので特に注意します。路側帯を歩いていても、子どもは急に車道に出てくることがあります。歩行者のそばを通るときは、歩行者との間に安全な間隔を空けるか、徐行しなければなりません。",
+    "explanationEn": "Near schools and similar places, take special care because children may suddenly dash out. Even when walking on the side strip, children may suddenly come into the roadway. When passing pedestrians, you must either leave a safe gap or go at a crawl.",
+    "source": "教則 第5章 第3節 1(1)・4(1)(3)",
+    "verified": false
+  },
+  {
+    "id": "scene-0013",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "時速50キロメートルで、前の車に続いて進行しています。前方には横断歩道があります。どのようなことに注意して運転しますか。",
+    "sceneReading": "{時速|じそく}50キロメートルで、{前|まえ}の{車|くるま}に{続|つづ}いて{進行|しんこう}しています。{前方|ぜんぽう}には{横断歩道|おうだんほどう}があります。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving at 50 km/h, following another car. There is a crosswalk ahead. What should you watch out for?",
+    "image": "scenes/0013.svg",
+    "statements": [
+      {
+        "text": "ほかの車に割り込まれないよう、前の車との車間距離を詰めて進行する。",
+        "reading": "ほかの{車|くるま}に{割|わ}り{込|こ}まれないよう、{前|まえ}の{車|くるま}との{車間距離|しゃかんきょり}を{詰|つ}めて{進行|しんこう}する。",
+        "textEn": "To stop other cars cutting in, you close up the gap to the car ahead.",
+        "answer": false
+      },
+      {
+        "text": "前の車が横断歩道の手前で急に止まるかもしれないので、追突しないように車間距離を十分にとる。",
+        "reading": "{前|まえ}の{車|くるま}が{横断歩道|おうだんほどう}の{手前|てまえ}で{急|きゅう}に{止|と}まるかもしれないので、{追突|ついとつ}しないように{車間距離|しゃかんきょり}を{十分|じゅうぶん}にとる。",
+        "textEn": "The car ahead may stop suddenly before the crosswalk, so you keep a good following distance to avoid running into it.",
+        "answer": true
+      },
+      {
+        "text": "前の車が速度を落としたら、右側にはみ出して前の車を追い越す。",
+        "reading": "{前|まえ}の{車|くるま}が{速度|そくど}を{落|お}としたら、{右側|みぎがわ}にはみ{出|だ}して{前|まえ}の{車|くるま}を{追|お}い{越|こ}す。",
+        "textEn": "If the car ahead slows down, you pull out to the right and overtake it.",
+        "answer": false
+      }
+    ],
+    "explanation": "前の車が急に止まっても追突しないような、安全な車間距離をとらなければなりません。前の車は、横断歩道を渡ろうとしている歩行者に道を譲るために止まるかもしれません。横断歩道とその手前から30メートル以内の場所では追越しをしてはいけません。また、黄色の中央線は、追越しのため道路の右側部分にはみ出して通行することの禁止を示しています。",
+    "explanationEn": "You must keep a safe following distance so that you will not run into the car ahead even if it stops suddenly. The car ahead may stop to give way to the pedestrian about to cross. Overtaking is prohibited at a crosswalk and within 30 m before it, and the yellow centre line prohibits moving onto the right side of the road to overtake.",
+    "source": "教則 第5章 第4節 2(4)・第6節 1(3)(4)",
+    "verified": false
+  },
+  {
+    "id": "scene-0014",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "上り坂を進行していて、坂の頂上が近づいています。前の車がゆっくり走っています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{上|のぼ}り{坂|ざか}を{進行|しんこう}していて、{坂|さか}の{頂上|ちょうじょう}が{近|ちか}づいています。{前|まえ}の{車|くるま}がゆっくり{走|はし}っています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are going up a hill and nearing the top. The vehicle ahead is moving slowly. What should you watch out for?",
+    "image": "scenes/0014.svg",
+    "statements": [
+      {
+        "text": "頂上付近は見通しが悪く、その先に対向車や止まっている車があるかもしれないので、徐行して進行する。",
+        "reading": "{頂上|ちょうじょう}{付近|ふきん}は{見通|みとお}しが{悪|わる}く、その{先|さき}に{対向車|たいこうしゃ}や{止|と}まっている{車|くるま}があるかもしれないので、{徐行|じょこう}して{進行|しんこう}する。",
+        "textEn": "Visibility is poor near the top, and there may be oncoming or stopped vehicles beyond it, so you go at a crawl.",
+        "answer": true
+      },
+      {
+        "text": "前の車が遅いので、頂上に着く前に前の車を追い越す。",
+        "reading": "{前|まえ}の{車|くるま}が{遅|おそ}いので、{頂上|ちょうじょう}に{着|つ}く{前|まえ}に{前|まえ}の{車|くるま}を{追|お}い{越|こ}す。",
+        "textEn": "The vehicle ahead is slow, so you overtake it before reaching the top.",
+        "answer": false
+      },
+      {
+        "text": "頂上付近を通るときは、対向車に自分の車の接近を知らせるため、必ず警音器を鳴らす。",
+        "reading": "{頂上|ちょうじょう}{付近|ふきん}を{通|とお}るときは、{対向車|たいこうしゃ}に{自分|じぶん}の{車|くるま}の{接近|せっきん}を{知|し}らせるため、{必|かなら}ず{警音器|けいおんき}を{鳴|な}らす。",
+        "textEn": "When passing near the top, you always sound the horn to warn oncoming traffic that you are coming.",
+        "answer": false
+      }
+    ],
+    "explanation": "上り坂の頂上付近は見通しが悪いので徐行しなければならず、追越しも禁止されています。警音器は、「警笛鳴らせ」の標識がある場所や、「警笛区間」内の見通しのきかない上り坂の頂上などを通るときに鳴らすものです。それ以外の場所では、危険を避けるためやむを得ない場合のほかは鳴らしてはいけません。",
+    "explanationEn": "Near the top of an upward slope visibility is poor, so you must go at a crawl, and overtaking is prohibited. The horn is sounded where a \"sound horn\" sign is posted, or at blind hilltops and similar places within a \"horn zone\". Elsewhere it must not be sounded except when unavoidable to avoid danger.",
+    "source": "教則 第5章 第4節 4(4)・第6節 1(3)・第5節 1(5)",
+    "verified": false
+  },
+  {
+    "id": "scene-0015",
+    "type": "illustration",
+    "category": "hazard",
+    "scene": "片側2車線の道路の左側の車線を進行しています。前方は道路工事のため、左側の車線が通れなくなっています。右側の車線には、後方から車が来ています。どのようなことに注意して運転しますか。",
+    "sceneReading": "{片側|かたがわ}2{車線|しゃせん}の{道路|どうろ}の{左側|ひだりがわ}の{車線|しゃせん}を{進行|しんこう}しています。{前方|ぜんぽう}は{道路工事|どうろこうじ}のため、{左側|ひだりがわ}の{車線|しゃせん}が{通|とお}れなくなっています。{右側|みぎがわ}の{車線|しゃせん}には、{後方|こうほう}から{車|くるま}が{来|き}ています。どのようなことに{注意|ちゅうい}して{運転|うんてん}しますか。",
+    "sceneEn": "You are driving in the left lane of a road with two lanes in each direction. Ahead, the left lane is closed for road works. A car is coming up from behind in the right lane. What should you watch out for?",
+    "image": "scenes/0015.svg",
+    "statements": [
+      {
+        "text": "右側の車線の後方から来る車が近いときは、その車を先に行かせてから進路を変える。",
+        "reading": "{右側|みぎがわ}の{車線|しゃせん}の{後方|こうほう}から{来|く}る{車|くるま}が{近|ちか}いときは、その{車|くるま}を{先|さき}に{行|い}かせてから{進路|しんろ}を{変|か}える。",
+        "textEn": "If the car coming up behind in the right lane is close, you let it go by before changing lanes.",
+        "answer": true
+      },
+      {
+        "text": "合図をすれば右側の車線の車が速度を落としてくれるので、合図と同時に進路を変える。",
+        "reading": "{合図|あいず}をすれば{右側|みぎがわ}の{車線|しゃせん}の{車|くるま}が{速度|そくど}を{落|お}としてくれるので、{合図|あいず}と{同時|どうじ}に{進路|しんろ}を{変|か}える。",
+        "textEn": "Once you signal, the car in the right lane will slow down for you, so you change lanes at the same moment as you signal.",
+        "answer": false
+      },
+      {
+        "text": "進路を変えるときは、あらかじめバックミラーや目視で右後方の安全を確かめてから合図をする。",
+        "reading": "{進路|しんろ}を{変|か}えるときは、あらかじめバックミラーや{目視|もくし}で{右後方|みぎこうほう}の{安全|あんぜん}を{確|たし}かめてから{合図|あいず}をする。",
+        "textEn": "Before changing lanes, you first check behind you on the right with your mirrors and by looking, and then signal.",
+        "answer": true
+      }
+    ],
+    "explanation": "進路を変えようとするときは、あらかじめバックミラーなどで安全を確かめてから合図をし、合図は進路を変えようとする約3秒前に行います。進路を変えると後ろから来る車が急ブレーキや急ハンドルで避けなければならないような場合は、進路を変えてはいけません。",
+    "explanationEn": "Before changing course, first check that it is safe in your mirrors and then signal, about 3 seconds before you change course. If changing course would force a vehicle coming from behind to brake or swerve suddenly, you must not change course.",
+    "source": "教則 第5章 第5節 1(1)・2(1)",
+    "verified": false
+  }
+]
