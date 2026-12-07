@@ -2,6 +2,9 @@
 //  - Before reveal: tap to choose (in the mock exam the choice can be changed).
 //  - After reveal (`correctAnswer` set): locked; the chosen button is marked right/wrong and the correct one is labelled.
 
+import { stripRuby } from '../data/schema';
+import { Ja } from './Ja';
+
 interface Props {
   value: boolean | null;
   onChoose?: (v: boolean) => void;
@@ -14,8 +17,8 @@ interface Props {
 }
 
 const OPTIONS = [
-  { v: true, glyph: '○', ja: '正しい', en: 'True' },
-  { v: false, glyph: '×', ja: '誤り', en: 'False' },
+  { v: true, glyph: '○', ja: '{正|ただ}しい', en: 'True' },
+  { v: false, glyph: '×', ja: '{誤|あやま}り', en: 'False' },
 ] as const;
 
 export function AnswerButtons({ value, onChoose, locked, correctAnswer, size = 'large', label }: Props) {
@@ -30,14 +33,14 @@ export function AnswerButtons({ value, onChoose, locked, correctAnswer, size = '
           .join(' ');
         // After reveal: the correct option says 正解; a wrong choice says あなたの答え (your answer).
         const mark = revealed && chosen && isRight ? '✓' : null;
-        const sub = revealed && isRight ? '正解' : revealed && chosen ? 'あなたの答え' : o.ja;
+        const sub = revealed && isRight ? '{正解|せいかい}' : revealed && chosen ? 'あなたの{答|こた}え' : o.ja;
         return (
           <button
             key={String(o.v)}
             type="button"
             className={cls}
             aria-pressed={chosen}
-            aria-label={`${label ?? ''}${o.glyph} ${o.ja}`}
+            aria-label={`${label ?? ''}${o.glyph} ${stripRuby(o.ja)}`}
             disabled={locked || revealed || !onChoose}
             onClick={() => onChoose?.(o.v)}
           >
@@ -46,7 +49,7 @@ export function AnswerButtons({ value, onChoose, locked, correctAnswer, size = '
             </span>
             {size !== 'small' && (
               <span className="answer-sub" aria-hidden="true">
-                {sub}
+                <Ja r={sub} />
               </span>
             )}
             {mark && (

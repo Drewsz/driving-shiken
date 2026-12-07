@@ -22,11 +22,14 @@ export interface TextQuestion {
   statementEn: string; // English gloss of the statement (shown only after answering)
   answer: boolean;
   explanation: string; // Japanese explanation
+  explanationReading?: RubyText; // explanation with furigana markup (required by scripts/validate.ts)
   explanationEn: string; // English explanation
   trap: Trap | null;
   source: string; // e.g. "教則 第5章 第8節" or "教則 付表3"
   image: string | null; // path under public/images, e.g. "signs/stop.svg"
   verified: boolean;
+  oftenMissed?: boolean; // curated: a classic ひっかけ point test-takers often get wrong (see docs/authoring.md)
+  favorite?: boolean; // the owner's own saved review questions (id `fav-NNNN`, exact wording from their review PDF)
 }
 
 export interface IllustrationStatement {
@@ -46,6 +49,7 @@ export interface IllustrationQuestion {
   image: string; // path under public/images, e.g. "scenes/0007.svg"
   statements: [IllustrationStatement, IllustrationStatement, IllustrationStatement];
   explanation: string;
+  explanationReading?: RubyText; // explanation with furigana markup (required by scripts/validate.ts)
   explanationEn: string;
   source: string;
   verified: boolean;
@@ -105,10 +109,19 @@ function checkRuby(errors: string[], where: string, reading: unknown, plain: str
     if (seg.ruby && !HIRAGANA_KATAKANA_RE.test(seg.ruby)) {
       errors.push(`${where}: ruby "${seg.ruby}" for "${seg.base}" must be kana only`);
     }
+    if (!seg.ruby && KANJI_RE.test(seg.base)) {
+      errors.push(`${where}: kanji without furigana: "${seg.base.match(KANJI_ALL_RE)?.join('')}"`);
+    }
   }
 }
 
-export function validateQuestion(q: unknown, opts: { imageExists?: (path: string) => boolean } = {}): string[] {
+const KANJI_RE = /[㐀-䶿一-鿿々〆]/;
+const KANJI_ALL_RE = /[㐀-䶿一-鿿々〆]/g;
+
+export function validateQuestion(
+  q: unknown,
+  opts: { imageExists?: (path: string) => boolean; requireExplanationReading?: boolean } = {},
+): string[] {
   const errors: string[] = [];
   if (typeof q !== 'object' || q === null) return ['not an object'];
   const r = q as Record<string, unknown>;
@@ -117,19 +130,27 @@ export function validateQuestion(q: unknown, opts: { imageExists?: (path: string
 
   if (!isStr(r.id)) e('id missing');
   if (!CATEGORY_IDS.includes(r.category as CategoryId)) e(`unknown category "${String(r.category)}"`);
-  if (!isStr(r.source) || !SOURCE_RE.test(r.source as string)) e(`source must start like "教則 第5章 第8節" or "教則 付表3", got "${String(r.source)}"`);
+  const fav = r.favorite === true;
+  if (r.favorite !== undefined && typeof r.favorite !== 'boolean') e('favorite must be boolean when present');
+  // The owner's favourites may cite a law or regulation outside the 教則; everything else must cite the 教則.
+  if (!isStr(r.source) || (!fav && !SOURCE_RE.test(r.source as string)))
+    e(`source must start like "教則 第5章 第8節" or "教則 付表3", got "${String(r.source)}"`);
   if (typeof r.verified !== 'boolean') e('verified must be boolean');
   if (!isStr(r.explanation)) e('explanation missing');
+  else if (r.explanationReading !== undefined || opts.requireExplanationReading)
+    checkRuby(errors, `${id}.explanationReading`, r.explanationReading, r.explanation as string);
   if (!isStr(r.explanationEn)) e('explanationEn missing');
 
   if (r.type === 'text') {
-    if (typeof r.id === 'string' && !new RegExp(`^${String(r.category)}-\\d{4}$`).test(r.id)) e('id must be `${category}-NNNN`');
+    if (typeof r.id === 'string' && !new RegExp(fav ? '^fav-\\d{4}$' : `^${String(r.category)}-\\d{4}$`).test(r.id))
+      e(fav ? 'favourite id must be `fav-NNNN`' : 'id must be `${category}-NNNN`');
     if (!isStr(r.statement)) e('statement missing');
     else checkRuby(errors, `${id}.reading`, r.reading, r.statement as string);
     if (!isStr(r.statementEn)) e('statementEn missing');
     if (typeof r.answer !== 'boolean') e('answer must be boolean');
     if (!(r.trap === null || TRAPS.includes(r.trap as Trap))) e(`trap must be null or one of ${TRAPS.join(', ')}`);
     if (!(r.image === null || isStr(r.image))) e('image must be null or a path');
+    if (r.oftenMissed !== undefined && typeof r.oftenMissed !== 'boolean') e('oftenMissed must be boolean when present');
     if (isStr(r.image) && opts.imageExists && !opts.imageExists(r.image as string)) e(`image not found: public/images/${String(r.image)}`);
   } else if (r.type === 'illustration') {
     if (typeof r.id === 'string' && !/^scene-\d{4}$/.test(r.id)) e('id must be `scene-NNNN`');

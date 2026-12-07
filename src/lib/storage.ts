@@ -15,16 +15,25 @@ export const SESSION_SIZES = [10, 20, 30] as const;
 export type SessionSize = (typeof SESSION_SIZES)[number];
 
 export interface Settings {
-  /** Show furigana by default. */
+  /** Furigana on every Japanese UI label, and the starting state of the per-card toggle. */
   furigana: boolean;
   /** Show the English gloss by default (only ever shown after answering). */
   english: boolean;
   sessionSize: SessionSize;
   /** 50-minute countdown on by default in the mock exam. */
   mockTimer: boolean;
+  /** Schema version of the saved settings, for one-time migrations (see `migrateSettings`). */
+  version: number;
 }
 
-export const DEFAULT_SETTINGS: Settings = { furigana: false, english: false, sessionSize: 20, mockTimer: false };
+/**
+ * Settings schema version.
+ *  1 (no `version` field): furigana off by default.
+ *  2: furigana on by default — settings saved under v1 get furigana turned on once.
+ */
+export const SETTINGS_VERSION = 2;
+
+export const DEFAULT_SETTINGS: Settings = { furigana: true, english: false, sessionSize: 20, mockTimer: false, version: SETTINGS_VERSION };
 
 export const MOCK_DURATION_MS = 50 * 60 * 1000;
 
@@ -123,14 +132,27 @@ export function sanitizeProgress(v: unknown): { progress: ProgressMap; dropped: 
   return { progress, dropped };
 }
 
-export function sanitizeSettings(v: unknown): Settings {
+/**
+ * Clean saved settings and bring them up to SETTINGS_VERSION.
+ * `migrated` is true when saved settings from an older version were changed and should be written back,
+ * so each migration runs only once and the user's later choices are respected.
+ */
+export function migrateSettings(v: unknown): { settings: Settings; migrated: boolean } {
   const s = { ...DEFAULT_SETTINGS };
-  if (!isObj(v)) return s;
+  if (!isObj(v)) return { settings: s, migrated: false };
   if (typeof v.furigana === 'boolean') s.furigana = v.furigana;
   if (typeof v.english === 'boolean') s.english = v.english;
   if (SESSION_SIZES.includes(v.sessionSize as SessionSize)) s.sessionSize = v.sessionSize as SessionSize;
   if (typeof v.mockTimer === 'boolean') s.mockTimer = v.mockTimer;
-  return s;
+  const from = isNonNegInt(v.version) && v.version > 0 ? v.version : 1;
+  // v1 → v2: furigana became the default; turn it on once for settings saved before.
+  if (from < 2) s.furigana = true;
+  s.version = Math.max(from, SETTINGS_VERSION);
+  return { settings: s, migrated: from < SETTINGS_VERSION };
+}
+
+export function sanitizeSettings(v: unknown): Settings {
+  return migrateSettings(v).settings;
 }
 
 function sanitizeCategoryScores(v: unknown): Record<string, CategoryScore> {
@@ -263,6 +285,7 @@ export interface ImportSummary {
   droppedEntries: number;
 }
 
+/** `error` is a Japanese / English message with furigana markup (render it with `Ja`). */
 export type ImportResult = { ok: true; data: AppData; summary: ImportSummary } | { ok: false; error: string };
 
 /** Parse and validate an exported progress file. Never throws. */
@@ -271,15 +294,15 @@ export function parseProgressImport(text: string): ImportResult {
   try {
     raw = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'JSONとして読み込めません / Not a valid JSON file.' };
+    return { ok: false, error: 'JSONとして{読|よ}み{込|こ}めません / Not a valid JSON file.' };
   }
-  if (!isObj(raw)) return { ok: false, error: 'ファイルの形式が違います / Unexpected file contents.' };
-  if (raw.format !== EXPORT_FORMAT) return { ok: false, error: '学習記録のファイルではありません / This is not a progress export from this app.' };
+  if (!isObj(raw)) return { ok: false, error: 'ファイルの{形式|けいしき}が{違|ちが}います / Unexpected file contents.' };
+  if (raw.format !== EXPORT_FORMAT) return { ok: false, error: '{学習|がくしゅう}{記録|きろく}のファイルではありません / This is not a progress export from this app.' };
   if (typeof raw.formatVersion !== 'number' || raw.formatVersion > EXPORT_FORMAT_VERSION)
-    return { ok: false, error: 'このファイルは新しいバージョンのアプリで作られています / The file was made by a newer version of the app.' };
-  if (!isObj(raw.progress)) return { ok: false, error: '学習記録 (progress) がありません / The file has no progress data.' };
+    return { ok: false, error: 'このファイルは{新|あたら}しいバージョンのアプリで{作|つく}られています / The file was made by a newer version of the app.' };
+  if (!isObj(raw.progress)) return { ok: false, error: '{学習|がくしゅう}{記録|きろく} (progress) がありません / The file has no progress data.' };
   if (raw.mockHistory !== undefined && !Array.isArray(raw.mockHistory))
-    return { ok: false, error: '模擬試験の履歴が不正です / mockHistory is not a list.' };
+    return { ok: false, error: '{模擬|もぎ}{試験|しけん}の{履歴|りれき}が{不正|ふせい}です / mockHistory is not a list.' };
 
   const { progress, dropped } = sanitizeProgress(raw.progress);
   const mockHistory = sanitizeHistory(raw.mockHistory);
@@ -400,11 +423,14 @@ export async function loadAppData(): Promise<AppData> {
     get(KEYS.mockSession, db()),
     get(KEYS.settings, db()),
   ]);
+  const migration = migrateSettings(settings);
+  // Write migrated settings back once, so the migration never runs again over the user's later choices.
+  if (migration.migrated) await saveSettings(migration.settings).catch((e: unknown) => console.warn('could not save migrated settings', e));
   return {
     progress: sanitizeProgress(progress).progress,
     mockHistory: sanitizeHistory(mockHistory),
     mockSession: sanitizeMockSession(mockSession),
-    settings: sanitizeSettings(settings),
+    settings: migration.settings,
   };
 }
 

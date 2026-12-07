@@ -5,10 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { QUESTION_BY_ID } from '../data/bank';
 import type { Question } from '../data/schema';
 import { AnswerButtons } from '../components/AnswerButtons';
+import { Ja } from '../components/Ja';
 import { Modal } from '../components/Modal';
 import { NO_ILL_CHOICE, QuestionView, useReadingAids } from '../components/QuestionView';
 import { IconButton, Screen } from '../components/Screen';
 import { isAnswered, isIllustrationChoice, scoreExam, type Choice, type IllustrationChoice } from '../lib/scoring';
+import { mon } from '../lib/ruby';
 import { MOCK_DURATION_MS, type MockHistoryEntry, type MockSession } from '../lib/storage';
 import { useNav } from '../nav';
 import { useStore } from '../state';
@@ -25,8 +27,17 @@ export function MockExam() {
   const nav = useNav();
   if (!data.mockSession) {
     return (
-      <Screen title="模擬試験" footer={<button type="button" className="btn btn-primary" onClick={nav.home}>ホームへ<small>Home</small></button>}>
-        <p className="muted">進行中の模擬試験はありません。 · No mock exam in progress.</p>
+      <Screen
+        title={<Ja r="{模擬|もぎ}{試験|しけん}" />}
+        footer={
+          <button type="button" className="btn btn-primary" onClick={nav.home}>
+            ホームへ<small>Home</small>
+          </button>
+        }
+      >
+        <p className="muted">
+          <Ja r="{進行中|しんこうちゅう}の{模擬|もぎ}{試験|しけん}はありません。" /> · No mock exam in progress.
+        </p>
       </Screen>
     );
   }
@@ -188,10 +199,10 @@ function MockRunner({ initial }: { initial: MockSession }) {
         }
         title={
           <span>
-            模擬試験
+            <Ja r="{模擬|もぎ}{試験|しけん}" />
             {timerOn ? (
               <span className={`timer${lowTime ? ' is-low' : ''}`} aria-label="残り時間 / Time left">
-                残り {formatTime(remaining)}
+                <Ja r={`{残|のこ}り ${formatTime(remaining)}`} />
               </span>
             ) : (
               <span className="en-sub">Mock exam</span>
@@ -199,8 +210,8 @@ function MockRunner({ initial }: { initial: MockSession }) {
           </span>
         }
         right={
-          <button type="button" className="btn btn-small btn-submit" onClick={() => setConfirmOpen(true)}>
-            提出
+          <button type="button" className="btn btn-small btn-submit" aria-label="提出 / Submit" onClick={() => setConfirmOpen(true)}>
+            <Ja r="{提出|ていしゅつ}" />
           </button>
         }
         footer={
@@ -208,19 +219,21 @@ function MockRunner({ initial }: { initial: MockSession }) {
             {q.type === 'text' && <AnswerButtons value={textChoice} onChoose={setAnswer} size="large" />}
             <div className="exam-nav">
               <button type="button" className="btn btn-secondary" disabled={index === 0} onClick={() => goTo(index - 1)}>
-                ← 前へ
+                <Ja r="← {前|まえ}へ" />
               </button>
               <button type="button" className="btn btn-ghost exam-nav-grid" onClick={() => setGridOpen(true)} aria-label="問題一覧 / All questions">
                 {index + 1} / {questions.length}
-                <small>一覧</small>
+                <small>
+                  <Ja r="{一覧|いちらん}" />
+                </small>
               </button>
               {isLast ? (
                 <button type="button" className="btn btn-primary" onClick={() => setConfirmOpen(true)}>
-                  提出 ✓
+                  <Ja r="{提出|ていしゅつ} ✓" />
                 </button>
               ) : (
                 <button type="button" className="btn btn-secondary" onClick={() => goTo(index + 1)}>
-                  次へ →
+                  <Ja r="{次|つぎ}へ →" />
                 </button>
               )}
             </div>
@@ -235,7 +248,7 @@ function MockRunner({ initial }: { initial: MockSession }) {
           englishAllowed={false}
           showCategory={false}
           position={{ index, total: questions.length }}
-          positionPrefix="問 "
+          positionPrefix="{問|もん} "
           textChoice={textChoice}
           illChoice={illChoice}
           onIllChoose={setStatement}
@@ -245,20 +258,21 @@ function MockRunner({ initial }: { initial: MockSession }) {
       {paused && (
         <div className="pause-overlay" role="dialog" aria-modal="true" aria-label="一時停止中">
           <div className="pause-box">
-            <p className="pause-title">一時停止中</p>
+            <p className="pause-title">
+              <Ja r="{一時|いちじ}{停止|ていし}{中|ちゅう}" />
+            </p>
             <p className="muted">Paused — your answers are saved.</p>
             <p>
-              {questions.length - unanswered} / {questions.length} 解答済み
-              {timerOn && ` · 残り ${formatTime(remaining)}`}
+              <Ja r={`${questions.length - unanswered} / ${questions.length} {解答|かいとう}{済|ず}み${timerOn ? ` · {残|のこ}り ${formatTime(remaining)}` : ''}`} />
             </p>
           </div>
           <div className="pause-actions">
             <button type="button" className="btn btn-secondary" onClick={nav.home}>
-              ホームに戻る
+              <Ja r="ホームに{戻|もど}る" />
               <small>Home (resume later)</small>
             </button>
             <button type="button" className="btn btn-primary btn-xl" onClick={() => setPaused(false)}>
-              再開
+              <Ja r="{再開|さいかい}" />
               <small>Resume</small>
             </button>
           </div>
@@ -267,11 +281,11 @@ function MockRunner({ initial }: { initial: MockSession }) {
 
       {gridOpen && (
         <Modal
-          title={`問題一覧 · 未回答 ${unanswered}`}
+          title={<Ja r={`{問題|もんだい}{一覧|いちらん} · {未回答|みかいとう} ${unanswered}`} />}
           onClose={() => setGridOpen(false)}
           actions={
             <button type="button" className="btn btn-secondary" onClick={() => setGridOpen(false)}>
-              閉じる
+              <Ja r="{閉|と}じる" />
               <small>Close</small>
             </button>
           }
@@ -291,22 +305,24 @@ function MockRunner({ initial }: { initial: MockSession }) {
               </button>
             ))}
           </div>
-          <p className="muted small">■ 解答済み · □ 未回答 · 太枠 = 現在の問題 · イ = イラスト問題</p>
+          <p className="muted small">
+            <Ja r="■ {解答|かいとう}{済|ず}み · □ {未回答|みかいとう} · {太枠|ふとわく} = {現在|げんざい}の{問題|もんだい} · イ = イラスト{問題|もんだい}" />
+          </p>
         </Modal>
       )}
 
       {confirmOpen && (
         <Modal
-          title="提出しますか？ / Submit?"
+          title={<Ja r="{提出|ていしゅつ}しますか？ / Submit?" />}
           onClose={() => setConfirmOpen(false)}
           actions={
             <>
               <button type="button" className="btn btn-secondary" onClick={() => setConfirmOpen(false)}>
-                戻る
+                <Ja r="{戻|もど}る" />
                 <small>Keep going</small>
               </button>
               <button type="button" className="btn btn-primary" onClick={submit}>
-                提出する
+                <Ja r="{提出|ていしゅつ}する" />
                 <small>Submit</small>
               </button>
             </>
@@ -314,14 +330,18 @@ function MockRunner({ initial }: { initial: MockSession }) {
         >
           {unanswered > 0 ? (
             <p>
-              未回答の問題が <strong className="text-wrong">{unanswered}問</strong> あります。未回答は不正解になります。
+              <Ja r="{未回答|みかいとう}の{問題|もんだい}が " />
+              <strong className="text-wrong">
+                <Ja r={mon(unanswered)} />
+              </strong>
+              <Ja r=" あります。{未回答|みかいとう}は{不正解|ふせいかい}になります。" />
               <span className="en-sub">
                 {unanswered} unanswered — they count as wrong.
               </span>
             </p>
           ) : (
             <p>
-              すべての問題に解答しました。
+              <Ja r="すべての{問題|もんだい}に{解答|かいとう}しました。" />
               <span className="en-sub">All questions answered.</span>
             </p>
           )}

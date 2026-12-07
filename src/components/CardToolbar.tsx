@@ -1,5 +1,7 @@
 // Reading aids and card actions: furigana, English gloss (only after answering), bookmark, flag.
 
+import { Ja } from './Ja';
+
 interface Props {
   furigana: boolean;
   onFurigana: () => void;
@@ -34,20 +36,26 @@ export function CardToolbar({ furigana, onFurigana, english, onEnglish, englishE
           <span className="tool-icon" aria-hidden="true">
             En
           </span>
-          <span className="tool-label">英語</span>
+          <span className="tool-label">
+            <Ja r="{英語|えいご}" />
+          </span>
         </button>
       )}
       <button type="button" className={`tool-btn${bookmarked ? ' is-on' : ''}`} aria-pressed={bookmarked} onClick={onBookmark}>
         <span className="tool-icon" aria-hidden="true">
           {bookmarked ? '★' : '☆'}
         </span>
-        <span className="tool-label">保存</span>
+        <span className="tool-label">
+          <Ja r="{保存|ほぞん}" />
+        </span>
       </button>
       <button type="button" className={`tool-btn${flagged ? ' is-on is-flag' : ''}`} aria-pressed={flagged} onClick={onFlag}>
         <span className="tool-icon" aria-hidden="true">
           ⚑
         </span>
-        <span className="tool-label">報告</span>
+        <span className="tool-label">
+          <Ja r="{報告|ほうこく}" />
+        </span>
       </button>
     </div>
   );

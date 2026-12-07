@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import { Ja, UiFuriganaContext } from './components/Ja';
 import { QUESTIONS } from './data/bank';
-import type { CategoryId } from './data/categories';
+import { QUESTION_SETS } from './data/sets';
 import { useAppUpdate } from './lib/pwa';
 import { newSeed } from './lib/random';
-import { buildCategorySession, buildDailySession, buildMistakesSession, localDay } from './lib/scheduler';
-import { NavContext, type Nav, type Route, type StudyMode } from './nav';
+import { buildCategorySession, buildDailySession, buildMistakesSession, buildSetSession, localDay } from './lib/scheduler';
+import { NavContext, type Nav, type Route, type StudyMode, type StudyTarget } from './nav';
 import { CategoryPicker } from './screens/CategoryPicker';
 import { Home } from './screens/Home';
 import { MockExam } from './screens/MockExam';
@@ -33,16 +34,17 @@ function Shell() {
 
   const { progress, settings } = store.data;
   const startStudy = useCallback(
-    (mode: StudyMode, category?: CategoryId) => {
+    (mode: StudyMode, target: StudyTarget = {}) => {
       const seed = newSeed();
-      const ids =
-        mode === 'daily'
-          ? buildDailySession(QUESTIONS, progress, { size: settings.sessionSize, today: localDay(), seed })
-          : mode === 'category' && category
-            ? buildCategorySession(QUESTIONS, progress, category, seed)
-            : buildMistakesSession(QUESTIONS, progress, seed);
+      const { category, set } = target;
+      const inSet = QUESTION_SETS.find((s) => s.id === set)?.test;
+      let ids: string[] = [];
+      if (mode === 'daily') ids = buildDailySession(QUESTIONS, progress, { size: settings.sessionSize, today: localDay(), seed });
+      else if (mode === 'category' && category) ids = buildCategorySession(QUESTIONS, progress, category, seed);
+      else if (mode === 'set' && inSet) ids = buildSetSession(QUESTIONS, progress, inSet, { size: settings.sessionSize, seed });
+      else if (mode === 'mistakes') ids = buildMistakesSession(QUESTIONS, progress, seed);
       if (ids.length === 0) return false;
-      setRoute({ name: 'study', session: { mode, category, ids, key: seed } });
+      setRoute({ name: 'study', session: { mode, category, set, ids, key: seed } });
       return true;
     },
     [progress, settings.sessionSize],
@@ -50,10 +52,19 @@ function Shell() {
 
   const nav = useMemo<Nav>(() => ({ go, home, startStudy, update }), [go, home, startStudy, update]);
 
+  // Settings → ふりがな is the global switch for furigana on UI labels (cards start from it too).
+  // Until the settings are loaded, furigana is shown (the default).
+  const furigana = store.ready ? settings.furigana : true;
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('furigana', furigana);
+  }, [furigana]);
+
   if (!store.ready) {
     return (
       <div className="screen screen--center">
-        <p className="muted">読み込み中… / Loading…</p>
+        <p className="muted">
+          <Ja r="{読|よ}み{込|こ}み{中|ちゅう}… / Loading…" />
+        </p>
       </div>
     );
   }
@@ -87,13 +98,15 @@ function Shell() {
   }
 
   return (
-    <NavContext.Provider value={nav}>
-      {screen}
-      {store.saveError && (
-        <div className="toast toast--error" role="alert">
-          {store.saveError}
-        </div>
-      )}
-    </NavContext.Provider>
+    <UiFuriganaContext.Provider value={furigana}>
+      <NavContext.Provider value={nav}>
+        {screen}
+        {store.saveError && (
+          <div className="toast toast--error" role="alert">
+            <Ja r={store.saveError} />
+          </div>
+        )}
+      </NavContext.Provider>
+    </UiFuriganaContext.Provider>
   );
 }

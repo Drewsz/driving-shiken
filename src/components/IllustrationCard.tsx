@@ -7,6 +7,7 @@ import type { IllustrationChoice } from '../lib/scoring';
 import { AnswerButtons } from './AnswerButtons';
 import { Explanation } from './Explanation';
 import { Furigana } from './Furigana';
+import { Ja } from './Ja';
 
 interface Props {
   q: IllustrationQuestion;
@@ -60,25 +61,33 @@ export function IllustrationCard({ q, choices, onChoose, revealed, furigana, eng
         <div className={`result-banner ${!answeredAll ? 'is-neutral' : rightCount === 3 ? 'is-right' : 'is-wrong'}`} role="status">
           {answeredAll && rightCount === 3 ? (
             <>
-              <strong>✓ 2点</strong>
-              <span className="en-sub">3問すべて正解 · all three right, 2 points</span>
+              <strong>
+                <Ja r="✓ 2{点|てん}" />
+              </strong>
+              <span className="en-sub">
+                <Ja r="3{問|もん}すべて{正解|せいかい} · all three right, 2 points" />
+              </span>
             </>
           ) : answeredAll ? (
             <>
-              <strong>✗ 0点</strong>
+              <strong>
+                <Ja r="✗ 0{点|てん}" />
+              </strong>
               <span className="en-sub">
-                {rightCount} / 3 正解 · 3問すべて正解で2点 (all three must be right)
+                <Ja r={`${rightCount} / 3 {正解|せいかい} · 3{問|もん}すべて{正解|せいかい}で2{点|てん} (all three must be right)`} />
               </span>
             </>
           ) : (
             <>
-              <strong>正解: {q.statements.map((s) => (s.answer ? '○' : '×')).join(' ')}</strong>
+              <strong>
+                <Ja r={`{正解|せいかい}: ${q.statements.map((s) => (s.answer ? '○' : '×')).join(' ')}`} />
+              </strong>
               <span className="en-sub">Answers (1)(2)(3)</span>
             </>
           )}
         </div>
       )}
-      {revealed && <Explanation ja={q.explanation} en={q.explanationEn} source={q.source} />}
+      {revealed && <Explanation ja={q.explanation} reading={q.explanationReading} furigana={furigana} en={q.explanationEn} source={q.source} />}
     </article>
   );
 }

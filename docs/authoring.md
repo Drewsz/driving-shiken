@@ -72,6 +72,7 @@ an ordinary car (普通自動車) unless the statement explicitly names another 
   "statementEn": "Parking and stopping are both prohibited in an intersection and within 5 m of its edges.",
   "answer": true,
   "explanation": "交差点とその端から5メートル以内の場所は、駐停車禁止場所です。",
+  "explanationReading": "{交差点|こうさてん}とその{端|はし}から5メートル{以内|いない}の{場所|ばしょ}は、{駐停車禁止場所|ちゅうていしゃきんしばしょ}です。",
   "explanationEn": "An intersection and the area within 5 m of its edges is a no-stopping, no-parking place.",
   "trap": "number",
   "source": "教則 第5章 第8節 2(1)",
@@ -87,10 +88,13 @@ Field rules:
   with Japanese units (`5メートル`, `時速30キロメートル`, `30日`). No furigana or brackets in the statement.
 - `reading`: the statement with ruby markup `{漢字|かんじ}` around every word that contains kanji. Ruby is hiragana.
   Group compounds as one unit (`{交差点|こうさてん}`, not per character). Do not mark kana, numerals or punctuation.
-  Removing the markup must give back `statement` exactly — the validator checks this character by character.
+  Removing the markup must give back `statement` exactly — the validator checks this character by character, and
+  also rejects any kanji left outside the markup.
 - `statementEn`: a faithful English gloss of the statement itself (not the answer).
 - `answer`: `true` = ○ (correct statement), `false` = × (incorrect statement).
 - `explanation`: Japanese, 1–3 sentences. For × say what is wrong and state the correct rule. Quote numbers exactly.
+- `explanationReading`: the explanation with the same ruby markup rules as `reading`. Required for every question
+  (text and illustration).
 - `explanationEn`: faithful English version of the explanation.
 - `trap`: one of `number`, `absolute` (必ず, いかなる場合も, 絶対に), `obligation` (しなければならない vs するようにする /
   してはならない vs しないようにする), `exception` (a rule with an exception the statement ignores or invents),
@@ -121,3 +125,41 @@ Field rules:
 For every question: re-read the cited 教則 passage, confirm the answer, confirm the statement has exactly one
 reading, and confirm the explanation matches. Then run `npm run validate -- <category>` until it passes with no
 errors and no balance warnings.
+
+## Special sets
+
+### Numbers (`数字の問題`)
+
+Automatic: every text question whose `trap` is `number` or whose statement contains a digit (see `src/data/sets.ts`).
+When a question turns on a number, tag it `trap: "number"` and write the number in the statement with half-width digits.
+Number questions should cover speeds, distances, lengths/widths/heights, weights, times and durations, ages, counts and
+ratios — every number the 教則 states that a driver must know. For × versions, change the number to a plausible wrong
+value that makes the statement clearly false (if the real limit is 10メートル, "5メートル以内は禁止" is still literally
+true, so use a form like "8メートル離れていれば駐停車できる" instead).
+
+### Often missed (`よく間違える問題`)
+
+Curated: set `"oftenMissed": true` on text questions that test a classic ひっかけ point — where test-takers commonly
+answer wrongly because of wording, a look-alike term, a forgotten exception or a confusable number. There are no
+published statistics; use these patterns:
+
+- Look-alike terms: 徐行 / 一時停止, 駐車 / 停車, 追越し / 追抜き / 進路変更, 安全地帯 / 立入り禁止部分 / 停止禁止部分,
+  車両通行止め / 車両進入禁止 / 通行止め, 駐車禁止 / 駐停車禁止, 優先道路 / 前方優先道路, 最高速度 / 最低速度,
+  専用通行帯 / 優先通行帯, 路側帯の種類, はみ出し禁止 / 追越し禁止.
+- Absolute words that ignore an exception (必ず, いかなる場合も, すべて, 絶対に), and invented absolutes.
+- Duty vs recommendation (しなければならない vs するようにする / 努力義務).
+- Commonly forgotten exceptions: overtaking at intersections on a 優先道路, passing a signalled 踏切 on green, 左折可,
+  emergency vehicles near vs away from intersections, the yellow light when you cannot stop safely, keeping right on a
+  one-way road, the 3.5メートル rule's exceptions, hill crests vs steep downhills (追越し禁止 vs 徐行).
+- Number pairs people confuse: 5 / 10 メートル (駐停車禁止), 1 / 3 / 5 メートル (駐車禁止), 30メートル (追越し禁止,
+  合図), 3秒前, expressway and statutory speeds, loading limits.
+
+Aim for roughly 20–35% of each category's text questions; flag only questions where the trap is the point.
+
+### Favourites (`お気に入り問題`)
+
+The owner's own saved review questions, kept in their exact original wording at the owner's request
+(`src/data/questions/favorites-*.json`). Records have `"favorite": true`, ids `fav-NNNN` (the number from the owner's
+review PDF), `verified: true`, and the owner's English explanation in `explanationEn` with a Japanese version in
+`explanation`. `source` cites the 教則 where possible, otherwise the law. They are excluded from the ○/× balance check
+and use the `motorcycles` category for 二輪車 questions.

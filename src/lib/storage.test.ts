@@ -6,6 +6,7 @@ import {
   DEFAULT_SETTINGS,
   emptyAppData,
   exportFileName,
+  migrateSettings,
   parseProgressImport,
   reconcileMockSession,
   sanitizeCardProgress,
@@ -13,6 +14,7 @@ import {
   sanitizeSettings,
   setBookmark,
   setFlag,
+  SETTINGS_VERSION,
   type AppData,
   type MockSession,
 } from './storage';
@@ -55,7 +57,7 @@ function sampleData(): AppData {
     remainingMs: 1234,
     updatedAt: NOW.toISOString(),
   };
-  d.settings = { furigana: true, english: false, sessionSize: 30, mockTimer: true };
+  d.settings = { furigana: false, english: false, sessionSize: 30, mockTimer: true, version: SETTINGS_VERSION };
   return d;
 }
 
@@ -112,12 +114,51 @@ describe('sanitizers', () => {
     expect(sanitizeSettings({ sessionSize: 10, mockTimer: true })).toEqual({ ...DEFAULT_SETTINGS, sessionSize: 10, mockTimer: true });
   });
 
+  it('furigana is on by default', () => {
+    expect(DEFAULT_SETTINGS.furigana).toBe(true);
+    expect(emptyAppData().settings.furigana).toBe(true);
+  });
+
   it('sanitizeMockSession validates ids and clamps the index', () => {
     expect(sanitizeMockSession({ questionIds: [] })).toBeNull();
     const s = sanitizeMockSession({ questionIds: ['a', 'b'], index: 7, answers: { a: true, b: 'x' }, timerEnabled: true })!;
     expect(s.index).toBe(1);
     expect(s.answers).toEqual({ a: true });
     expect(s.remainingMs).toBe(50 * 60 * 1000);
+  });
+});
+
+describe('settings migration', () => {
+  // Settings saved by the app before furigana became the default (no version field).
+  const v1 = { furigana: false, english: true, sessionSize: 10, mockTimer: true };
+
+  it('turns furigana on once for settings saved before v2, keeping everything else', () => {
+    const r = migrateSettings(v1);
+    expect(r.migrated).toBe(true);
+    expect(r.settings).toEqual({ furigana: true, english: true, sessionSize: 10, mockTimer: true, version: SETTINGS_VERSION });
+  });
+
+  it('respects the user choice after the migration has run', () => {
+    // The migrated settings are saved; the user then turns furigana off and that is saved too.
+    const saved = { ...migrateSettings(v1).settings, furigana: false };
+    const r = migrateSettings(JSON.parse(JSON.stringify(saved)));
+    expect(r.migrated).toBe(false);
+    expect(r.settings.furigana).toBe(false);
+    expect(migrateSettings({ ...v1, version: SETTINGS_VERSION }).settings.furigana).toBe(false);
+  });
+
+  it('nothing saved yet: defaults, nothing to write back', () => {
+    expect(migrateSettings(undefined)).toEqual({ settings: DEFAULT_SETTINGS, migrated: false });
+  });
+
+  it('an old progress export also gets furigana on; a new one keeps its choice', () => {
+    const old = { ...buildProgressExport(emptyAppData(), META), settings: v1 };
+    const r1 = parseProgressImport(JSON.stringify(old));
+    expect(r1.ok && r1.data.settings.furigana).toBe(true);
+    const data = emptyAppData();
+    data.settings.furigana = false;
+    const r2 = parseProgressImport(JSON.stringify(buildProgressExport(data, META)));
+    expect(r2.ok && r2.data.settings.furigana).toBe(false);
   });
 });
 

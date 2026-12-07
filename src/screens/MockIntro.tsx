@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { QUESTION_BY_ID, QUESTIONS } from '../data/bank';
+import { Ja } from '../components/Ja';
 import { BackButton, Screen } from '../components/Screen';
 import { newSeed } from '../lib/random';
+import { fun, mon, ten } from '../lib/ruby';
 import { buildMockExam } from '../lib/scheduler';
 import { maxPointsFor } from '../lib/scoring';
 import { MOCK_DURATION_MS } from '../lib/storage';
@@ -50,12 +52,13 @@ export function MockIntro() {
       left={<BackButton onClick={nav.home} />}
       title={
         <span>
-          模擬試験<span className="en-sub">Mock exam</span>
+          <Ja r="{模擬|もぎ}{試験|しけん}" />
+          <span className="en-sub">Mock exam</span>
         </span>
       }
       footer={
         <button type="button" className="btn btn-primary btn-xl" disabled={preview.total === 0} onClick={start}>
-          開始
+          <Ja r="{開始|かいし}" />
           <small>Start</small>
         </button>
       }
@@ -63,36 +66,42 @@ export function MockIntro() {
       <section className="panel">
         <ul className="rules">
           <li>
-            文章問題 {preview.text}問 (各1点) + イラスト問題 {preview.ill}問 (各2点)
+            <Ja r={`{文章|ぶんしょう}{問題|もんだい} ${mon(preview.text)} ({各|かく}${ten(1)}) + イラスト{問題|もんだい} ${mon(preview.ill)} ({各|かく}${ten(2)})`} />
             <span className="en-sub">Text questions 1 pt each; illustration questions 2 pts, only if all three statements are right</span>
           </li>
           <li>
-            90点以上で合格 (100点満点)
+            <Ja r={`${ten(90)}{以上|いじょう}で{合格|ごうかく} (${ten(100)}{満点|まんてん})`} />
             <span className="en-sub">Pass mark 90 / 100. Unanswered counts as wrong.</span>
           </li>
           <li>
-            提出するまで、前後に移動して答えを変えられます。採点は最後だけです。
+            <Ja r="{提出|ていしゅつ}するまで、{前後|ぜんご}に{移動|いどう}して{答|こた}えを{変|か}えられます。{採点|さいてん}は{最後|さいご}だけです。" />
             <span className="en-sub">Move back and forth and change answers until you submit. No feedback until the end.</span>
           </li>
           <li>
-            解答はすぐに保存され、中断しても後で再開できます。
+            <Ja r="{解答|かいとう}はすぐに{保存|ほぞん}され、{中断|ちゅうだん}しても{後|あと}で{再開|さいかい}できます。" />
             <span className="en-sub">Every answer is saved — pause any time and resume later.</span>
           </li>
         </ul>
         {!full && preview.total > 0 && (
           <p className="notice">
-            現在の問題数では {preview.total}問 ({preview.maxPoints}点満点) です。得点は100点満点に換算します。
+            <Ja
+              r={`{現在|げんざい}の{問題数|もんだいすう}では ${mon(preview.total)} (${ten(preview.maxPoints)}{満点|まんてん}) です。{得点|とくてん}は${ten(100)}{満点|まんてん}に{換算|かんさん}します。`}
+            />
             <span className="en-sub">
               The bank is still small: this exam has {preview.total} cards ({preview.maxPoints} points), scaled to 100.
             </span>
           </p>
         )}
-        {preview.total === 0 && <p className="notice">問題データがありません。 · No questions available.</p>}
+        {preview.total === 0 && (
+          <p className="notice">
+            <Ja r="{問題|もんだい}データがありません。" /> · No questions available.
+          </p>
+        )}
       </section>
 
       <label className="toggle-row">
         <span>
-          50分タイマー
+          <Ja r={`${fun(50)}タイマー`} />
           <span className="en-sub">50-minute countdown (pauses while the app is closed)</span>
         </span>
         <input type="checkbox" className="switch" checked={timer} onChange={(e) => setTimer(e.target.checked)} />
@@ -101,7 +110,8 @@ export function MockIntro() {
       {history.length > 0 && (
         <section>
           <h3 className="section-label">
-            これまでの結果<span className="en-sub">Recent results</span>
+            <Ja r="これまでの{結果|けっか}" />
+            <span className="en-sub">Recent results</span>
           </h3>
           <ul className="list">
             {history.map((h) => (
@@ -111,8 +121,12 @@ export function MockIntro() {
                     <span className="list-title">{new Date(h.date).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })}</span>
                   </span>
                   <span className="list-side">
-                    <strong className={h.passed ? 'text-right' : 'text-wrong'}>{h.score}点</strong>
-                    <span className="small">{h.passed ? '合格' : '不合格'}</span>
+                    <strong className={h.passed ? 'text-right' : 'text-wrong'}>
+                      <Ja r={ten(h.score)} />
+                    </strong>
+                    <span className="small">
+                      <Ja r={h.passed ? '{合格|ごうかく}' : '{不合格|ふごうかく}'} />
+                    </span>
                   </span>
                 </button>
               </li>

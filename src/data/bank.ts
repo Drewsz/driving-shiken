@@ -15,8 +15,18 @@ function load(): { questions: Question[]; issues: string[] } {
       issues.push(`${file}: not an array`);
       continue;
     }
-    for (const q of data) {
-      const errs = validateQuestion(q);
+    for (const raw of data) {
+      let q: unknown = raw;
+      let errs = validateQuestion(q);
+      // A broken explanationReading (e.g. a file mid-edit) only loses the furigana: keep the question without it.
+      if (errs.length && typeof raw === 'object' && raw !== null && 'explanationReading' in raw) {
+        const { explanationReading: _dropped, ...rest } = raw as Record<string, unknown>;
+        if (validateQuestion(rest).length === 0) {
+          console.warn(`[bank] ${file}: ignoring explanationReading`, errs);
+          q = rest;
+          errs = [];
+        }
+      }
       if (errs.length) {
         issues.push(...errs.map((e) => `${file}: ${e}`));
         continue;

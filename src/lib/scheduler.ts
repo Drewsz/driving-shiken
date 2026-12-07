@@ -162,6 +162,45 @@ export function buildCategorySession(questions: readonly Question[], progress: P
   ).map((q) => q.id);
 }
 
+/** A seen card counts as shaky (picked before unseen cards in a set session) below this accuracy or box. */
+export const SHAKY_ACCURACY = 0.8;
+export const SHAKY_MAX_BOX = 2;
+
+/**
+ * Order for the cross-category sets (よく間違える問題, 数字の問題), weakest first:
+ *  1. on the Mistakes list or last answered wrong,
+ *  2. seen but shaky (box ≤ 2 or accuracy < 80%),
+ *  3. never answered,
+ *  4. everything else (well known).
+ * Within a tier: lower box first, then lower accuracy. Remaining ties are shuffled, so repeated sessions vary.
+ */
+export function setOrder(questions: readonly Question[], progress: ProgressMap, seed: number): Question[] {
+  const rand = mulberry32(seed);
+  const key = (q: Question) => {
+    const p = progress[q.id];
+    if (!p || p.seen === 0) return { tier: 2, box: 1, acc: 0 };
+    const acc = p.correct / p.seen;
+    const tier = p.inMistakes || p.lastCorrect === false ? 0 : p.box <= SHAKY_MAX_BOX || acc < SHAKY_ACCURACY ? 1 : 3;
+    return { tier, box: p.box, acc };
+  };
+  return shuffle(questions, rand)
+    .map((q) => ({ q, k: key(q) }))
+    .sort((a, b) => a.k.tier - b.k.tier || a.k.box - b.k.box || a.k.acc - b.k.acc)
+    .map((x) => x.q);
+}
+
+export interface SetOptions {
+  size: number;
+  seed: number;
+}
+
+/** Up to `size` cards from the set (`inSet` = the set's test, e.g. isNumberQuestion), weakest first. */
+export function buildSetSession(questions: readonly Question[], progress: ProgressMap, inSet: (q: Question) => boolean, opts: SetOptions): string[] {
+  return setOrder(questions.filter(inSet), progress, opts.seed)
+    .slice(0, Math.max(0, opts.size))
+    .map((q) => q.id);
+}
+
 /** Cards on the Mistakes list, in random order. */
 export function buildMistakesSession(questions: readonly Question[], progress: ProgressMap, seed: number): string[] {
   return shuffle(

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { QUESTIONS } from '../data/bank';
 import { CATEGORIES, type CategoryId } from '../data/categories';
+import { Ja } from '../components/Ja';
 import { BackButton, Screen } from '../components/Screen';
 import { isDue, localDay } from '../lib/scheduler';
 import { useNav } from '../nav';
@@ -31,16 +32,28 @@ export function CategoryPicker() {
   }, [data.progress]);
 
   return (
-    <Screen left={<BackButton onClick={nav.home} />} title={<span>分野別<span className="en-sub">Category drill</span></span>}>
-      <p className="muted hint">苦手な問題から順に出題します。 · Weakest cards first.</p>
+    <Screen
+      left={<BackButton onClick={nav.home} />}
+      title={
+        <span>
+          <Ja r="{分野別|ぶんやべつ}" />
+          <span className="en-sub">Category drill</span>
+        </span>
+      }
+    >
+      <p className="muted hint">
+        <Ja r="{苦手|にがて}な{問題|もんだい}から{順|じゅん}に{出題|しゅつだい}します。" /> · Weakest cards first.
+      </p>
       <ul className="list">
         {rows.map((r) => {
           const acc = r.answers ? Math.round((r.correct / r.answers) * 100) : null;
           return (
             <li key={r.id}>
-              <button type="button" className="list-item" disabled={r.total === 0} onClick={() => nav.startStudy('category', r.id)}>
+              <button type="button" className="list-item" disabled={r.total === 0} onClick={() => nav.startStudy('category', { category: r.id })}>
                 <span className="list-main">
-                  <span className="list-title">{r.ja}</span>
+                  <span className="list-title">
+                    <Ja r={r.reading} />
+                  </span>
                   <span className="en-sub">{r.en}</span>
                 </span>
                 <span className="list-side">

@@ -9,12 +9,14 @@ import {
   buildDailySession,
   buildMistakesSession,
   buildMockExam,
+  buildSetSession,
   emptyProgress,
   isDue,
   localDay,
   type CardProgress,
   type ProgressMap,
 } from './scheduler';
+import { isFavorite, isNumberQuestion, isOftenMissed, QUESTION_SETS } from '../data/sets';
 import { mulberry32 } from './random';
 import { illBank, textBank, textQ } from './test-helpers';
 
@@ -195,9 +197,10 @@ describe('allocateProportional', () => {
 });
 
 describe('buildMockExam', () => {
-  // A realistic bank: 300 text questions over 17 categories (uneven) + 15 illustration.
-  const sizes = [30, 30, 20, 20, 20, 25, 20, 10, 25, 15, 25, 10, 15, 10, 10, 10, 5];
+  // A realistic bank: ~300 text questions spread unevenly over every text category + 15 illustration.
+  const SIZE_PATTERN = [30, 30, 20, 20, 20, 25, 20, 10, 25, 15, 25, 10, 15, 10, 10, 10, 5];
   const textCats = CATEGORY_IDS.filter((c) => c !== 'hazard');
+  const sizes = textCats.map((_, i) => SIZE_PATTERN[i % SIZE_PATTERN.length]);
   const bank: Question[] = [...textCats.flatMap((c, i) => textBank(c, sizes[i])), ...illBank(15)];
 
   it('selects 90 text + 5 illustration, illustration last, no duplicates', () => {
@@ -237,5 +240,79 @@ describe('buildMockExam', () => {
     expect(ids.slice(8)).toEqual(expect.arrayContaining(['scene-0001', 'scene-0002']));
     expect(buildMockExam([], { seed: 1 })).toEqual([]);
     expect(buildMockExam(illBank(8), { seed: 1 })).toHaveLength(5);
+  });
+});
+
+describe('buildSetSession (favourites / often missed / numbers)', () => {
+  // Mixed bank: plain text, number questions (digit or trap "number"), often-missed flags, an illustration.
+  // Fixture statements default to the id (which has digits), so give the plain ones a digit-free statement.
+  const plain = textBank('signals', 4).map((q) => ({ ...q, statement: '信号に従う。', reading: '信号に従う。' }));
+  const numbers = [
+    textQ('speed-distance-0001', 'speed-distance', true, { statement: '最高速度は時速60キロメートルである。' }),
+    textQ('speed-distance-0002', 'speed-distance', false, { statement: '車間距離は十分にとる。', trap: 'number' }),
+    textQ('parking-stopping-0001', 'parking-stopping', true, { statement: '交差点から５メートル以内は駐車禁止。' }),
+  ];
+  const often = [
+    textQ('overtaking-0001', 'overtaking', false, { statement: '追越し禁止。', oftenMissed: true }),
+    textQ('overtaking-0002', 'overtaking', true, { statement: '1台なら追い越してよい。', oftenMissed: true }),
+  ];
+  const favs = [
+    textQ('fav-0001', 'signals', true, { statement: '黄色の灯火の信号では止まる。', favorite: true, verified: true }),
+    textQ('fav-0002', 'parking-stopping', false, { statement: '坂の頂上付近は駐車禁止。', favorite: true, verified: true }),
+  ];
+  const ill = illBank(1);
+  const bank: Question[] = [...plain, ...numbers, ...often, ...favs, ...ill];
+  const opts = { size: 20, seed: 1 };
+
+  it('takes only the cards in each set', () => {
+    expect(buildSetSession(bank, {}, isNumberQuestion, opts).sort()).toEqual(
+      ['overtaking-0002', 'parking-stopping-0001', 'speed-distance-0001', 'speed-distance-0002'].sort(),
+    );
+    expect(buildSetSession(bank, {}, isOftenMissed, opts).sort()).toEqual(['overtaking-0001', 'overtaking-0002']);
+    expect(buildSetSession(bank, {}, isFavorite, opts).sort()).toEqual(['fav-0001', 'fav-0002']);
+    // Through the contract in data/sets.ts, as the app does.
+    const bySet = Object.fromEntries(QUESTION_SETS.map((s) => [s.id, buildSetSession(bank, {}, s.test, opts).length]));
+    expect(bySet).toEqual({ favorites: 2, 'often-missed': 2, numbers: 4 });
+  });
+
+  it('returns nothing for an empty set', () => {
+    expect(buildSetSession(textBank('signals', 5), {}, isOftenMissed, opts)).toEqual([]);
+    expect(buildSetSession(textBank('signals', 5), {}, isFavorite, opts)).toEqual([]);
+    expect(buildSetSession([], {}, isNumberQuestion, opts)).toEqual([]);
+  });
+
+  it('caps the session at the chosen size', () => {
+    const many = textBank('speed-distance', 40).map((q) => ({ ...q, trap: 'number' as const }));
+    for (const size of [10, 20, 30]) expect(buildSetSession(many, {}, isNumberQuestion, { size, seed: 3 })).toHaveLength(size);
+    expect(buildSetSession(many, {}, isNumberQuestion, { size: 0, seed: 3 })).toEqual([]);
+  });
+
+  it('orders weakest first: mistakes / last wrong, then shaky, then unseen, then well known', () => {
+    const qs = textBank('speed-distance', 8).map((q) => ({ ...q, trap: 'number' as const }));
+    const id = (n: number) => qs[n - 1].id;
+    const progress: ProgressMap = {};
+    const p = (over: Partial<CardProgress>): CardProgress => ({ ...emptyProgress(), seen: 4, correct: 4, due: TODAY, ...over });
+    progress[id(1)] = p({ box: 5, correct: 4, streak: 4 }); // well known (box 5, 100%)
+    progress[id(2)] = p({ box: 4, correct: 3, streak: 3 }); // shaky: 3/4 = 75% accuracy
+    progress[id(3)] = p({ box: 1, correct: 2, lastCorrect: false, inMistakes: true }); // mistake
+    progress[id(4)] = p({ box: 2, correct: 3, streak: 1, inMistakes: false, lastCorrect: true }); // shaky (box 2)
+    progress[id(5)] = p({ box: 3, correct: 2, streak: 1, lastCorrect: false }); // last answered wrong
+    progress[id(6)] = p({ box: 4, correct: 4, streak: 4 }); // well known, lower box than #1
+    // 7 and 8 unseen
+    const order = buildSetSession(qs, progress, isNumberQuestion, { size: 20, seed: 9 });
+    expect(order.slice(0, 2)).toEqual([id(3), id(5)]); // tier 0, lower box first
+    expect(order.slice(2, 4)).toEqual([id(4), id(2)]); // shaky: box 2, then box 4 (75%)
+    expect(order.slice(4, 6).sort()).toEqual([id(7), id(8)].sort()); // unseen
+    expect(order.slice(6)).toEqual([id(6), id(1)]); // well known: box 4, then box 5
+    // With a cap, the weakest are the ones kept.
+    expect(buildSetSession(qs, progress, isNumberQuestion, { size: 3, seed: 9 })).toEqual([id(3), id(5), id(4)]);
+  });
+
+  it('breaks ties randomly, so repeated sessions vary', () => {
+    const qs = textBank('speed-distance', 30).map((q) => ({ ...q, trap: 'number' as const }));
+    const orders = new Set([1, 2, 3, 4, 5].map((seed) => buildSetSession(qs, {}, isNumberQuestion, { size: 10, seed }).join()));
+    expect(orders.size).toBeGreaterThan(1);
+    // Same seed, same session.
+    expect(buildSetSession(qs, {}, isNumberQuestion, { size: 10, seed: 7 })).toEqual(buildSetSession(qs, {}, isNumberQuestion, { size: 10, seed: 7 }));
   });
 });

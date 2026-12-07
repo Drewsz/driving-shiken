@@ -3,7 +3,7 @@
 import type { CategoryId } from '../data/categories';
 import type { IllustrationQuestion, TextQuestion } from '../data/schema';
 
-export function textQ(id: string, category: CategoryId, answer = true): TextQuestion {
+export function textQ(id: string, category: CategoryId, answer = true, extra: Partial<TextQuestion> = {}): TextQuestion {
   return {
     id,
     type: 'text',
@@ -18,6 +18,7 @@ export function textQ(id: string, category: CategoryId, answer = true): TextQues
     source: '教則 第5章 第8節',
     image: null,
     verified: false,
+    ...extra,
   };
 }
 

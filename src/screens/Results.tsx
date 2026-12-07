@@ -2,16 +2,23 @@ import { useState } from 'react';
 import { QUESTION_BY_ID } from '../data/bank';
 import { CATEGORIES } from '../data/categories';
 import { CardReviewer } from '../components/CardReviewer';
+import { Ja, QuestionText } from '../components/Ja';
 import { BackButton, Screen } from '../components/Screen';
+import { byou, fun, ten } from '../lib/ruby';
 import { MOCK_DURATION_MS } from '../lib/storage';
 import { PASS_MARK } from '../lib/scoring';
 import { useNav } from '../nav';
 import { useStore } from '../state';
 
+/** "12分05秒" with furigana markup. */
 function minutes(ms: number): string {
-  const m = Math.floor(ms / 60000);
-  const s = Math.round((ms % 60000) / 1000);
-  return `${m}分${String(s).padStart(2, '0')}秒`;
+  let m = Math.floor(ms / 60000);
+  let s = Math.round((ms % 60000) / 1000);
+  if (s === 60) {
+    m++;
+    s = 0;
+  }
+  return `${fun(m)}${byou(String(s).padStart(2, '0'))}`;
 }
 
 export function Results({ entryId }: { entryId: string }) {
@@ -22,8 +29,10 @@ export function Results({ entryId }: { entryId: string }) {
 
   if (!entry) {
     return (
-      <Screen left={<BackButton onClick={nav.home} />} title="結果">
-        <p className="muted">結果が見つかりません。 · Result not found.</p>
+      <Screen left={<BackButton onClick={nav.home} />} title={<Ja r="{結果|けっか}" />}>
+        <p className="muted">
+          <Ja r="{結果|けっか}が{見|み}つかりません。" /> · Result not found.
+        </p>
       </Screen>
     );
   }
@@ -36,7 +45,8 @@ export function Results({ entryId }: { entryId: string }) {
         onClose={() => setReviewing(null)}
         title={
           <span>
-            間違えた問題<span className="en-sub">Missed questions</span>
+            <Ja r="{間違|まちが}えた{問題|もんだい}" />
+            <span className="en-sub">Missed questions</span>
           </span>
         }
       />
@@ -53,13 +63,14 @@ export function Results({ entryId }: { entryId: string }) {
       left={<BackButton onClick={nav.home} />}
       title={
         <span>
-          模擬試験 結果<span className="en-sub">Results · {new Date(entry.date).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+          <Ja r="{模擬|もぎ}{試験|しけん} {結果|けっか}" />
+          <span className="en-sub">Results · {new Date(entry.date).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })}</span>
         </span>
       }
       footer={
         <div className="btn-row">
           <button type="button" className="btn btn-secondary" onClick={() => nav.go({ name: data.mockSession ? 'mock' : 'mock-intro' })}>
-            もう一度
+            <Ja r="もう{一度|いちど}" />
             <small>Mock again</small>
           </button>
           <button type="button" className="btn btn-primary" onClick={nav.home}>
@@ -70,57 +81,77 @@ export function Results({ entryId }: { entryId: string }) {
       }
     >
       <section className={`score-card ${entry.passed ? 'is-pass' : 'is-fail'}`}>
-        <span className="score-verdict">{entry.passed ? '合格' : '不合格'}</span>
+        <span className="score-verdict">
+          <Ja r={entry.passed ? '{合格|ごうかく}' : '{不合格|ふごうかく}'} />
+        </span>
         <span className="score-big">
           {entry.score}
           <span className="score-of">/ 100</span>
         </span>
         <span className="muted">
-          {PASS_MARK}点以上で合格 · {entry.passed ? 'Pass' : 'Fail'}
+          <Ja r={`${ten(PASS_MARK)}{以上|いじょう}で{合格|ごうかく}`} /> · {entry.passed ? 'Pass' : 'Fail'}
         </span>
         {scaled && (
           <span className="muted small">
-            {entry.maxPoints}点満点中 {entry.points}点 → 100点満点に換算 (scaled)
+            <Ja r={`${ten(entry.maxPoints)}{満点|まんてん}{中|ちゅう} ${ten(entry.points)} → ${ten(100)}{満点|まんてん}に{換算|かんさん} (scaled)`} />
           </span>
         )}
-        {timedOut && <span className="notice small">時間切れで自動提出 · Time ran out</span>}
+        {timedOut && (
+          <span className="notice small">
+            <Ja r="{時間|じかん}{切|ぎ}れで{自動|じどう}{提出|ていしゅつ}" /> · Time ran out
+          </span>
+        )}
       </section>
 
       <dl className="breakdown">
         <div>
-          <dt>文章問題</dt>
+          <dt>
+            <Ja r="{文章|ぶんしょう}{問題|もんだい}" />
+          </dt>
           <dd>
             {entry.textCorrect} / {entry.textTotal}
           </dd>
         </div>
         <div>
-          <dt>イラスト問題</dt>
+          <dt>
+            <Ja r="イラスト{問題|もんだい}" />
+          </dt>
           <dd>
-            {entry.illustrationCorrect} / {entry.illustrationTotal} <span className="muted small">({entry.illustrationCorrect * 2}点)</span>
+            {entry.illustrationCorrect} / {entry.illustrationTotal}{' '}
+            <span className="muted small">
+              (<Ja r={ten(entry.illustrationCorrect * 2)} />)
+            </span>
           </dd>
         </div>
         <div>
-          <dt>未回答</dt>
+          <dt>
+            <Ja r="{未回答|みかいとう}" />
+          </dt>
           <dd>{entry.unanswered}</dd>
         </div>
         {entry.elapsedMs !== null && (
           <div>
-            <dt>時間</dt>
-            <dd>{minutes(entry.elapsedMs)}</dd>
+            <dt>
+              <Ja r="{時間|じかん}" />
+            </dt>
+            <dd>
+              <Ja r={minutes(entry.elapsedMs)} />
+            </dd>
           </div>
         )}
       </dl>
 
       {entry.missed.length > 0 && (
         <button type="button" className="btn btn-primary btn-lg btn-block" onClick={() => setReviewing(0)}>
-          間違えた問題を見る ({entry.missed.length})
+          <Ja r={`{間違|まちが}えた{問題|もんだい}を{見|み}る (${entry.missed.length})`} />
           <small>Step through missed questions</small>
         </button>
       )}
 
       <section>
         <h3 className="section-label">
-          分野別の正答率<span className="en-sub">Accuracy by category</span>
+          <Ja r="{分野別|ぶんやべつ}の{正答率|せいとうりつ}" />
+          <span className="en-sub">Accuracy by category</span>
         </h3>
         <ul className="cat-scores">
           {cats.map((c) => {
@@ -129,7 +160,7 @@ export function Results({ entryId }: { entryId: string }) {
               <li key={c.id}>
                 <div className="cat-score-row">
                   <span>
-                    {c.ja}
+                    <Ja r={c.reading} />
                     <span className="en-sub">{c.en}</span>
                   </span>
                   <span className={pct < 90 ? 'text-wrong' : ''}>
@@ -148,7 +179,8 @@ export function Results({ entryId }: { entryId: string }) {
       {entry.missed.length > 0 && (
         <section>
           <h3 className="section-label">
-            間違えた問題<span className="en-sub">Missed</span>
+            <Ja r="{間違|まちが}えた{問題|もんだい}" />
+            <span className="en-sub">Missed</span>
           </h3>
           <ul className="list">
             {entry.missed.map((m, i) => {
@@ -157,9 +189,9 @@ export function Results({ entryId }: { entryId: string }) {
                 <li key={m.id}>
                   <button type="button" className="list-item" onClick={() => setReviewing(i)}>
                     <span className="list-main">
-                      <span className="list-text">{q ? (q.type === 'text' ? q.statement : q.scene) : m.id}</span>
+                      <span className="list-text">{q ? <QuestionText q={q} /> : m.id}</span>
                     </span>
-                    <span className="list-side small">{m.choice === null ? '未回答' : '✗'}</span>
+                    <span className="list-side small">{m.choice === null ? <Ja r="{未回答|みかいとう}" /> : '✗'}</span>
                   </button>
                 </li>
               );

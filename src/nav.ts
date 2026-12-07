@@ -2,13 +2,19 @@
 
 import { createContext, useContext } from 'react';
 import type { CategoryId } from './data/categories';
+import type { QuestionSetId } from './data/sets';
 import type { AppUpdate } from './lib/pwa';
 
-export type StudyMode = 'daily' | 'category' | 'mistakes';
+export type StudyMode = 'daily' | 'category' | 'mistakes' | 'set';
 
-export interface StudySession {
-  mode: StudyMode;
+/** What to study within a mode: the category for 'category', the question set for 'set'. */
+export interface StudyTarget {
   category?: CategoryId;
+  set?: QuestionSetId;
+}
+
+export interface StudySession extends StudyTarget {
+  mode: StudyMode;
   ids: string[];
   /** Changes for every new session so screens remount. */
   key: number;
@@ -28,7 +34,7 @@ export interface Nav {
   go: (r: Route) => void;
   home: () => void;
   /** Build a session from the current progress and open it. Returns false when there is nothing to study. */
-  startStudy: (mode: StudyMode, category?: CategoryId) => boolean;
+  startStudy: (mode: StudyMode, target?: StudyTarget) => boolean;
   update: AppUpdate;
 }
 

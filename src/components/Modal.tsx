@@ -1,7 +1,7 @@
 import { useEffect, useId, type ReactNode } from 'react';
 
 /** Bottom sheet dialog (actions stay within thumb reach). */
-export function Modal({ title, children, actions, onClose }: { title: string; children?: ReactNode; actions: ReactNode; onClose?: () => void }) {
+export function Modal({ title, children, actions, onClose }: { title: ReactNode; children?: ReactNode; actions: ReactNode; onClose?: () => void }) {
   const id = useId();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

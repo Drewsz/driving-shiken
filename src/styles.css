@@ -193,6 +193,63 @@ p {
 }
 
 /* --------------------------------------------------------------------------
+   Furigana. Readings are half size, never selected or copied with the text. */
+
+ruby {
+  ruby-position: over;
+}
+
+rt {
+  font-size: 0.5em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+
+rt,
+rp {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Question text keeps the readings quieter than the text itself. */
+.card :is(.statement, .scene-text, .ill-text, .explanation-ja) rt {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* A Japanese UI label (components/Ja.tsx): one inline box, so a flex container treats it as one item. */
+.ja {
+  display: inline;
+}
+
+/*
+ * With furigana on (html.furigana), Japanese UI text that wraps gets room for the readings above each line.
+ * (Browsers grow a line box for ruby only when the leading is too small, so readings never overlap glyphs;
+ * this just keeps wrapped lines evenly spaced.)
+ */
+html.furigana
+  :is(.muted, .hint, .notice, .empty, .rules li, .modal-title, .modal-body p, .resume-detail, .pause-box p, .result-banner .en-sub, .toggle-row > span, .explanation-source):has(
+    ruby
+  ) {
+  line-height: 1.95;
+}
+
+/* Clamped previews clip at the line box, so each reading must fit inside its own line (≥ 2.25). */
+html.furigana :is(.list-text, .summary-text):has(ruby) {
+  line-height: 2.25;
+}
+
+html.furigana .answer-sub {
+  margin-top: 6px;
+}
+
+html.furigana .modal-title:has(ruby) {
+  padding-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
    Text helpers */
 
 .en-sub {
@@ -335,6 +392,17 @@ p {
 .btn-row > * {
   flex: 1;
   min-width: 0;
+}
+
+/* Question-set modes on Home: two columns; with an odd number of sets the first one spans the row. */
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.set-grid > .btn:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .btn-submit {
@@ -519,16 +587,6 @@ p {
   color: var(--text);
 }
 
-.badge-unverified {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 6px;
-  border: 1px solid currentColor;
-  background: var(--warn-soft);
-  color: var(--warn);
-}
-
 .card-toolbar {
   display: flex;
   gap: 6px;
@@ -596,12 +654,6 @@ p {
 
 .has-ruby {
   line-height: 2.25;
-}
-
-rt {
-  font-size: 0.52em;
-  font-weight: 400;
-  color: var(--muted);
 }
 
 .gloss {
@@ -738,6 +790,10 @@ rt {
   font-size: 17px;
   line-height: 1.8;
   margin: 0 0 10px;
+}
+
+.explanation-ja.has-ruby {
+  line-height: 2.2;
 }
 
 .explanation-en {
@@ -1065,17 +1121,40 @@ rt {
   color: var(--muted);
 }
 
-.select-row select {
+.select-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
   max-width: 65%;
   min-height: 48px;
-  padding: 0 10px;
+  padding: 4px 12px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font: inherit;
-  font-size: 16px; /* ≥16px avoids iOS zoom on focus */
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.select-btn-label {
+  min-width: 0;
+}
+
+.select-btn-caret {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.picker-list {
+  margin: 0;
+}
+
+.list-item.is-current {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
 }
 
 .flag-note {
@@ -1462,8 +1541,23 @@ rt {
   color: var(--on-strong);
 }
 
+/* Narrow phones: half-width buttons keep their labels on one line. */
+@media (max-width: 359px) {
+  :is(.btn-row, .set-grid) > .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 15px;
+  }
+}
+
 /* Very small phones (iPhone SE 1st gen: 320 × 568) */
 @media (max-height: 600px) {
+  .stat {
+    padding: 8px 12px;
+  }
+  .stat-value {
+    font-size: 24px;
+  }
   .answer-buttons--large .answer-btn {
     min-height: 92px;
   }

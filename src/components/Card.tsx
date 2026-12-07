@@ -4,6 +4,7 @@ import { imageUrl } from '../data/bank';
 import type { TextQuestion } from '../data/schema';
 import { Explanation } from './Explanation';
 import { Furigana } from './Furigana';
+import { Ja } from './Ja';
 
 interface Props {
   q: TextQuestion;
@@ -33,7 +34,7 @@ export function Card({ q, revealed, choice, furigana, english }: Props) {
         </p>
       )}
       {revealed && <TextResult answer={q.answer} choice={choice} />}
-      {revealed && <Explanation ja={q.explanation} en={q.explanationEn} source={q.source} />}
+      {revealed && <Explanation ja={q.explanation} reading={q.explanationReading} furigana={furigana} en={q.explanationEn} source={q.source} />}
     </article>
   );
 }
@@ -43,16 +44,24 @@ function TextResult({ answer, choice }: { answer: boolean; choice: boolean | nul
   if (choice === null)
     return (
       <div className="result-banner is-neutral" role="status">
-        <strong>正解は {glyph}</strong>
+        <strong>
+          <Ja r={`{正解|せいかい}は ${glyph}`} />
+        </strong>
         <span className="en-sub">Answer: {glyph}</span>
       </div>
     );
   const right = choice === answer;
   return (
     <div className={`result-banner ${right ? 'is-right' : 'is-wrong'}`} role="status">
-      <strong>{right ? '✓ 正解' : '✗ 不正解'}</strong>
+      <strong>
+        <Ja r={right ? '✓ {正解|せいかい}' : '✗ {不正解|ふせいかい}'} />
+      </strong>
       <span className="en-sub">{right ? 'Correct' : 'Wrong'}</span>
-      {!right && <span className="result-answer">正解は {glyph}</span>}
+      {!right && (
+        <span className="result-answer">
+          <Ja r={`{正解|せいかい}は ${glyph}`} />
+        </span>
+      )}
     </div>
   );
 }

@@ -54,3 +54,9 @@ image scales in the app ("viewBox added" below); this does not change how the si
 | `signs/502-8-20.svg` | 日・時間「8-20」（補助標識72） | [Japan road sign 502 8-20.svg](https://commons.wikimedia.org/wiki/File:Japan_road_sign_502_8-20.svg) | Monaneko | Public domain ([PD-textlogo](https://commons.wikimedia.org/wiki/Template:PD-textlogo)) | viewBox added |
 
 39 files. The CC BY-SA 4.0 file (`signs/314-and-508-2.svg`) is distributed unchanged under the same licence.
+
+## Composite images made for this app
+
+| File | Sign | Made from | Licence |
+| --- | --- | --- | --- |
+| `signs/328-kukannai.svg` | 警笛区間（警笛鳴らせ＋補助標識「区間内」） | `signs/328.svg` (Widehawk, public domain) plus an original 区間内 plate drawn for this app | Public domain base; plate original |

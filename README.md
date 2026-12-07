@@ -10,11 +10,14 @@ Live site: <https://drewsz.github.io/driving-shiken/>
 
 - **Daily study**: due cards first (Leitner boxes 1–5, due after 0/1/3/7/14 days), then new cards; 10/20/30 per session.
 - **Category drill** (weakest cards first) and **Mistakes** (a card leaves after two correct answers in a row).
+- **Question sets** across categories (`src/data/sets.ts`): お気に入り問題 (the owner's favourites), よく間違える問題
+  (often missed) and 数字の問題 (numbers); session size from Settings, weakest cards first.
 - **Mock exam**: 90 text + 5 illustration questions, back/forward, answers changeable until you submit, optional
   50-minute timer, pause/resume (saved after every answer), score out of 100, pass at 90. Illustration questions score
   2 points only when all three statements are right.
-- Reading aids, off by default: furigana, and an English gloss that unlocks only after answering. Explanations are
-  Japanese first, English underneath, with the 教則 reference.
+- Reading aids: furigana on all Japanese text, on by default (Settings → ふりがな is the global switch; each card's
+  あ button toggles it on the question for the session), and an English gloss (off by default) that unlocks only
+  after answering. Explanations are Japanese first, English underneath, with the 教則 reference.
 - Bookmark cards, flag "question looks wrong" with a note, review missed/bookmarked/flagged cards by category.
 - Export / import progress as JSON, export flagged questions, reset.
 - Works in airplane mode after the first load; shows "アップデートがあります / Update available" when a new version is
@@ -56,7 +59,7 @@ docs/authoring.md           rules for writing questions
 ```
 
 Question authoring rules are in [docs/authoring.md](docs/authoring.md). New questions ship with `"verified": false`
-and show a small 未確認 marker until the owner checks them against the 教則 and flips the flag.
+until the owner checks them against the 教則 and flips the flag (the app does not show this flag).
 
 Versions are shown in Settings: the app version (`package.json` + build id) and the data version
 `YYYYMMDD-<hash of all question files>`, so you can tell which build is on the phone.

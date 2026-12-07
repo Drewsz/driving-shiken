@@ -1,4 +1,4 @@
-// One question with its meta line (category, position, 未確認) and toolbar. Shared by every mode.
+// One question with its meta line (category, position) and toolbar. Shared by every mode.
 
 import { useState } from 'react';
 import { categoryLabel } from '../data/categories';
@@ -9,6 +9,7 @@ import { Card } from './Card';
 import { CardToolbar } from './CardToolbar';
 import { FlagDialog } from './FlagDialog';
 import { IllustrationCard } from './IllustrationCard';
+import { Ja } from './Ja';
 
 export interface ReadingAids {
   furigana: boolean;
@@ -29,7 +30,7 @@ interface Props {
   textChoice: boolean | null;
   illChoice: IllustrationChoice;
   onIllChoose?: (i: number, v: boolean) => void;
-  /** Extra label before the position, e.g. "問". */
+  /** Extra label before the position, with furigana markup, e.g. "{問|もん} ". */
   positionPrefix?: string;
 }
 
@@ -46,18 +47,13 @@ export function QuestionView({ q, aids, revealed, englishAllowed = true, positio
       <div className="q-meta">
         {showCategory && (
           <span className="q-category">
-            {q.type === 'illustration' ? 'イラスト問題' : cat.ja}
+            <Ja r={q.type === 'illustration' ? 'イラスト{問題|もんだい}' : cat.reading} />
             <span className="en-sub">{q.type === 'illustration' ? 'Illustration' : cat.en}</span>
-          </span>
-        )}
-        {!q.verified && (
-          <span className="badge-unverified" title="未確認の問題 (not yet checked against the 教則)">
-            未確認
           </span>
         )}
         {position && (
           <span className="q-position" aria-label={`${position.index + 1} / ${position.total}`}>
-            {positionPrefix}
+            {positionPrefix && <Ja r={positionPrefix} />}
             <strong>{position.index + 1}</strong> / {position.total}
           </span>
         )}
@@ -98,7 +94,7 @@ export function QuestionView({ q, aids, revealed, englishAllowed = true, positio
 
 export const NO_ILL_CHOICE: IllustrationChoice = [null, null, null];
 
-/** Session-level reading-aid state, initialised from the user's defaults. */
+/** Session-level reading-aid state (the card's あ / En toggles), initialised from Settings. */
 export function useReadingAids(): ReadingAids {
   const { data } = useStore();
   const [furigana, setFurigana] = useState(data.settings.furigana);

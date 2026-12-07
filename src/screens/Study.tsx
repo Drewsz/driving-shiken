@@ -5,18 +5,31 @@ import { useEffect, useRef, useState } from 'react';
 import { QUESTION_BY_ID } from '../data/bank';
 import { categoryLabel } from '../data/categories';
 import type { Question } from '../data/schema';
+import { QUESTION_SETS } from '../data/sets';
 import { AnswerButtons } from '../components/AnswerButtons';
+import { Ja, QuestionText } from '../components/Ja';
 import { NO_ILL_CHOICE, QuestionView, useReadingAids } from '../components/QuestionView';
 import { CloseButton, Screen } from '../components/Screen';
+import { mon } from '../lib/ruby';
 import type { IllustrationChoice } from '../lib/scoring';
 import { useNav, type StudySession } from '../nav';
 import { useStore } from '../state';
 
+/** Header label (furigana markup + English) for each mode; category and set sessions show their own name. */
 const MODE_LABEL = {
-  daily: { ja: '今日の学習', en: 'Daily study' },
-  category: { ja: '分野別', en: 'Category drill' },
-  mistakes: { ja: '間違えた問題', en: 'Mistakes' },
+  daily: { reading: '{今日|きょう}の{学習|がくしゅう}', en: 'Daily study' },
+  category: { reading: '{分野別|ぶんやべつ}', en: 'Category drill' },
+  mistakes: { reading: '{間違|まちが}えた{問題|もんだい}', en: 'Mistakes' },
+  set: { reading: '{学習|がくしゅう}', en: 'Study' },
 } as const;
+
+type Label = { reading: string; en: string };
+
+function sessionLabel(session: StudySession): Label {
+  if (session.mode === 'category' && session.category) return categoryLabel(session.category);
+  const set = session.mode === 'set' ? QUESTION_SETS.find((s) => s.id === session.set) : undefined;
+  return set ?? MODE_LABEL[session.mode];
+}
 
 interface Answered {
   id: string;
@@ -95,7 +108,7 @@ export function Study({ session }: { session: StudySession }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [q]);
 
-  const label = session.mode === 'category' && session.category ? categoryLabel(session.category) : MODE_LABEL[session.mode];
+  const label = sessionLabel(session);
 
   if (finished || !q) {
     return <Summary session={session} answered={answered} total={questions.length} label={label} />;
@@ -104,7 +117,7 @@ export function Study({ session }: { session: StudySession }) {
   const isLast = index + 1 >= questions.length;
   const nextButton = (
     <button type="button" className="btn btn-primary btn-next" onClick={next}>
-      {isLast ? '結果を見る' : '次へ'}
+      <Ja r={isLast ? '{結果|けっか}を{見|み}る' : '{次|つぎ}へ'} />
       <small>{isLast ? 'Finish' : 'Next'} →</small>
     </button>
   );
@@ -123,8 +136,8 @@ export function Study({ session }: { session: StudySession }) {
       nextButton
     ) : (
       <button type="button" className="btn btn-primary btn-next" disabled={!ready} onClick={check}>
-        確認
-        <small>{ready ? 'Check' : '3問すべて答えてください · answer all three'}</small>
+        <Ja r="{確認|かくにん}" />
+        <small>{ready ? 'Check' : <Ja r="3{問|もん}すべて{答|こた}えてください · answer all three" />}</small>
       </button>
     );
   }
@@ -135,7 +148,7 @@ export function Study({ session }: { session: StudySession }) {
       left={<CloseButton onClick={leave} label="終了 / Leave (progress is saved)" />}
       title={
         <span>
-          {label.ja}
+          <Ja r={label.reading} />
           <span className="en-sub">{label.en}</span>
         </span>
       }
@@ -164,7 +177,7 @@ export function Study({ session }: { session: StudySession }) {
   );
 }
 
-function Summary({ session, answered, total, label }: { session: StudySession; answered: Answered[]; total: number; label: { ja: string; en: string } }) {
+function Summary({ session, answered, total, label }: { session: StudySession; answered: Answered[]; total: number; label: Label }) {
   const nav = useNav();
   const right = answered.filter((a) => a.correct).length;
   const pct = answered.length ? Math.round((right / answered.length) * 100) : 0;
@@ -173,13 +186,14 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
     <Screen
       title={
         <span>
-          {label.ja} 結果<span className="en-sub">Session summary</span>
+          <Ja r={`${label.reading} {結果|けっか}`} />
+          <span className="en-sub">Session summary</span>
         </span>
       }
       footer={
         <div className="btn-row">
-          <button type="button" className="btn btn-secondary" onClick={() => nav.startStudy(session.mode, session.category) || nav.home()}>
-            もう一度
+          <button type="button" className="btn btn-secondary" onClick={() => nav.startStudy(session.mode, { category: session.category, set: session.set }) || nav.home()}>
+            <Ja r="もう{一度|いちど}" />
             <small>New session</small>
           </button>
           <button type="button" className="btn btn-primary" onClick={nav.home}>
@@ -194,11 +208,12 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
           {right} <span className="summary-of">/ {answered.length}</span>
         </span>
         <span className="summary-label">
-          正解 · {pct}%<span className="en-sub">Correct</span>
+          <Ja r={`{正解|せいかい} · ${pct}%`} />
+          <span className="en-sub">Correct</span>
         </span>
         {early && (
           <p className="muted">
-            途中で終了しました ({answered.length} / {total} 問)。解答は保存されています。
+            <Ja r={`{途中|とちゅう}で{終了|しゅうりょう}しました (${answered.length} / ${mon(total)})。{解答|かいとう}は{保存|ほぞん}されています。`} />
             <span className="en-sub">Left early — answers so far are saved.</span>
           </p>
         )}
@@ -212,7 +227,9 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
               <span className="summary-mark" aria-label={a.correct ? '正解' : '不正解'}>
                 {a.correct ? '✓' : '✗'}
               </span>
-              <span className="summary-text">{q.type === 'text' ? q.statement : q.scene}</span>
+              <span className="summary-text">
+                <QuestionText q={q} />
+              </span>
             </li>
           );
         })}

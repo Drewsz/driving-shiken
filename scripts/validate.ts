@@ -40,7 +40,7 @@ for (const f of files) {
     continue;
   }
   for (const q of data) {
-    const errs = validateQuestion(q, { imageExists: (p) => existsSync(join(imgDir, p)) });
+    const errs = validateQuestion(q, { imageExists: (p) => existsSync(join(imgDir, p)), requireExplanationReading: true });
     errors.push(...errs.map((x) => `${f}: ${x}`));
     if (errs.length) continue;
     const question = q as Question;
@@ -59,7 +59,10 @@ for (const f of files) {
 type Stat = { text: number; o: number; x: number; ill: number };
 const stats = new Map<string, Stat>();
 for (const id of CATEGORY_IDS) stats.set(id, { text: 0, o: 0, x: 0, ill: 0 });
+// Favourites keep the owner's original ○/× mix, so they are left out of the balance stats.
+const favCount = all.filter((q) => q.type === 'text' && q.favorite).length;
 for (const q of all) {
+  if (q.type === 'text' && q.favorite) continue;
   const s = stats.get(q.category)!;
   if (q.type === 'text') {
     s.text++;
@@ -80,7 +83,7 @@ const textCount = all.filter((q) => q.type === 'text').length;
 const illCount = all.filter((q) => q.type === 'illustration').length;
 const ill = all.filter((q) => q.type === 'illustration');
 const illO = ill.flatMap((q) => (q.type === 'illustration' ? q.statements : [])).filter((s) => s.answer).length;
-console.log(`\nfiles: ${files.length}   text: ${textCount}   illustration: ${illCount} (statements ○ ${illO} / ${illCount * 3})\n`);
+console.log(`\nfiles: ${files.length}   text: ${textCount} (favourites ${favCount})   illustration: ${illCount} (statements ○ ${illO} / ${illCount * 3})\n`);
 
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {

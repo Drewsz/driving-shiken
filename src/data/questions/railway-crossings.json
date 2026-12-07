@@ -8,6 +8,7 @@
     "statementEn": "When about to pass through a railway crossing, you must make a temporary stop just before it and check safety to the left and right with your own eyes and ears, for example by opening the window.",
     "answer": true,
     "explanation": "踏切を通過しようとするときは、その直前（停止線があるときはその直前）で一時停止をし、窓を開けるなどして自分の目と耳で左右の安全を確かめなければなりません。",
+    "explanationReading": "{踏切|ふみきり}を{通過|つうか}しようとするときは、その{直前|ちょくぜん}（{停止線|ていしせん}があるときはその{直前|ちょくぜん}）で{一時停止|いちじていし}をし、{窓|まど}を{開|あ}けるなどして{自分|じぶん}の{目|め}と{耳|みみ}で{左右|さゆう}の{安全|あんぜん}を{確|たし}かめなければなりません。",
     "explanationEn": "When about to pass through a railway crossing, you must stop just before it (just before the stop line, if there is one) and check left and right with your own eyes and ears, for example by opening the window.",
     "trap": null,
     "source": "教則 第6章 第1節 1(1)",
@@ -23,11 +24,13 @@
     "statementEn": "When a railway crossing has a traffic light showing green, you may pass through in accordance with the signal without making a temporary stop.",
     "answer": true,
     "explanation": "踏切では直前で一時停止をするのが原則ですが、踏切に信号機のある場合は、信号に従って通過することができます。",
+    "explanationReading": "{踏切|ふみきり}では{直前|ちょくぜん}で{一時停止|いちじていし}をするのが{原則|げんそく}ですが、{踏切|ふみきり}に{信号機|しんごうき}のある{場合|ばあい}は、{信号|しんごう}に{従|したが}って{通過|つうか}することができます。",
     "explanationEn": "The rule is to stop just before a railway crossing, but where the crossing has a traffic light you may pass through in accordance with the signal.",
     "trap": "exception",
     "source": "教則 第6章 第1節 1(1)",
     "image": null,
-    "verified": false
+    "verified": false,
+    "oftenMissed": true
   },
   {
     "id": "railway-crossings-0003",
@@ -38,6 +41,7 @@
     "statementEn": "At a railway crossing where the warning signal is not sounding and the barrier is up, you may pass through without making a temporary stop.",
     "answer": false,
     "explanation": "警報機が鳴っていなくても、踏切の直前で一時停止をし、自分の目と耳で左右の安全を確かめなければなりません。一時停止をしないで通過できるのは、踏切に信号機があって信号に従う場合です。",
+    "explanationReading": "{警報機|けいほうき}が{鳴|な}っていなくても、{踏切|ふみきり}の{直前|ちょくぜん}で{一時停止|いちじていし}をし、{自分|じぶん}の{目|め}と{耳|みみ}で{左右|さゆう}の{安全|あんぜん}を{確|たし}かめなければなりません。{一時停止|いちじていし}をしないで{通過|つうか}できるのは、{踏切|ふみきり}に{信号機|しんごうき}があって{信号|しんごう}に{従|したが}う{場合|ばあい}です。",
     "explanationEn": "Even when the warning signal is silent, you must stop just before the crossing and check left and right with your own eyes and ears. Passing without stopping is allowed only at a crossing with a traffic light, following the signal.",
     "trap": "exception",
     "source": "教則 第6章 第1節 1(1)",
@@ -53,6 +57,7 @@
     "statementEn": "At a railway crossing, once a train from one direction has passed, you may move off and cross immediately.",
     "answer": false,
     "explanation": "一方からの列車が通過しても、その直後に反対の方向からの列車が近づいて来ることがあるので、十分に注意して安全を確かめます。",
+    "explanationReading": "{一方|いっぽう}からの{列車|れっしゃ}が{通過|つうか}しても、その{直後|ちょくご}に{反対|はんたい}の{方向|ほうこう}からの{列車|れっしゃ}が{近|ちか}づいて{来|く}ることがあるので、{十分|じゅうぶん}に{注意|ちゅうい}して{安全|あんぜん}を{確|たし}かめます。",
     "explanationEn": "Even after a train from one direction has passed, another train may approach from the opposite direction right afterwards, so take full care and check that it is safe.",
     "trap": null,
     "source": "教則 第6章 第1節 1(2)",
@@ -68,6 +73,7 @@
     "statementEn": "Even if the warning signal is sounding, you may enter the railway crossing as long as the barrier has not started to come down.",
     "answer": false,
     "explanation": "警報機が鳴っているときや、遮断機が降りていたり降り始めているときは、踏切に入ってはいけません。",
+    "explanationReading": "{警報機|けいほうき}が{鳴|な}っているときや、{遮断機|しゃだんき}が{降|お}りていたり{降|お}り{始|はじ}めているときは、{踏切|ふみきり}に{入|はい}ってはいけません。",
     "explanationEn": "You must not enter a railway crossing while the warning signal is sounding, or while the barrier is down or coming down.",
     "trap": "exception",
     "source": "教則 第6章 第1節 1(3)",
@@ -83,11 +89,13 @@
     "statementEn": "When following another vehicle across a railway crossing, you may pass without stopping because the vehicle ahead has checked safety.",
     "answer": false,
     "explanation": "前の車に続いて通過するときでも、一時停止をし、安全を確かめなければなりません。",
+    "explanationReading": "{前|まえ}の{車|くるま}に{続|つづ}いて{通過|つうか}するときでも、{一時停止|いちじていし}をし、{安全|あんぜん}を{確|たし}かめなければなりません。",
     "explanationEn": "Even when following the vehicle ahead across a crossing, you must make a temporary stop and check safety.",
     "trap": "exception",
     "source": "教則 第6章 第1節 1(4)",
     "image": null,
-    "verified": false
+    "verified": false,
+    "oftenMissed": true
   },
   {
     "id": "railway-crossings-0007",
@@ -98,6 +106,7 @@
     "statementEn": "When the far side of a railway crossing is congested and you might be unable to move inside the crossing if you go on, you must not enter it.",
     "answer": true,
     "explanation": "踏切の向こう側が混雑しているため、そのまま進むと踏切内で動きがとれなくなるおそれがあるときは、踏切に入ってはいけません。",
+    "explanationReading": "{踏切|ふみきり}の{向|む}こう{側|がわ}が{混雑|こんざつ}しているため、そのまま{進|すす}むと{踏切内|ふみきりない}で{動|うご}きがとれなくなるおそれがあるときは、{踏切|ふみきり}に{入|はい}ってはいけません。",
     "explanationEn": "If the far side of the crossing is congested and you could get stuck inside the crossing by going on, you must not enter.",
     "trap": null,
     "source": "教則 第6章 第1節 1(4)",
@@ -113,6 +122,7 @@
     "statementEn": "Inside a railway crossing, to prevent stalling, do not change gear; go straight through in the low gear you moved off in.",
     "answer": true,
     "explanation": "踏切内では、エンストを防止するため、変速しないで、発進したときの低速ギアのまま一気に通過するようにします。",
+    "explanationReading": "{踏切内|ふみきりない}では、エンストを{防止|ぼうし}するため、{変速|へんそく}しないで、{発進|はっしん}したときの{低速|ていそく}ギアのまま{一気|いっき}に{通過|つうか}するようにします。",
     "explanationEn": "Inside a crossing, to prevent stalling, do not change gear; go straight through in the low gear you moved off in.",
     "trap": null,
     "source": "教則 第6章 第1節 1(5)",
@@ -128,11 +138,13 @@
     "statementEn": "Inside a railway crossing, keep as far to the left as possible to avoid contact with oncoming vehicles.",
     "answer": false,
     "explanation": "踏切内では、歩行者や対向車に注意しながら、落輪しないようにやや中央寄りを通るようにします。",
+    "explanationReading": "{踏切内|ふみきりない}では、{歩行者|ほこうしゃ}や{対向車|たいこうしゃ}に{注意|ちゅうい}しながら、{落輪|らくりん}しないようにやや{中央|ちゅうおう}{寄|よ}りを{通|とお}るようにします。",
     "explanationEn": "Inside a crossing, watch for pedestrians and oncoming vehicles and keep slightly towards the centre so that your wheels do not drop off the edge.",
     "trap": null,
     "source": "教則 第6章 第1節 1(5)",
     "image": null,
-    "verified": false
+    "verified": false,
+    "oftenMissed": true
   },
   {
     "id": "railway-crossings-0010",
@@ -143,6 +155,7 @@
     "statementEn": "If your car cannot move inside a railway crossing, you must notify the train driver or others as quickly as possible and move the car out of the crossing.",
     "answer": true,
     "explanation": "踏切で動かなくなったときは、一刻も早く列車の運転士などに知らせるとともに、車を踏切の外に移動させなければなりません。",
+    "explanationReading": "{踏切|ふみきり}で{動|うご}かなくなったときは、{一刻|いっこく}も{早|はや}く{列車|れっしゃ}の{運転士|うんてんし}などに{知|し}らせるとともに、{車|くるま}を{踏切|ふみきり}の{外|そと}に{移動|いどう}させなければなりません。",
     "explanationEn": "If your car cannot move at a crossing, you must notify the train driver or others as quickly as possible and move the car out of the crossing.",
     "trap": null,
     "source": "教則 第6章 第1節 2",
@@ -158,6 +171,7 @@
     "statementEn": "If your car cannot move at a railway crossing with warning signals, use the push-button crossing obstruction alarm attached to the warning-signal post or elsewhere.",
     "answer": true,
     "explanation": "警報機のある踏切では、警報機の柱などに取り付けられている押しボタン式の踏切支障報知装置を活用して、列車の運転士などに知らせます。",
+    "explanationReading": "{警報機|けいほうき}のある{踏切|ふみきり}では、{警報機|けいほうき}の{柱|はしら}などに{取|と}り{付|つ}けられている{押|お}しボタン{式|しき}の{踏切支障報知装置|ふみきりししょうほうちそうち}を{活用|かつよう}して、{列車|れっしゃ}の{運転士|うんてんし}などに{知|し}らせます。",
     "explanationEn": "At a crossing with warning signals, use the push-button crossing obstruction alarm attached to the signal post or elsewhere to alert the train driver.",
     "trap": null,
     "source": "教則 第6章 第1節 2(1)",
@@ -173,6 +187,7 @@
     "statementEn": "If the engine stalls inside a railway crossing, you can move the car by putting it in first or second gear and using the starter motor, even in an automatic car.",
     "answer": false,
     "explanation": "ギアをローかセコンドに入れ、セルモーターを使って車を動かす方法は非常手段として使えますが、オートマチック車やクラッチペダルを踏まないとエンジンが始動しない装置を備えている車には使えません。",
+    "explanationReading": "ギアをローかセコンドに{入|い}れ、セルモーターを{使|つか}って{車|くるま}を{動|うご}かす{方法|ほうほう}は{非常手段|ひじょうしゅだん}として{使|つか}えますが、オートマチック{車|しゃ}やクラッチペダルを{踏|ふ}まないとエンジンが{始動|しどう}しない{装置|そうち}を{備|そな}えている{車|くるま}には{使|つか}えません。",
     "explanationEn": "Moving the car in first or second gear with the starter motor is an emergency measure, but it cannot be used in automatic cars or in cars that will not start unless the clutch pedal is pressed.",
     "trap": "exception",
     "source": "教則 第6章 第5節 (1)",
@@ -188,6 +203,7 @@
     "statementEn": "At a railway crossing and within 30 m before it, you must not change course or pass alongside a car in order to overtake it.",
     "answer": true,
     "explanation": "踏切とその手前から30メートル以内の場所では、自動車や一般原動機付自転車を追い越すため、進路を変えたり、その横を通り過ぎたりしてはいけません。",
+    "explanationReading": "{踏切|ふみきり}とその{手前|てまえ}から30メートル{以内|いない}の{場所|ばしょ}では、{自動車|じどうしゃ}や{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}を{追|お}い{越|こ}すため、{進路|しんろ}を{変|か}えたり、その{横|よこ}を{通|とお}り{過|す}ぎたりしてはいけません。",
     "explanationEn": "At a railway crossing and within 30 m before it, you must not change course or pass alongside a car or general moped in order to overtake it.",
     "trap": "number",
     "source": "教則 第5章 第6節 1(3)",
@@ -203,10 +219,12 @@
     "statementEn": "At a railway crossing and within 10 m before and after it, parking is prohibited but stopping is allowed.",
     "answer": false,
     "explanation": "踏切とその端から前後10メートル以内の場所では、駐車も停車もしてはいけません（赤信号や危険防止のために一時停止する場合などは別です）。",
+    "explanationReading": "{踏切|ふみきり}とその{端|はし}から{前後|ぜんご}10メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけません（{赤信号|あかしんごう}や{危険|きけん}{防止|ぼうし}のために{一時停止|いちじていし}する{場合|ばあい}などは{別|べつ}です）。",
     "explanationEn": "At a railway crossing and within 10 m before and after it, both parking and stopping are prohibited (except, for example, stopping for a red light or to avoid danger).",
     "trap": "similar-term",
     "source": "教則 第5章 第8節 2(2)",
     "image": null,
-    "verified": false
+    "verified": false,
+    "oftenMissed": true
   }
 ]

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Ja } from './Ja';
 import { Modal } from './Modal';
 
 /** "Question looks wrong" — save a short note for later export. */
@@ -6,13 +7,13 @@ export function FlagDialog({ initial, onSave, onRemove, onClose }: { initial: st
   const [note, setNote] = useState(initial ?? '');
   return (
     <Modal
-      title="問題を報告 / Flag this question"
+      title={<Ja r="{問題|もんだい}を{報告|ほうこく} / Flag this question" />}
       onClose={onClose}
       actions={
         <>
           {initial !== null && (
             <button type="button" className="btn btn-ghost" onClick={onRemove}>
-              報告を取り消す
+              <Ja r="{報告|ほうこく}を{取|と}り{消|け}す" />
               <small>Remove flag</small>
             </button>
           )}
@@ -21,15 +22,17 @@ export function FlagDialog({ initial, onSave, onRemove, onClose }: { initial: st
             <small>Cancel</small>
           </button>
           <button type="button" className="btn btn-primary" onClick={() => onSave(note)}>
-            保存
+            <Ja r="{保存|ほぞん}" />
             <small>Save</small>
           </button>
         </>
       }
     >
-      <p className="muted">問題や答えがおかしいと思ったら、メモを残してください。設定画面からまとめてエクスポートできます。</p>
+      <p className="muted">
+        <Ja r="{問題|もんだい}や{答|こた}えがおかしいと{思|おも}ったら、メモを{残|のこ}してください。{設定|せってい}{画面|がめん}からまとめてエクスポートできます。" />
+      </p>
       <p className="muted en">Something looks wrong? Leave a short note. Export all flags from Settings.</p>
-      <textarea className="flag-note" rows={3} maxLength={500} value={note} placeholder="例: 答えが逆では？ / e.g. answer looks reversed" onChange={(e) => setNote(e.target.value)} />
+      <textarea className="flag-note" rows={3} maxLength={500} value={note} placeholder="e.g. the answer looks reversed" onChange={(e) => setNote(e.target.value)} />
     </Modal>
   );
 }

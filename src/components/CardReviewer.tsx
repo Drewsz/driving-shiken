@@ -5,6 +5,7 @@ import { QUESTION_BY_ID } from '../data/bank';
 import type { Question } from '../data/schema';
 import { isIllustrationChoice, type Choice, type IllustrationChoice } from '../lib/scoring';
 import { AnswerButtons } from './AnswerButtons';
+import { Ja } from './Ja';
 import { NO_ILL_CHOICE, QuestionView, useReadingAids } from './QuestionView';
 import { BackButton, Screen } from './Screen';
 
@@ -38,13 +39,13 @@ export function CardReviewer({ items, start = 0, onClose, title }: { items: Revi
           {q?.type === 'text' && <AnswerButtons value={textChoice} correctAnswer={q.answer} size="compact" />}
           <div className="exam-nav">
             <button type="button" className="btn btn-secondary" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-              ← 前へ
+              <Ja r="← {前|まえ}へ" />
             </button>
             <span className="exam-nav-pos">
               {items.length ? index + 1 : 0} / {items.length}
             </span>
             <button type="button" className="btn btn-secondary" disabled={index >= items.length - 1} onClick={() => setIndex(index + 1)}>
-              次へ →
+              <Ja r="{次|つぎ}へ →" />
             </button>
           </div>
         </>
@@ -53,7 +54,10 @@ export function CardReviewer({ items, start = 0, onClose, title }: { items: Revi
       {q ? (
         <QuestionView key={q.id} q={q} aids={aids} revealed textChoice={textChoice} illChoice={illChoice} />
       ) : (
-        <p className="muted">この問題は現在の問題データにありません。 · This question is no longer in the bank.</p>
+        <p className="muted">
+          <Ja r="この{問題|もんだい}は{現在|げんざい}の{問題|もんだい}データにありません。" />
+          <span className="en-sub">This question is no longer in the bank.</span>
+        </p>
       )}
     </Screen>
   );

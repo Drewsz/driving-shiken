@@ -27,6 +27,7 @@ import {
 interface Store {
   ready: boolean;
   loadError: string | null;
+  /** Japanese / English message with furigana markup (render with `Ja`). */
   saveError: string | null;
   data: AppData;
   /** Record an answer in the Leitner progress. Returns whether it was correct. */
@@ -83,7 +84,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       () => setSaveError(null),
       (e: unknown) => {
         console.error(e);
-        setSaveError('保存できませんでした / Could not save progress');
+        setSaveError('{保存|ほぞん}できませんでした / Could not save progress');
       },
     );
   }, []);
