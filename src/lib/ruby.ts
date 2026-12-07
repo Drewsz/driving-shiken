@@ -25,6 +25,29 @@ export function fun(n: number): RubyText {
   return `${n}{分|${kana}}`;
 }
 
+// Counted days ("あと3日" = みっか): the native readings 1–10, 14, 20 and 24; にち otherwise.
+const NICHI: Record<number, string> = {
+  1: 'いちにち',
+  2: 'ふつか',
+  3: 'みっか',
+  4: 'よっか',
+  5: 'いつか',
+  6: 'むいか',
+  7: 'なのか',
+  8: 'ようか',
+  9: 'ここのか',
+  10: 'とおか',
+  14: 'じゅうよっか',
+  20: 'はつか',
+  24: 'にじゅうよっか',
+};
+
+/** "3日" as a number of days (みっか, とおか, 12にち …). */
+export function nichi(n: number): RubyText {
+  const k = NICHI[n];
+  return k ? `{${n}日|${k}}` : `${n}{日|にち}`;
+}
+
 // Terms used in the `source` field ("教則 第5章 第8節 1(2)", "教則 付表3 規制標識12" …). Longest first.
 const SOURCE_TERMS: [string, string][] = [
   ['道路交通法施行規則', 'どうろこうつうほうしこうきそく'],

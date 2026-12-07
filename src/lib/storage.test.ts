@@ -57,7 +57,7 @@ function sampleData(): AppData {
     remainingMs: 1234,
     updatedAt: NOW.toISOString(),
   };
-  d.settings = { furigana: false, english: false, sessionSize: 30, mockTimer: true, version: SETTINGS_VERSION };
+  d.settings = { furigana: false, english: false, sessionSize: 30, mockTimer: true, examDate: '2027-01-15', version: SETTINGS_VERSION };
   return d;
 }
 
@@ -135,7 +135,7 @@ describe('settings migration', () => {
   it('turns furigana on once for settings saved before v2, keeping everything else', () => {
     const r = migrateSettings(v1);
     expect(r.migrated).toBe(true);
-    expect(r.settings).toEqual({ furigana: true, english: true, sessionSize: 10, mockTimer: true, version: SETTINGS_VERSION });
+    expect(r.settings).toEqual({ furigana: true, english: true, sessionSize: 10, mockTimer: true, examDate: null, version: SETTINGS_VERSION });
   });
 
   it('respects the user choice after the migration has run', () => {

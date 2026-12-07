@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { QUESTION_BY_ID } from '../data/bank';
 import { categoryLabel } from '../data/categories';
+import { NUMBER_TOPICS } from '../data/numberFacts';
+import { NUMBER_FACTS } from '../data/numberFactsData';
 import type { Question } from '../data/schema';
 import { QUESTION_SETS } from '../data/sets';
 import { AnswerButtons } from '../components/AnswerButtons';
@@ -21,12 +23,19 @@ const MODE_LABEL = {
   category: { reading: '{分野別|ぶんやべつ}', en: 'Category drill' },
   mistakes: { reading: '{間違|まちが}えた{問題|もんだい}', en: 'Mistakes' },
   set: { reading: '{学習|がくしゅう}', en: 'Study' },
+  facts: { reading: '{数字|すうじ}まとめ', en: 'Cheat sheet drill' },
 } as const;
 
 type Label = { reading: string; en: string };
 
 function sessionLabel(session: StudySession): Label {
   if (session.mode === 'category' && session.category) return categoryLabel(session.category);
+  if (session.mode === 'facts') {
+    const fact = session.fact ? NUMBER_FACTS.find((f) => f.id === session.fact) : undefined;
+    if (fact) return { reading: fact.contextReading, en: 'Cheat sheet drill' };
+    const topic = NUMBER_TOPICS.find((t) => t.id === session.topic);
+    if (topic) return { reading: topic.reading, en: `Cheat sheet drill · ${topic.en}` };
+  }
   const set = session.mode === 'set' ? QUESTION_SETS.find((s) => s.id === session.set) : undefined;
   return set ?? MODE_LABEL[session.mode];
 }
@@ -89,6 +98,7 @@ export function Study({ session }: { session: StudySession }) {
 
   const leave = () => {
     if (answered.length > 0) setFinished(true);
+    else if (session.mode === 'facts') nav.go({ name: 'numbers', topic: session.topic });
     else nav.home();
   };
 
@@ -182,6 +192,10 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
   const right = answered.filter((a) => a.correct).length;
   const pct = answered.length ? Math.round((right / answered.length) * 100) : 0;
   const early = answered.length < total;
+  // Drills from 数字まとめ go back to the cheat sheet; the 数字の問題 set links to it.
+  const fromSheet = session.mode === 'facts';
+  const toSheet = () => nav.go({ name: 'numbers', topic: session.topic });
+  const again = () => nav.startStudy(session.mode, { category: session.category, set: session.set, topic: session.topic, fact: session.fact }) || (fromSheet ? toSheet() : nav.home());
   return (
     <Screen
       title={
@@ -192,14 +206,21 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
       }
       footer={
         <div className="btn-row">
-          <button type="button" className="btn btn-secondary" onClick={() => nav.startStudy(session.mode, { category: session.category, set: session.set }) || nav.home()}>
+          <button type="button" className="btn btn-secondary" onClick={again}>
             <Ja r="もう{一度|いちど}" />
             <small>New session</small>
           </button>
-          <button type="button" className="btn btn-primary" onClick={nav.home}>
-            ホームへ
-            <small>Home</small>
-          </button>
+          {fromSheet ? (
+            <button type="button" className="btn btn-primary" onClick={toSheet}>
+              <Ja r="{数字|すうじ}まとめへ" />
+              <small>Cheat sheet</small>
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={nav.home}>
+              ホームへ
+              <small>Home</small>
+            </button>
+          )}
         </div>
       }
     >
@@ -216,6 +237,12 @@ function Summary({ session, answered, total, label }: { session: StudySession; a
             <Ja r={`{途中|とちゅう}で{終了|しゅうりょう}しました (${answered.length} / ${mon(total)})。{解答|かいとう}は{保存|ほぞん}されています。`} />
             <span className="en-sub">Left early — answers so far are saved.</span>
           </p>
+        )}
+        {session.mode === 'set' && session.set === 'numbers' && (
+          <button type="button" className="btn btn-secondary btn-sheet-link" onClick={() => nav.go({ name: 'numbers' })}>
+            <Ja r="{数字|すうじ}まとめで{確認|かくにん}" />
+            <small>Check the numbers cheat sheet</small>
+          </button>
         )}
       </div>
       <ul className="list summary-list">

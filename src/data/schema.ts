@@ -93,6 +93,11 @@ function isStr(v: unknown): v is string {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+/** Push errors if `reading` is not valid ruby markup for `plain` (strips back exactly, kana ruby, no bare kanji). */
+export function checkRubyText(errors: string[], where: string, reading: unknown, plain: string) {
+  checkRuby(errors, where, reading, plain);
+}
+
 function checkRuby(errors: string[], where: string, reading: unknown, plain: string) {
   if (!isStr(reading)) {
     errors.push(`${where}: reading missing`);

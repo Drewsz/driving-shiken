@@ -21,15 +21,16 @@ function minutes(ms: number): string {
   return `${fun(m)}${byou(String(s).padStart(2, '0'))}`;
 }
 
-export function Results({ entryId }: { entryId: string }) {
+export function Results({ entryId, from }: { entryId: string; from?: 'stats' }) {
   const nav = useNav();
+  const back = from === 'stats' ? () => nav.go({ name: 'stats' }) : nav.home;
   const { data } = useStore();
   const [reviewing, setReviewing] = useState<number | null>(null);
   const entry = data.mockHistory.find((h) => h.id === entryId);
 
   if (!entry) {
     return (
-      <Screen left={<BackButton onClick={nav.home} />} title={<Ja r="{結果|けっか}" />}>
+      <Screen left={<BackButton onClick={back} />} title={<Ja r="{結果|けっか}" />}>
         <p className="muted">
           <Ja r="{結果|けっか}が{見|み}つかりません。" /> · Result not found.
         </p>
@@ -60,7 +61,7 @@ export function Results({ entryId }: { entryId: string }) {
 
   return (
     <Screen
-      left={<BackButton onClick={nav.home} />}
+      left={<BackButton onClick={back} />}
       title={
         <span>
           <Ja r="{模擬|もぎ}{試験|しけん} {結果|けっか}" />

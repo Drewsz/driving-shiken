@@ -1,18 +1,22 @@
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { Ja, UiFuriganaContext } from './components/Ja';
-import { QUESTIONS } from './data/bank';
+import { QUESTION_BY_ID, QUESTIONS } from './data/bank';
+import { NUMBER_FACTS } from './data/numberFactsData';
 import { QUESTION_SETS } from './data/sets';
+import { drillQuestionIds, selectFacts } from './lib/numberSheet';
 import { useAppUpdate } from './lib/pwa';
 import { newSeed } from './lib/random';
-import { buildCategorySession, buildDailySession, buildMistakesSession, buildSetSession, localDay } from './lib/scheduler';
+import { buildCategorySession, buildDailySession, buildIdsSession, buildMistakesSession, buildSetSession, localDay } from './lib/scheduler';
 import { NavContext, type Nav, type Route, type StudyMode, type StudyTarget } from './nav';
 import { CategoryPicker } from './screens/CategoryPicker';
 import { Home } from './screens/Home';
 import { MockExam } from './screens/MockExam';
 import { MockIntro } from './screens/MockIntro';
+import { NumberSheet } from './screens/NumberSheet';
 import { Results } from './screens/Results';
 import { Review } from './screens/Review';
 import { Settings } from './screens/Settings';
+import { Stats } from './screens/Stats';
 import { Study } from './screens/Study';
 import { StoreProvider, useStore } from './state';
 
@@ -36,15 +40,19 @@ function Shell() {
   const startStudy = useCallback(
     (mode: StudyMode, target: StudyTarget = {}) => {
       const seed = newSeed();
-      const { category, set } = target;
+      const { category, set, topic, fact } = target;
       const inSet = QUESTION_SETS.find((s) => s.id === set)?.test;
       let ids: string[] = [];
       if (mode === 'daily') ids = buildDailySession(QUESTIONS, progress, { size: settings.sessionSize, today: localDay(), seed });
       else if (mode === 'category' && category) ids = buildCategorySession(QUESTIONS, progress, category, seed);
       else if (mode === 'set' && inSet) ids = buildSetSession(QUESTIONS, progress, inSet, { size: settings.sessionSize, seed });
       else if (mode === 'mistakes') ids = buildMistakesSession(QUESTIONS, progress, seed);
+      else if (mode === 'facts') {
+        const wanted = drillQuestionIds(selectFacts(NUMBER_FACTS, { topic, fact }), (id) => QUESTION_BY_ID.has(id));
+        ids = buildIdsSession(QUESTIONS, progress, wanted, { size: settings.sessionSize, seed });
+      }
       if (ids.length === 0) return false;
-      setRoute({ name: 'study', session: { mode, category, set, ids, key: seed } });
+      setRoute({ name: 'study', session: { mode, category, set, topic, fact, ids, key: seed } });
       return true;
     },
     [progress, settings.sessionSize],
@@ -87,13 +95,19 @@ function Shell() {
       screen = <MockExam />;
       break;
     case 'results':
-      screen = <Results key={route.entryId} entryId={route.entryId} />;
+      screen = <Results key={route.entryId} entryId={route.entryId} from={route.from} />;
       break;
     case 'review':
       screen = <Review />;
       break;
     case 'settings':
       screen = <Settings />;
+      break;
+    case 'stats':
+      screen = <Stats />;
+      break;
+    case 'numbers':
+      screen = <NumberSheet topic={route.topic} />;
       break;
   }
 

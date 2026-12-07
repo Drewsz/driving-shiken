@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { APP_VERSION, BANK_ISSUES, BUILD_ID, DATA_VERSION, ILLUSTRATION_QUESTIONS, QUESTIONS, TEXT_QUESTIONS } from '../data/bank';
 import { Ja } from '../components/Ja';
 import { Modal } from '../components/Modal';
 import { BackButton, Screen } from '../components/Screen';
 import { readFileText, saveJsonFile } from '../lib/files';
+import { daysSinceExport } from '../lib/backup';
+import { examPlan } from '../lib/plan';
 import { checkForUpdate } from '../lib/pwa';
-import { ken, mon } from '../lib/ruby';
-import { buildFlagExport, buildProgressExport, exportFileName, parseProgressImport, SESSION_SIZES, type ImportResult } from '../lib/storage';
+import { ken, mon, nichi } from '../lib/ruby';
+import { localDay } from '../lib/scheduler';
+import { cardsToMaster } from '../lib/stats';
+import { buildFlagExport, exportFileName, parseProgressImport, SESSION_SIZES, type ImportResult } from '../lib/storage';
 import { useNav } from '../nav';
 import { useStore } from '../state';
 
@@ -14,26 +18,33 @@ const META = { appVersion: APP_VERSION, dataVersion: DATA_VERSION };
 
 export function Settings() {
   const nav = useNav();
-  const { data, updateSettings, replaceAll, resetAll } = useStore();
+  const { data, updateSettings, replaceAll, resetAll, backup, exportProgress: saveProgressFile, persisted, persistSupported, requestPersist } = useStore();
   const { settings, progress } = data;
   const fileRef = useRef<HTMLInputElement>(null);
   const [pendingImport, setPendingImport] = useState<Extract<ImportResult, { ok: true }> | null>(null);
   /** `text` uses furigana markup. */
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
-  const [persisted, setPersisted] = useState<boolean | null>(null);
   const [checking, setChecking] = useState(false);
-
-  useEffect(() => {
-    navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(null));
-  }, []);
+  /** Result of the last "request storage protection" tap this visit. */
+  const [persistAsked, setPersistAsked] = useState(false);
 
   const flagged = Object.values(progress).filter((p) => p.flagNote !== null).length;
   const answered = Object.values(progress).filter((p) => p.seen > 0).length;
 
+  const today = localDay();
+  const toMaster = useMemo(() => cardsToMaster(QUESTIONS, progress), [progress]);
+  const plan = examPlan(settings.examDate, today, toMaster);
+  const sinceExport = daysSinceExport(backup);
+
   const exportProgress = async () => {
-    const r = await saveJsonFile(exportFileName('honmen-progress'), buildProgressExport(data, META));
+    const r = await saveProgressFile();
     if (r !== 'cancelled') setMessage({ text: '{学習|がくしゅう}{記録|きろく}をエクスポートしました · Progress exported' });
+  };
+
+  const askPersist = async () => {
+    await requestPersist();
+    setPersistAsked(true);
   };
 
   const exportFlags = async () => {
@@ -131,6 +142,56 @@ export function Settings() {
 
       <section className="settings-section">
         <h3 className="section-label">
+          <Ja r="{試験日|しけんび}" />
+          <span className="en-sub">Exam date</span>
+        </h3>
+        <div className="date-row">
+          <input
+            type="date"
+            className="date-input"
+            aria-label="試験日 / Exam date"
+            value={settings.examDate ?? ''}
+            onChange={(e) => updateSettings({ examDate: /^\d{4}-\d{2}-\d{2}$/.test(e.target.value) ? e.target.value : null })}
+          />
+          {settings.examDate && (
+            <button type="button" className="btn btn-small btn-ghost" onClick={() => updateSettings({ examDate: null })}>
+              クリア
+              <small>Clear</small>
+            </button>
+          )}
+        </div>
+        <p className="muted small date-note">
+          {plan.kind === 'upcoming' && (
+            <>
+              <Ja r={`あと${nichi(plan.daysLeft)} · {今日|きょう}の{目標|もくひょう} ${mon(plan.target)}`} />
+              <span className="en-sub">
+                {plan.daysLeft} days left · daily target {plan.target} (cards not yet mastered ÷ days left)
+              </span>
+            </>
+          )}
+          {plan.kind === 'today' && (
+            <>
+              <Ja r="{今日|きょう}が{試験日|しけんび}です。" />
+              <span className="en-sub">The exam is today — good luck!</span>
+            </>
+          )}
+          {plan.kind === 'past' && (
+            <>
+              <Ja r="{試験日|しけんび}が{過|す}ぎています。{新|あたら}しい{日付|ひづけ}を{選|えら}んでください。" />
+              <span className="en-sub">This date has passed — pick a new one.</span>
+            </>
+          )}
+          {plan.kind === 'none' && (
+            <>
+              <Ja r="{設定|せってい}すると、ホームにカウントダウンと{今日|きょう}の{目標|もくひょう}が{出|で}ます。" />
+              <span className="en-sub">Optional: shows a countdown and a daily target on Home.</span>
+            </>
+          )}
+        </p>
+      </section>
+
+      <section className="settings-section">
+        <h3 className="section-label">
           <Ja r="{模擬|もぎ}{試験|しけん}" />
           <span className="en-sub">Mock exam</span>
         </h3>
@@ -153,7 +214,10 @@ export function Settings() {
         </p>
         <button type="button" className="btn btn-secondary btn-block" onClick={exportProgress}>
           <Ja r="{学習|がくしゅう}{記録|きろく}をエクスポート" />
-          <small>Export progress (JSON)</small>
+          <small>
+            Export progress (JSON) ·{' '}
+            {sinceExport === null ? 'never exported' : sinceExport === 0 ? 'last: today' : `last: ${sinceExport} day${sinceExport === 1 ? '' : 's'} ago`}
+          </small>
         </button>
         <button type="button" className="btn btn-secondary btn-block" onClick={() => fileRef.current?.click()}>
           <Ja r="{学習|がくしゅう}{記録|きろく}をインポート" />
@@ -164,10 +228,41 @@ export function Settings() {
           <Ja r={`{報告|ほうこく}した{問題|もんだい}をエクスポート (${flagged})`} />
           <small>Export flagged questions</small>
         </button>
-        {persisted !== null && (
-          <p className="muted small">
-            <Ja r={`{永続|えいぞく}ストレージ: ${persisted ? '{有効|ゆうこう}' : '{無効|むこう}'}`} /> · Persistent storage {persisted ? 'granted' : 'not granted'}
-          </p>
+        <div className="status-row">
+          <span>
+            <Ja r="{保存|ほぞん}データの{保護|ほご}" />
+            <span className="en-sub">Persistent storage: asks the browser not to clear your data when space runs low</span>
+          </span>
+          <span className={`status-pill ${persisted ? 'is-on' : ''}`}>
+            {!persistSupported ? (
+              <>
+                <Ja r="{非対応|ひたいおう}" />
+                <small>N/A</small>
+              </>
+            ) : persisted ? (
+              <>
+                オン<small>On</small>
+              </>
+            ) : (
+              <>
+                オフ<small>Off</small>
+              </>
+            )}
+          </span>
+        </div>
+        {persistSupported && !persisted && (
+          <>
+            <button type="button" className="btn btn-secondary btn-block" onClick={askPersist}>
+              <Ja r="{保護|ほご}をリクエスト" />
+              <small>Request storage protection</small>
+            </button>
+            {persistAsked && persisted === false && (
+              <p className="muted small">
+                <Ja r="ブラウザが{許可|きょか}しませんでした。ホーム{画面|がめん}に{追加|ついか}すると{許可|きょか}されやすくなります。" />
+                <span className="en-sub">The browser said no. Adding the app to the home screen usually helps. Keep exporting either way.</span>
+              </p>
+            )}
+          </>
         )}
       </section>
 

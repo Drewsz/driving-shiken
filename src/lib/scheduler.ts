@@ -201,6 +201,12 @@ export function buildSetSession(questions: readonly Question[], progress: Progre
     .map((q) => q.id);
 }
 
+/** Up to `size` of the given cards (e.g. a 数字まとめ topic's questions), weakest first like a set. Unknown ids are ignored. */
+export function buildIdsSession(questions: readonly Question[], progress: ProgressMap, ids: readonly string[], opts: SetOptions): string[] {
+  const wanted = new Set(ids);
+  return buildSetSession(questions, progress, (q) => wanted.has(q.id), opts);
+}
+
 /** Cards on the Mistakes list, in random order. */
 export function buildMistakesSession(questions: readonly Question[], progress: ProgressMap, seed: number): string[] {
   return shuffle(

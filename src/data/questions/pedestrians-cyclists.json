@@ -435,7 +435,7 @@
     "explanationReading": "{歩道通行可|ほどうつうこうか}の{標識|ひょうしき}がある{歩道|ほどう}を{通|とお}ることができるのは、{最高速度表示灯|さいこうそくどひょうじとう}を{点滅|てんめつ}させ、{時速|じそく}6キロメートルを{超|こ}える{速度|そくど}を{出|だ}すことができない{特例特定小型原動機付自転車|とくれいとくていこがたげんどうきつきじてんしゃ}です。{歩道|ほどう}に{乗|の}り{入|い}れるときは、{最高速度|さいこうそくど}の{設定|せってい}を{時速|じそく}6キロメートル{以下|いか}に{切|き}り{替|か}えます。",
     "explanationEn": "Only a special-case specified small motorized bicycle, with its top-speed indicator lamp flashing and unable to exceed 6 km/h, may use a sidewalk with a sign permitting it. When riding onto the sidewalk, switch the top-speed setting to 6 km/h or less.",
     "trap": "number",
-    "source": "教則 第3章 第3節 1(3)",
+    "source": "教則 第3章 第3節 1(3)(4)",
     "image": null,
     "verified": false
   },

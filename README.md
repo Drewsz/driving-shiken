@@ -19,7 +19,19 @@ Live site: <https://drewsz.github.io/driving-shiken/>
   あ button toggles it on the question for the session), and an English gloss (off by default) that unlocks only
   after answering. Explanations are Japanese first, English underneath, with the 教則 reference.
 - Bookmark cards, flag "question looks wrong" with a note, review missed/bookmarked/flagged cards by category.
-- Export / import progress as JSON, export flagged questions, reset.
+- **Weakest areas** on Home (up to 3 categories with the lowest accuracy, once a category has ≥ 5 answers; tap to
+  drill) and a **成績 / Stats** screen: per category and per question set answered/total, accuracy and mastered cards
+  (Leitner box ≥ 4), plus the mock-exam history with a score trend (`src/lib/stats.ts`).
+- **Exam countdown and daily target**: set 試験日 in Settings; Home shows the days left and today's target
+  = ceil(cards not yet mastered ÷ days left), clamped to 10–150, with the cards answered today (`src/lib/plan.ts`).
+- **数字まとめ / Numbers cheat sheet** (`src/data/number-facts.json`, loaded so a missing or half-written file only
+  hides facts): every number by topic, a 数字をかくす / Hide numbers self-test (tap a blank to reveal), and drills of
+  the questions behind a topic or a single fact (weakest first, session size from Settings). Linked from Home and the
+  数字の問題 session summary.
+- Export / import progress as JSON, export flagged questions, reset. Home shows a gentle **backup reminder** a week
+  after the last export (or, before the first export, once there are 20 answers); あとで / Later snoozes it for a week
+  (`src/lib/backup.ts`). After the first answer the app asks the browser for persistent storage; Settings shows
+  保存データの保護 on/off and can ask again.
 - Works in airplane mode after the first load; shows "アップデートがあります / Update available" when a new version is
   deployed (it never reloads by itself).
 
@@ -30,7 +42,7 @@ Requires Node 22.
 ```sh
 npm ci              # install
 npm run dev         # dev server (service worker disabled in dev)
-npm test            # unit tests (Vitest): scheduler, scoring, storage
+npm test            # unit tests (Vitest): scheduler, scoring, storage, stats, plan, backup, number sheet
 npm run validate    # check every question file against the schema
 npm run build       # validate + typecheck + production build into dist/
 npm run preview     # serve dist/ locally (service worker active)
@@ -52,6 +64,9 @@ src/data/bank.ts            loads every questions/*.json at build time (new file
 src/lib/scheduler.ts        Leitner boxes, session builders, mock exam selection
 src/lib/scoring.ts          mock exam scoring
 src/lib/storage.ts          IndexedDB (idb-keyval), export/import, flag export
+src/lib/stats.ts, plan.ts, backup.ts, numberSheet.ts
+                            stats / weakest areas, exam countdown, backup reminder, cheat-sheet helpers (pure, tested)
+src/data/number-facts.json  数字まとめ facts (format in src/data/numberFacts.ts)
 src/lib/pwa.ts              service-worker registration and update prompt
 src/components/, src/screens/
 public/images/              sign and scene images (see public/images/CREDITS.md)
@@ -66,12 +81,17 @@ Versions are shown in Settings: the app version (`package.json` + build id) and 
 
 ## Deploy
 
-### GitHub Pages (current)
+### GitHub Pages (current) — straight to prod, no CI
 
-Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml): `npm ci`, `npm test`,
-`npm run build` with `BASE_PATH=/<repo name>/`, then publishes `dist/` to GitHub Pages. Pages must be set to
-**Settings → Pages → Build and deployment → Source: GitHub Actions** (already enabled for this repo). You can also run
-the workflow by hand from the Actions tab (workflow_dispatch).
+There is no CI/CD. Deploy from your machine:
+
+```sh
+npm run deploy
+```
+
+[scripts/deploy.sh](scripts/deploy.sh) runs the tests, builds with `BASE_PATH=/<repo name>/` (validation runs as part of
+the build), and force-pushes `dist/` to the `gh-pages` branch. GitHub Pages serves that branch directly
+(**Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**). Commit and push `main` separately.
 
 If the repository is public, the question bank is public too.
 

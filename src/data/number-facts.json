@@ -1,0 +1,1810 @@
+[
+  {
+    "id": "nf-0001",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "交差点とその端から5メートル以内の場所では、駐車も停車もしてはいけない。",
+    "reading": "{交差点|こうさてん}とその{端|はし}から5メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Do not park or stop in an intersection or within 5 m of its edges.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0027"
+    ]
+  },
+  {
+    "id": "nf-0002",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "道路の曲がり角から5メートル以内の場所では、駐車も停車もしてはいけない。",
+    "reading": "{道路|どうろ}の{曲|ま}がり{角|かど}から5メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Do not park or stop within 5 m of a corner (bend) in the road.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0003"
+    ]
+  },
+  {
+    "id": "nf-0003",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "横断歩道や自転車横断帯とその端から前後5メートル以内の場所では、駐車も停車もしてはいけない。",
+    "reading": "{横断歩道|おうだんほどう}や{自転車横断帯|じてんしゃおうだんたい}とその{端|はし}から{前後|ぜんご}5メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Do not park or stop on a pedestrian crossing or bicycle crossing, or within 5 m before or after its edges.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0004",
+      "fav-0068"
+    ]
+  },
+  {
+    "id": "nf-0004",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "10メートル",
+    "valueReading": "10メートル",
+    "text": "踏切とその端から前後10メートル以内の場所では、駐車も停車もしてはいけない。",
+    "reading": "{踏切|ふみきり}とその{端|はし}から{前後|ぜんご}10メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Do not park or stop on a level crossing or within 10 m before or after its edges.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0005",
+      "railway-crossings-0014"
+    ]
+  },
+  {
+    "id": "nf-0005",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "10メートル",
+    "valueReading": "10メートル",
+    "text": "安全地帯の左側とその前後10メートル以内の場所では、駐車も停車もしてはいけない。",
+    "reading": "{安全地帯|あんぜんちたい}の{左側|ひだりがわ}とその{前後|ぜんご}10メートル{以内|いない}の{場所|ばしょ}では、{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Do not park or stop on the left side of a safety zone or within 10 m before or after it.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0006"
+    ]
+  },
+  {
+    "id": "nf-0006",
+    "topic": "distance",
+    "context": "駐停車禁止",
+    "contextReading": "{駐停車禁止|ちゅうていしゃきんし}",
+    "value": "10メートル",
+    "valueReading": "10メートル",
+    "text": "バスや路面電車の停留所の標示板（標示柱）から10メートル以内の場所では、運行時間中は駐車も停車もしてはいけない。",
+    "reading": "バスや{路面電車|ろめんでんしゃ}の{停留所|ていりゅうじょ}の{標示板|ひょうじばん}（{標示柱|ひょうじちゅう}）から10メートル{以内|いない}の{場所|ばしょ}では、{運行時間中|うんこうじかんちゅう}は{駐車|ちゅうしゃ}も{停車|ていしゃ}もしてはいけない。",
+    "en": "Within 10 m of a bus or tram stop sign (post), do not park or stop while the service is running.",
+    "source": "教則 第5章 第8節 2(2)",
+    "questionIds": [
+      "parking-stopping-0007"
+    ]
+  },
+  {
+    "id": "nf-0007",
+    "topic": "distance",
+    "context": "駐車禁止",
+    "contextReading": "{駐車禁止|ちゅうしゃきんし}",
+    "value": "1メートル",
+    "valueReading": "1メートル",
+    "text": "火災報知機から1メートル以内の場所には、駐車してはいけない。",
+    "reading": "{火災報知機|かさいほうちき}から1メートル{以内|いない}の{場所|ばしょ}には、{駐車|ちゅうしゃ}してはいけない。",
+    "en": "Do not park within 1 m of a fire alarm box.",
+    "source": "教則 第5章 第8節 2(3)",
+    "questionIds": [
+      "parking-stopping-0010"
+    ]
+  },
+  {
+    "id": "nf-0008",
+    "topic": "distance",
+    "context": "駐車禁止",
+    "contextReading": "{駐車禁止|ちゅうしゃきんし}",
+    "value": "3メートル",
+    "valueReading": "3メートル",
+    "text": "駐車場や車庫などの自動車用の出入口から3メートル以内の場所には、駐車してはいけない。",
+    "reading": "{駐車場|ちゅうしゃじょう}や{車庫|しゃこ}などの{自動車用|じどうしゃよう}の{出入口|でいりぐち}から3メートル{以内|いない}の{場所|ばしょ}には、{駐車|ちゅうしゃ}してはいけない。",
+    "en": "Do not park within 3 m of a vehicle entrance/exit of a car park, garage, etc.",
+    "source": "教則 第5章 第8節 2(3)",
+    "questionIds": [
+      "parking-stopping-0011"
+    ]
+  },
+  {
+    "id": "nf-0009",
+    "topic": "distance",
+    "context": "駐車禁止",
+    "contextReading": "{駐車禁止|ちゅうしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "道路工事の区域の端から5メートル以内の場所には、駐車してはいけない（停車はできる）。",
+    "reading": "{道路工事|どうろこうじ}の{区域|くいき}の{端|はし}から5メートル{以内|いない}の{場所|ばしょ}には、{駐車|ちゅうしゃ}してはいけない（{停車|ていしゃ}はできる）。",
+    "en": "Do not park within 5 m of the edge of a road-works area (stopping is allowed).",
+    "source": "教則 第5章 第8節 2(3)",
+    "questionIds": [
+      "parking-stopping-0012",
+      "fav-0076"
+    ]
+  },
+  {
+    "id": "nf-0010",
+    "topic": "distance",
+    "context": "駐車禁止",
+    "contextReading": "{駐車禁止|ちゅうしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "消防用機械器具の置場や消防用防火水そう、これらの道路に接する出入口から5メートル以内の場所には、駐車してはいけない。",
+    "reading": "{消防用機械器具|しょうぼうようきかいきぐ}の{置場|おきば}や{消防用防火水|しょうぼうようぼうかすい}そう、これらの{道路|どうろ}に{接|せっ}する{出入口|でいりぐち}から5メートル{以内|いない}の{場所|ばしょ}には、{駐車|ちゅうしゃ}してはいけない。",
+    "en": "Do not park within 5 m of a fire-equipment store, a fire-fighting water tank, or their entrances facing the road.",
+    "source": "教則 第5章 第8節 2(3)",
+    "questionIds": [
+      "parking-stopping-0028"
+    ]
+  },
+  {
+    "id": "nf-0011",
+    "topic": "distance",
+    "context": "駐車禁止",
+    "contextReading": "{駐車禁止|ちゅうしゃきんし}",
+    "value": "5メートル",
+    "valueReading": "5メートル",
+    "text": "消火せんや指定消防水利の標識がある位置、消防用防火水そうの取り入れ口から5メートル以内の場所には、駐車してはいけない。",
+    "reading": "{消火|しょうか}せんや{指定消防水利|していしょうぼうすいり}の{標識|ひょうしき}がある{位置|いち}、{消防用防火水|しょうぼうようぼうかすい}そうの{取|と}り{入|い}れ{口|ぐち}から5メートル{以内|いない}の{場所|ばしょ}には、{駐車|ちゅうしゃ}してはいけない。",
+    "en": "Do not park within 5 m of a fire hydrant, a designated fire-water-source sign, or the intake of a fire-fighting water tank.",
+    "source": "教則 第5章 第8節 2(3)",
+    "questionIds": [
+      "parking-stopping-0013"
+    ]
+  },
+  {
+    "id": "nf-0012",
+    "topic": "distance",
+    "context": "駐車の余地",
+    "contextReading": "{駐車|ちゅうしゃ}の{余地|よち}",
+    "value": "3.5メートル",
+    "valueReading": "3.5メートル",
+    "text": "駐車したとき車の右側の道路上に3.5メートル以上の余地がなくなる場所では、荷物の積卸しで運転者がすぐ運転できるときなどを除き、駐車してはいけない。",
+    "reading": "{駐車|ちゅうしゃ}したとき{車|くるま}の{右側|みぎがわ}の{道路上|どうろじょう}に3.5メートル{以上|いじょう}の{余地|よち}がなくなる{場所|ばしょ}では、{荷物|にもつ}の{積卸|つみおろ}しで{運転者|うんてんしゃ}がすぐ{運転|うんてん}できるときなどを{除|のぞ}き、{駐車|ちゅうしゃ}してはいけない。",
+    "en": "Do not park where less than 3.5 m of road would remain on the right of the car, except e.g. when loading/unloading with the driver able to drive off at once.",
+    "source": "教則 第5章 第8節 2(4)",
+    "questionIds": [
+      "parking-stopping-0015",
+      "parking-stopping-0016",
+      "signs-markings-0035"
+    ]
+  },
+  {
+    "id": "nf-0013",
+    "topic": "distance",
+    "context": "路側帯での駐停車",
+    "contextReading": "{路側帯|ろそくたい}での{駐停車|ちゅうていしゃ}",
+    "value": "0.75メートル",
+    "valueReading": "0.75メートル",
+    "text": "幅の広い路側帯に入って駐停車するときは、0.75メートル以上の余地を空けなければならない。",
+    "reading": "{幅|はば}の{広|ひろ}い{路側帯|ろそくたい}に{入|はい}って{駐停車|ちゅうていしゃ}するときは、0.75メートル{以上|いじょう}の{余地|よち}を{空|あ}けなければならない。",
+    "en": "When you park or stop inside a wide roadside strip, you must leave at least 0.75 m of space.",
+    "source": "教則 第5章 第8節 3(3)",
+    "questionIds": [
+      "parking-stopping-0018"
+    ]
+  },
+  {
+    "id": "nf-0014",
+    "topic": "distance",
+    "context": "保管場所",
+    "contextReading": "{保管場所|ほかんばしょ}",
+    "value": "2キロメートル",
+    "valueReading": "2キロメートル",
+    "text": "自動車の保管場所は、使用の本拠の位置から2キロメートル以内の、道路以外の場所に確保しなければならない。",
+    "reading": "{自動車|じどうしゃ}の{保管場所|ほかんばしょ}は、{使用|しよう}の{本拠|ほんきょ}の{位置|いち}から2キロメートル{以内|いない}の、{道路|どうろ}{以外|いがい}の{場所|ばしょ}に{確保|かくほ}しなければならない。",
+    "en": "A car's parking space (garage) must be secured off the road, within 2 km of its base of use (e.g. home).",
+    "source": "教則 第5章 第8節 9(1)",
+    "questionIds": [
+      "parking-stopping-0024",
+      "vehicle-checks-0007",
+      "fav-0019"
+    ]
+  },
+  {
+    "id": "nf-0015",
+    "topic": "distance",
+    "context": "路肩",
+    "contextReading": "{路肩|ろかた}",
+    "value": "0.5メートル",
+    "valueReading": "0.5メートル",
+    "text": "歩道や路側帯のない道路では、路端から0.5メートルの部分（路肩）にはみ出して通行してはいけない。",
+    "reading": "{歩道|ほどう}や{路側帯|ろそくたい}のない{道路|どうろ}では、{路端|ろたん}から0.5メートルの{部分|ぶぶん}（{路肩|ろかた}）にはみ{出|だ}して{通行|つうこう}してはいけない。",
+    "en": "On a road without a sidewalk or roadside strip, do not drive onto the shoulder (the 0.5 m from the road edge).",
+    "source": "教則 第5章 第2節 7(4)",
+    "questionIds": [
+      "where-to-drive-0018"
+    ]
+  },
+  {
+    "id": "nf-0016",
+    "topic": "distance",
+    "context": "右側へのはみ出し",
+    "contextReading": "{右側|みぎがわ}へのはみ{出|だ}し",
+    "value": "6メートル未満",
+    "valueReading": "6メートル{未満|みまん}",
+    "text": "左側部分の幅が6メートル未満の見通しのよい道路では、追越しのため道路の中央から右の部分にはみ出して通行できる（標識や標示で禁止されている場合を除く）。",
+    "reading": "{左側部分|ひだりがわぶぶん}の{幅|はば}が6メートル{未満|みまん}の{見通|みとお}しのよい{道路|どうろ}では、{追越|おいこ}しのため{道路|どうろ}の{中央|ちゅうおう}から{右|みぎ}の{部分|ぶぶん}にはみ{出|だ}して{通行|つうこう}できる（{標識|ひょうしき}や{標示|ひょうじ}で{禁止|きんし}されている{場合|ばあい}を{除|のぞ}く）。",
+    "en": "On a road with good visibility whose left half is less than 6 m wide, you may cross to the right of the centre to overtake (unless signs or markings prohibit it).",
+    "source": "教則 第5章 第2節 1(3)",
+    "questionIds": [
+      "where-to-drive-0002",
+      "where-to-drive-0003"
+    ]
+  },
+  {
+    "id": "nf-0017",
+    "topic": "distance",
+    "context": "路面電車の停留所",
+    "contextReading": "{路面電車|ろめんでんしゃ}の{停留所|ていりゅうじょ}",
+    "value": "1.5メートル",
+    "valueReading": "1.5メートル",
+    "text": "停留所で止まっている路面電車の後方では停止して待つが、乗り降りする人がいなくて路面電車との間に1.5メートル以上あるときは、徐行して進める。",
+    "reading": "{停留所|ていりゅうじょ}で{止|と}まっている{路面電車|ろめんでんしゃ}の{後方|こうほう}では{停止|ていし}して{待|ま}つが、{乗|の}り{降|お}りする{人|ひと}がいなくて{路面電車|ろめんでんしゃ}との{間|あいだ}に1.5メートル{以上|いじょう}あるときは、{徐行|じょこう}して{進|すす}める。",
+    "en": "Stop behind a tram halted at a stop; but if nobody is getting on or off and there is at least 1.5 m between you and the tram, you may pass at a crawl.",
+    "source": "教則 第5章 第3節 1(3)",
+    "questionIds": [
+      "pedestrians-cyclists-0003",
+      "fav-0027"
+    ]
+  },
+  {
+    "id": "nf-0018",
+    "topic": "distance",
+    "context": "追越し禁止",
+    "contextReading": "{追越|おいこ}し{禁止|きんし}",
+    "value": "30メートル",
+    "valueReading": "30メートル",
+    "text": "交差点とその手前から30メートル以内の場所では、追越しをしてはいけない（優先道路を通行している場合を除く）。",
+    "reading": "{交差点|こうさてん}とその{手前|てまえ}から30メートル{以内|いない}の{場所|ばしょ}では、{追越|おいこ}しをしてはいけない（{優先道路|ゆうせんどうろ}を{通行|つうこう}している{場合|ばあい}を{除|のぞ}く）。",
+    "en": "Do not overtake in an intersection or within 30 m before it (unless you are on a priority road).",
+    "source": "教則 第5章 第6節 1(3)",
+    "questionIds": [
+      "overtaking-0009",
+      "overtaking-0023"
+    ]
+  },
+  {
+    "id": "nf-0019",
+    "topic": "distance",
+    "context": "追越し禁止",
+    "contextReading": "{追越|おいこ}し{禁止|きんし}",
+    "value": "30メートル",
+    "valueReading": "30メートル",
+    "text": "踏切、横断歩道、自転車横断帯とその手前から30メートル以内の場所では、追越しをしてはいけない。",
+    "reading": "{踏切|ふみきり}、{横断歩道|おうだんほどう}、{自転車横断帯|じてんしゃおうだんたい}とその{手前|てまえ}から30メートル{以内|いない}の{場所|ばしょ}では、{追越|おいこ}しをしてはいけない。",
+    "en": "Do not overtake on a level crossing, pedestrian crossing or bicycle crossing, or within 30 m before it.",
+    "source": "教則 第5章 第6節 1(3)",
+    "questionIds": [
+      "overtaking-0010",
+      "overtaking-0024",
+      "railway-crossings-0013"
+    ]
+  },
+  {
+    "id": "nf-0020",
+    "topic": "distance",
+    "context": "追越し・追抜き禁止",
+    "contextReading": "{追越|おいこ}し・{追抜|おいぬ}き{禁止|きんし}",
+    "value": "30メートル",
+    "valueReading": "30メートル",
+    "text": "横断歩道や自転車横断帯とその手前から30メートル以内の場所では、ほかの車を追い越すことも追い抜くこともしてはいけない。",
+    "reading": "{横断歩道|おうだんほどう}や{自転車横断帯|じてんしゃおうだんたい}とその{手前|てまえ}から30メートル{以内|いない}の{場所|ばしょ}では、ほかの{車|くるま}を{追|お}い{越|こ}すことも{追|お}い{抜|ぬ}くこともしてはいけない。",
+    "en": "On a pedestrian or bicycle crossing and within 30 m before it, you may neither overtake nor pass other vehicles.",
+    "source": "教則 第5章 第3節 2(4)",
+    "questionIds": [
+      "pedestrians-cyclists-0010"
+    ]
+  },
+  {
+    "id": "nf-0021",
+    "topic": "distance",
+    "context": "合図（左折）",
+    "contextReading": "{合図|あいず}（{左折|させつ}）",
+    "value": "30メートル手前",
+    "valueReading": "30メートル{手前|てまえ}",
+    "text": "左折の合図は、左折しようとする地点（交差点ではその交差点）から30メートル手前の地点に達したときに行う。",
+    "reading": "{左折|させつ}の{合図|あいず}は、{左折|させつ}しようとする{地点|ちてん}（{交差点|こうさてん}ではその{交差点|こうさてん}）から30メートル{手前|てまえ}の{地点|ちてん}に{達|たっ}したときに{行|おこな}う。",
+    "en": "Signal a left turn when you reach a point 30 m before where you will turn (at an intersection, 30 m before the intersection).",
+    "source": "教則 第5章 第5節 1(1)",
+    "questionIds": [
+      "lights-signalling-0001"
+    ]
+  },
+  {
+    "id": "nf-0022",
+    "topic": "distance",
+    "context": "合図（右折・転回）",
+    "contextReading": "{合図|あいず}（{右折|うせつ}・{転回|てんかい}）",
+    "value": "30メートル手前",
+    "valueReading": "30メートル{手前|てまえ}",
+    "text": "右折や転回の合図は、右折や転回をしようとする地点（交差点ではその交差点）から30メートル手前の地点に達したときに行う。",
+    "reading": "{右折|うせつ}や{転回|てんかい}の{合図|あいず}は、{右折|うせつ}や{転回|てんかい}をしようとする{地点|ちてん}（{交差点|こうさてん}ではその{交差点|こうさてん}）から30メートル{手前|てまえ}の{地点|ちてん}に{達|たっ}したときに{行|おこな}う。",
+    "en": "Signal a right turn or U-turn when you reach a point 30 m before where you will turn (at an intersection, 30 m before the intersection).",
+    "source": "教則 第5章 第5節 1(1)",
+    "questionIds": [
+      "lights-signalling-0019",
+      "lights-signalling-0002"
+    ]
+  },
+  {
+    "id": "nf-0023",
+    "topic": "distance",
+    "context": "灯火（一般道路）",
+    "contextReading": "{灯火|とうか}（{一般道路|いっぱんどうろ}）",
+    "value": "50メートル",
+    "valueReading": "50メートル",
+    "text": "昼間でも、トンネルの中や濃い霧の中などで50メートル先が見えないような場所を通行するときは、前照灯などをつけなければならない。",
+    "reading": "{昼間|ひるま}でも、トンネルの{中|なか}や{濃|こ}い{霧|きり}の{中|なか}などで50メートル{先|さき}が{見|み}えないような{場所|ばしょ}を{通行|つうこう}するときは、{前照灯|ぜんしょうとう}などをつけなければならない。",
+    "en": "Even by day, you must turn on headlights etc. where you cannot see 50 m ahead, such as in tunnels or thick fog.",
+    "source": "教則 第6章 第3節 2(1)",
+    "questionIds": [
+      "lights-signalling-0014",
+      "fav-0072",
+      "fav-0074"
+    ]
+  },
+  {
+    "id": "nf-0024",
+    "topic": "distance",
+    "context": "灯火（高速道路）",
+    "contextReading": "{灯火|とうか}（{高速道路|こうそくどうろ}）",
+    "value": "200メートル",
+    "valueReading": "200メートル",
+    "text": "高速道路では、昼間でも200メートル先が見えないような場所を通行するときは、前照灯などをつけなければならない。",
+    "reading": "{高速道路|こうそくどうろ}では、{昼間|ひるま}でも200メートル{先|さき}が{見|み}えないような{場所|ばしょ}を{通行|つうこう}するときは、{前照灯|ぜんしょうとう}などをつけなければならない。",
+    "en": "On expressways, even by day you must turn on headlights etc. where you cannot see 200 m ahead.",
+    "source": "教則 第6章 第3節 2(1)",
+    "questionIds": [
+      "lights-signalling-0014",
+      "fav-0072",
+      "fav-0074"
+    ]
+  },
+  {
+    "id": "nf-0025",
+    "topic": "distance",
+    "context": "昼間の駐停車",
+    "contextReading": "{昼間|ひるま}の{駐停車|ちゅうていしゃ}",
+    "value": "50メートル",
+    "valueReading": "50メートル",
+    "text": "昼間でも、トンネルの中や濃い霧の中などで50メートル先が見えないような場所に駐停車するときは、非常点滅表示灯、駐車灯又は尾灯をつけなければならない。",
+    "reading": "{昼間|ひるま}でも、トンネルの{中|なか}や{濃|こ}い{霧|きり}の{中|なか}などで50メートル{先|さき}が{見|み}えないような{場所|ばしょ}に{駐停車|ちゅうていしゃ}するときは、{非常点滅表示灯|ひじょうてんめつひょうじとう}、{駐車灯|ちゅうしゃとう}{又|また}は{尾灯|びとう}をつけなければならない。",
+    "en": "Even by day, when parking or stopping where you cannot see 50 m ahead (tunnels, thick fog, etc.), you must turn on hazard lights, parking lights or tail lights.",
+    "source": "教則 第6章 第3節 2(6)",
+    "questionIds": [
+      "lights-signalling-0021"
+    ]
+  },
+  {
+    "id": "nf-0026",
+    "topic": "distance",
+    "context": "夜間の駐停車（一般道路）",
+    "contextReading": "{夜間|やかん}の{駐停車|ちゅうていしゃ}（{一般道路|いっぱんどうろ}）",
+    "value": "50メートル後方",
+    "valueReading": "50メートル{後方|こうほう}",
+    "text": "夜間に道路に駐停車するときは非常点滅表示灯などをつけるが、道路照明などで50メートル後方から見える場所や、停止表示器材を置いたときはつけなくてよい。",
+    "reading": "{夜間|やかん}に{道路|どうろ}に{駐停車|ちゅうていしゃ}するときは{非常点滅表示灯|ひじょうてんめつひょうじとう}などをつけるが、{道路照明|どうろしょうめい}などで50メートル{後方|こうほう}から{見|み}える{場所|ばしょ}や、{停止表示器材|ていしひょうじきざい}を{置|お}いたときはつけなくてよい。",
+    "en": "At night, a parked or stopped car needs hazard/parking/tail lights, except where street lighting makes it visible from 50 m behind or a warning triangle is placed.",
+    "source": "教則 第6章 第3節 2(6)",
+    "questionIds": [
+      "lights-signalling-0018",
+      "fav-0044"
+    ]
+  },
+  {
+    "id": "nf-0027",
+    "topic": "distance",
+    "context": "高速道路での故障",
+    "contextReading": "{高速道路|こうそくどうろ}での{故障|こしょう}",
+    "value": "200メートル",
+    "valueReading": "200メートル",
+    "text": "高速道路で運転できなくなったときは停止表示器材を置き、夜間と、昼間でも視界が200メートル以下のときは、非常点滅表示灯、駐車灯又は尾灯もつけなければならない。",
+    "reading": "{高速道路|こうそくどうろ}で{運転|うんてん}できなくなったときは{停止表示器材|ていしひょうじきざい}を{置|お}き、{夜間|やかん}と、{昼間|ひるま}でも{視界|しかい}が200メートル{以下|いか}のときは、{非常点滅表示灯|ひじょうてんめつひょうじとう}、{駐車灯|ちゅうしゃとう}{又|また}は{尾灯|びとう}もつけなければならない。",
+    "en": "If your car breaks down on an expressway, place a warning triangle; at night, and by day when visibility is 200 m or less, also turn on hazard, parking or tail lights.",
+    "source": "教則 第7章 第2節 4(2)",
+    "questionIds": [
+      "expressways-0015"
+    ]
+  },
+  {
+    "id": "nf-0028",
+    "topic": "distance",
+    "context": "車間距離（高速道路）",
+    "contextReading": "{車間距離|しゃかんきょり}（{高速道路|こうそくどうろ}）",
+    "value": "約100メートル",
+    "valueReading": "{約|やく}100メートル",
+    "text": "路面が乾燥しタイヤが新しい場合、時速100キロメートルでは約100メートルの車間距離が必要である。",
+    "reading": "{路面|ろめん}が{乾燥|かんそう}しタイヤが{新|あたら}しい{場合|ばあい}、{時速|じそく}100キロメートルでは{約|やく}100メートルの{車間距離|しゃかんきょり}が{必要|ひつよう}である。",
+    "en": "On a dry road with new tyres, at 100 km/h you need a following distance of about 100 m.",
+    "source": "教則 第7章 第2節 2(4)",
+    "questionIds": [
+      "expressways-0010"
+    ]
+  },
+  {
+    "id": "nf-0029",
+    "topic": "distance",
+    "context": "車間距離（高速道路）",
+    "contextReading": "{車間距離|しゃかんきょり}（{高速道路|こうそくどうろ}）",
+    "value": "約80メートル",
+    "valueReading": "{約|やく}80メートル",
+    "text": "路面が乾燥しタイヤが新しい場合、時速80キロメートルでは約80メートルの車間距離が必要である。",
+    "reading": "{路面|ろめん}が{乾燥|かんそう}しタイヤが{新|あたら}しい{場合|ばあい}、{時速|じそく}80キロメートルでは{約|やく}80メートルの{車間距離|しゃかんきょり}が{必要|ひつよう}である。",
+    "en": "On a dry road with new tyres, at 80 km/h you need a following distance of about 80 m.",
+    "source": "教則 第7章 第2節 2(4)",
+    "questionIds": [
+      "expressways-0024"
+    ]
+  },
+  {
+    "id": "nf-0030",
+    "topic": "distance",
+    "context": "故障車のけん引",
+    "contextReading": "{故障車|こしょうしゃ}のけん{引|いん}",
+    "value": "5メートル以内",
+    "valueReading": "5メートル{以内|いない}",
+    "text": "一般車両で故障車をけん引するときは、けん引する車と故障車の間に5メートル以内の安全な間隔を保ち、丈夫なロープなどで確実につなぐ。",
+    "reading": "{一般車両|いっぱんしゃりょう}で{故障車|こしょうしゃ}をけん{引|いん}するときは、けん{引|いん}する{車|くるま}と{故障車|こしょうしゃ}の{間|あいだ}に5メートル{以内|いない}の{安全|あんぜん}な{間隔|かんかく}を{保|たも}ち、{丈夫|じょうぶ}なロープなどで{確実|かくじつ}につなぐ。",
+    "en": "When towing a broken-down car with an ordinary vehicle, keep a safe gap of no more than 5 m between them and connect them securely with a strong rope etc.",
+    "source": "教則 第10章 第2節 4",
+    "questionIds": [
+      "accidents-duties-0007"
+    ]
+  },
+  {
+    "id": "nf-0031",
+    "topic": "distance",
+    "context": "警察官の手信号",
+    "contextReading": "{警察官|けいさつかん}の{手信号|てしんごう}",
+    "value": "1メートル手前",
+    "valueReading": "1メートル{手前|てまえ}",
+    "text": "交差点以外で横断歩道も自転車横断帯も踏切もない場所で、警察官などが手信号や灯火による信号をしているときは、その1メートル手前で停止する。",
+    "reading": "{交差点|こうさてん}{以外|いがい}で{横断歩道|おうだんほどう}も{自転車横断帯|じてんしゃおうだんたい}も{踏切|ふみきり}もない{場所|ばしょ}で、{警察官|けいさつかん}などが{手信号|てしんごう}や{灯火|とうか}による{信号|しんごう}をしているときは、その1メートル{手前|てまえ}で{停止|ていし}する。",
+    "en": "Away from intersections, where there is no pedestrian crossing, bicycle crossing or level crossing, the stopping point for a police officer's hand or light signal is 1 m before the officer.",
+    "source": "教則 付表1",
+    "questionIds": [
+      "signals-0018",
+      "signals-0019"
+    ]
+  },
+  {
+    "id": "nf-0032",
+    "topic": "distance",
+    "context": "衝撃力",
+    "contextReading": "{衝撃力|しょうげきりょく}",
+    "value": "約14メートル",
+    "valueReading": "{約|やく}14メートル",
+    "text": "時速60キロメートルでコンクリートの壁に激突したときは、約14メートルの高さ（ビルの5階程度）から落ちたときと同じ程度の衝撃を受ける。",
+    "reading": "{時速|じそく}60キロメートルでコンクリートの{壁|かべ}に{激突|げきとつ}したときは、{約|やく}14メートルの{高|たか}さ（ビルの5{階|かい}{程度|ていど}）から{落|お}ちたときと{同|おな}じ{程度|ていど}の{衝撃|しょうげき}を{受|う}ける。",
+    "en": "Hitting a concrete wall at 60 km/h gives about the same impact as falling from a height of about 14 m (around the 5th floor of a building).",
+    "source": "教則 第4章 第5節 2(3)",
+    "questionIds": [
+      "driver-basics-0010"
+    ]
+  },
+  {
+    "id": "nf-0033",
+    "topic": "speed",
+    "context": "法定速度（一般道路）",
+    "contextReading": "{法定速度|ほうていそくど}（{一般道路|いっぱんどうろ}）",
+    "value": "時速60キロメートル",
+    "valueReading": "{時速|じそく}60キロメートル",
+    "text": "標識や標示で最高速度が指定されていない一般道路では、自動車は時速60キロメートルを超えてはいけない（中央線などがない一般道路を除く）。",
+    "reading": "{標識|ひょうしき}や{標示|ひょうじ}で{最高速度|さいこうそくど}が{指定|してい}されていない{一般道路|いっぱんどうろ}では、{自動車|じどうしゃ}は{時速|じそく}60キロメートルを{超|こ}えてはいけない（{中央線|ちゅうおうせん}などがない{一般道路|いっぱんどうろ}を{除|のぞ}く）。",
+    "en": "On ordinary roads with no posted speed limit, cars must not exceed 60 km/h (except roads without a centre line etc.).",
+    "source": "教則 第5章 第4節 1(1)",
+    "questionIds": [
+      "speed-distance-0002",
+      "speed-distance-0003",
+      "speed-distance-0021",
+      "expressways-0009"
+    ]
+  },
+  {
+    "id": "nf-0034",
+    "topic": "speed",
+    "context": "法定速度（中央線などがない道路）",
+    "contextReading": "{法定速度|ほうていそくど}（{中央線|ちゅうおうせん}などがない{道路|どうろ}）",
+    "value": "時速30キロメートル",
+    "valueReading": "{時速|じそく}30キロメートル",
+    "text": "標識や標示で指定がないとき、中央線も車両通行帯もなく往復の方向別に分離されていない一般道路（生活道路など）では、自動車は時速30キロメートルを超えてはいけない。",
+    "reading": "{標識|ひょうしき}や{標示|ひょうじ}で{指定|してい}がないとき、{中央線|ちゅうおうせん}も{車両通行帯|しゃりょうつうこうたい}もなく{往復|おうふく}の{方向別|ほうこうべつ}に{分離|ぶんり}されていない{一般道路|いっぱんどうろ}（{生活道路|せいかつどうろ}など）では、{自動車|じどうしゃ}は{時速|じそく}30キロメートルを{超|こ}えてはいけない。",
+    "en": "With no posted limit, on ordinary roads that have no centre line or lanes and are not divided by direction (e.g. residential streets), cars must not exceed 30 km/h (rule in force from 1 September 2026).",
+    "source": "教則 第5章 第4節 1(1)",
+    "questionIds": [
+      "speed-distance-0001",
+      "speed-distance-0022",
+      "speed-distance-0024",
+      "scene-0005"
+    ]
+  },
+  {
+    "id": "nf-0035",
+    "topic": "speed",
+    "context": "法定速度（一般原付）",
+    "contextReading": "{法定速度|ほうていそくど}（{一般原付|いっぱんげんつき}）",
+    "value": "時速30キロメートル",
+    "valueReading": "{時速|じそく}30キロメートル",
+    "text": "一般原動機付自転車は時速30キロメートルを超えてはいけない（標識や標示で時速30キロメートル以下が示されていれば、その速度まで）。",
+    "reading": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{時速|じそく}30キロメートルを{超|こ}えてはいけない（{標識|ひょうしき}や{標示|ひょうじ}で{時速|じそく}30キロメートル{以下|いか}が{示|しめ}されていれば、その{速度|そくど}まで）。",
+    "en": "A general motorised bicycle (moped) must not exceed 30 km/h (or a lower limit of 30 km/h or less shown by signs or markings).",
+    "source": "教則 第5章 第4節 1(2)",
+    "questionIds": [
+      "speed-distance-0004",
+      "speed-distance-0005",
+      "speed-distance-0023"
+    ]
+  },
+  {
+    "id": "nf-0036",
+    "topic": "speed",
+    "context": "高速道路の最高速度",
+    "contextReading": "{高速道路|こうそくどうろ}の{最高速度|さいこうそくど}",
+    "value": "時速100キロメートル",
+    "valueReading": "{時速|じそく}100キロメートル",
+    "text": "指定のない高速自動車国道の本線車道では、普通自動車（三輪を除く）、準中型自動車、大型乗用自動車、大型・普通自動二輪車などの最高速度は時速100キロメートル。",
+    "reading": "{指定|してい}のない{高速自動車国道|こうそくじどうしゃこくどう}の{本線車道|ほんせんしゃどう}では、{普通自動車|ふつうじどうしゃ}（{三輪|さんりん}を{除|のぞ}く）、{準中型自動車|じゅんちゅうがたじどうしゃ}、{大型乗用自動車|おおがたじょうようじどうしゃ}、{大型|おおがた}・{普通|ふつう}{自動二輪車|じどうにりんしゃ}などの{最高速度|さいこうそくど}は{時速|じそく}100キロメートル。",
+    "en": "On national expressway main lanes with no posted limit, the maximum speed for ordinary cars (not three-wheeled), semi-medium vehicles, large passenger vehicles and motorcycles is 100 km/h.",
+    "source": "教則 第7章 第2節 2(3)",
+    "questionIds": [
+      "expressways-0019",
+      "expressways-0020",
+      "fav-0071",
+      "fav-0078"
+    ]
+  },
+  {
+    "id": "nf-0037",
+    "topic": "speed",
+    "context": "高速道路の最高速度",
+    "contextReading": "{高速道路|こうそくどうろ}の{最高速度|さいこうそくど}",
+    "value": "時速90キロメートル",
+    "valueReading": "{時速|じそく}90キロメートル",
+    "text": "指定のない高速自動車国道の本線車道では、大型貨物自動車と特定中型貨物自動車（三輪を除く）の最高速度は時速90キロメートル。",
+    "reading": "{指定|してい}のない{高速自動車国道|こうそくじどうしゃこくどう}の{本線車道|ほんせんしゃどう}では、{大型貨物自動車|おおがたかもつじどうしゃ}と{特定中型貨物自動車|とくていちゅうがたかもつじどうしゃ}（{三輪|さんりん}を{除|のぞ}く）の{最高速度|さいこうそくど}は{時速|じそく}90キロメートル。",
+    "en": "On national expressway main lanes with no posted limit, the maximum speed for large trucks and specified medium trucks (not three-wheeled) is 90 km/h.",
+    "source": "教則 第7章 第2節 2(3)",
+    "questionIds": [
+      "expressways-0020",
+      "expressways-0021",
+      "fav-0078"
+    ]
+  },
+  {
+    "id": "nf-0038",
+    "topic": "speed",
+    "context": "高速道路の最高速度",
+    "contextReading": "{高速道路|こうそくどうろ}の{最高速度|さいこうそくど}",
+    "value": "時速80キロメートル",
+    "valueReading": "{時速|じそく}80キロメートル",
+    "text": "指定のない高速自動車国道の本線車道では、三輪の普通自動車や大型特殊自動車などと、ほかの車をけん引している自動車の最高速度は時速80キロメートル。",
+    "reading": "{指定|してい}のない{高速自動車国道|こうそくじどうしゃこくどう}の{本線車道|ほんせんしゃどう}では、{三輪|さんりん}の{普通自動車|ふつうじどうしゃ}や{大型特殊自動車|おおがたとくしゅじどうしゃ}などと、ほかの{車|くるま}をけん{引|いん}している{自動車|じどうしゃ}の{最高速度|さいこうそくど}は{時速|じそく}80キロメートル。",
+    "en": "On national expressway main lanes with no posted limit, three-wheeled cars, large special vehicles and other vehicles not in the 100/90 groups, and any vehicle towing another, have a maximum speed of 80 km/h.",
+    "source": "教則 第7章 第2節 2(3)",
+    "questionIds": [
+      "expressways-0022"
+    ]
+  },
+  {
+    "id": "nf-0039",
+    "topic": "speed",
+    "context": "高速道路の最低速度",
+    "contextReading": "{高速道路|こうそくどうろ}の{最低速度|さいていそくど}",
+    "value": "時速50キロメートル",
+    "valueReading": "{時速|じそく}50キロメートル",
+    "text": "指定のない高速自動車国道の本線車道では、最低速度は時速50キロメートル。",
+    "reading": "{指定|してい}のない{高速自動車国道|こうそくじどうしゃこくどう}の{本線車道|ほんせんしゃどう}では、{最低速度|さいていそくど}は{時速|じそく}50キロメートル。",
+    "en": "On national expressway main lanes with no posted limit, the minimum speed is 50 km/h.",
+    "source": "教則 第7章 第2節 2(3)",
+    "questionIds": [
+      "expressways-0007",
+      "fav-0069"
+    ]
+  },
+  {
+    "id": "nf-0040",
+    "topic": "speed",
+    "context": "高速自動車国道を通れない車",
+    "contextReading": "{高速自動車国道|こうそくじどうしゃこくどう}を{通|とお}れない{車|くるま}",
+    "value": "時速50キロメートル",
+    "valueReading": "{時速|じそく}50キロメートル",
+    "text": "構造上時速50キロメートル以上の速度が出ない自動車や、けん引のため時速50キロメートル以上で走れない自動車は、高速自動車国道を通行できない。",
+    "reading": "{構造上|こうぞうじょう}{時速|じそく}50キロメートル{以上|いじょう}の{速度|そくど}が{出|で}ない{自動車|じどうしゃ}や、けん{引|いん}のため{時速|じそく}50キロメートル{以上|いじょう}で{走|はし}れない{自動車|じどうしゃ}は、{高速自動車国道|こうそくじどうしゃこくどう}を{通行|つうこう}できない。",
+    "en": "Vehicles that by design cannot reach 50 km/h, or that cannot do 50 km/h because they are towing, may not use national expressways.",
+    "source": "教則 第7章",
+    "questionIds": [
+      "expressways-0023"
+    ]
+  },
+  {
+    "id": "nf-0041",
+    "topic": "speed",
+    "context": "特定小型原付",
+    "contextReading": "{特定小型原付|とくていこがたげんつき}",
+    "value": "時速20キロメートル",
+    "valueReading": "{時速|じそく}20キロメートル",
+    "text": "特定小型原動機付自転車は、時速20キロメートルを超える速度を出すことができない構造のものである。",
+    "reading": "{特定小型原動機付自転車|とくていこがたげんどうきつきじてんしゃ}は、{時速|じそく}20キロメートルを{超|こ}える{速度|そくど}を{出|だ}すことができない{構造|こうぞう}のものである。",
+    "en": "A specified small motorised bicycle (e.g. e-scooter) is built so that it cannot exceed 20 km/h.",
+    "source": "教則 第3章 第1節 2",
+    "questionIds": [
+      "pedestrians-cyclists-0026"
+    ]
+  },
+  {
+    "id": "nf-0042",
+    "topic": "speed",
+    "context": "特例特定小型原付",
+    "contextReading": "{特例特定小型原付|とくれいとくていこがたげんつき}",
+    "value": "時速6キロメートル",
+    "valueReading": "{時速|じそく}6キロメートル",
+    "text": "最高速度表示灯を点滅させ、時速6キロメートルを超える速度を出すことができない特例特定小型原動機付自転車は、歩道通行可の歩道などを通行できる。",
+    "reading": "{最高速度表示灯|さいこうそくどひょうじとう}を{点滅|てんめつ}させ、{時速|じそく}6キロメートルを{超|こ}える{速度|そくど}を{出|だ}すことができない{特例特定小型原動機付自転車|とくれいとくていこがたげんどうきつきじてんしゃ}は、{歩道通行可|ほどうつうこうか}の{歩道|ほどう}などを{通行|つうこう}できる。",
+    "en": "A special specified small motorised bicycle (top-speed lamp flashing, cannot exceed 6 km/h) may use sidewalks where sidewalk riding is permitted.",
+    "source": "教則 第3章 第3節 1(3)(4)",
+    "questionIds": [
+      "pedestrians-cyclists-0027"
+    ]
+  },
+  {
+    "id": "nf-0043",
+    "topic": "speed",
+    "context": "歩道への乗り入れ",
+    "contextReading": "{歩道|ほどう}への{乗|の}り{入|い}れ",
+    "value": "時速6キロメートル以下",
+    "valueReading": "{時速|じそく}6キロメートル{以下|いか}",
+    "text": "特定小型原動機付自転車で歩道に乗り入れるときは、必ず最高速度の設定を時速6キロメートル以下に切り替えるようにする。",
+    "reading": "{特定小型原動機付自転車|とくていこがたげんどうきつきじてんしゃ}で{歩道|ほどう}に{乗|の}り{入|い}れるときは、{必|かなら}ず{最高速度|さいこうそくど}の{設定|せってい}を{時速|じそく}6キロメートル{以下|いか}に{切|き}り{替|か}えるようにする。",
+    "en": "When riding a specified small motorised bicycle onto a sidewalk, always switch its top-speed setting to 6 km/h or less.",
+    "source": "教則 第3章 第3節 2(9)",
+    "questionIds": [
+      "pedestrians-cyclists-0027"
+    ]
+  },
+  {
+    "id": "nf-0044",
+    "topic": "size-weight",
+    "context": "積載（長さ）",
+    "contextReading": "{積載|せきさい}（{長|なが}さ）",
+    "value": "1.2倍",
+    "valueReading": "1.2{倍|ばい}",
+    "text": "大型・中型・準中型・普通自動車の積載物の長さは、自動車の長さの1.2倍まで。",
+    "reading": "{大型|おおがた}・{中型|ちゅうがた}・{準中型|じゅんちゅうがた}・{普通自動車|ふつうじどうしゃ}の{積載物|せきさいぶつ}の{長|なが}さは、{自動車|じどうしゃ}の{長|なが}さの1.2{倍|ばい}まで。",
+    "en": "For large, medium, semi-medium and ordinary cars, the load may be up to 1.2 times the vehicle's length.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0002"
+    ]
+  },
+  {
+    "id": "nf-0045",
+    "topic": "size-weight",
+    "context": "積載（幅）",
+    "contextReading": "{積載|せきさい}（{幅|はば}）",
+    "value": "1.2倍",
+    "valueReading": "1.2{倍|ばい}",
+    "text": "大型・中型・準中型・普通自動車の積載物の幅は、自動車の幅の1.2倍まで。",
+    "reading": "{大型|おおがた}・{中型|ちゅうがた}・{準中型|じゅんちゅうがた}・{普通自動車|ふつうじどうしゃ}の{積載物|せきさいぶつ}の{幅|はば}は、{自動車|じどうしゃ}の{幅|はば}の1.2{倍|ばい}まで。",
+    "en": "For large, medium, semi-medium and ordinary cars, the load may be up to 1.2 times the vehicle's width.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0015"
+    ]
+  },
+  {
+    "id": "nf-0046",
+    "topic": "size-weight",
+    "context": "積載（前後のはみ出し）",
+    "contextReading": "{積載|せきさい}（{前後|ぜんご}のはみ{出|だ}し）",
+    "value": "10分の1",
+    "valueReading": "10{分|ぶん}の1",
+    "text": "積載物は、車体の前後から自動車の長さの10分の1を超えてはみ出してはいけない。",
+    "reading": "{積載物|せきさいぶつ}は、{車体|しゃたい}の{前後|ぜんご}から{自動車|じどうしゃ}の{長|なが}さの10{分|ぶん}の1を{超|こ}えてはみ{出|だ}してはいけない。",
+    "en": "A car's load must not stick out from the front or rear of the body by more than 1/10 of the vehicle's length.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0004"
+    ]
+  },
+  {
+    "id": "nf-0047",
+    "topic": "size-weight",
+    "context": "積載（左右のはみ出し）",
+    "contextReading": "{積載|せきさい}（{左右|さゆう}のはみ{出|だ}し）",
+    "value": "10分の1",
+    "valueReading": "10{分|ぶん}の1",
+    "text": "積載物は、車体の左右から自動車の幅の10分の1を超えてはみ出してはいけない。",
+    "reading": "{積載物|せきさいぶつ}は、{車体|しゃたい}の{左右|さゆう}から{自動車|じどうしゃ}の{幅|はば}の10{分|ぶん}の1を{超|こ}えてはみ{出|だ}してはいけない。",
+    "en": "A car's load must not stick out from the left or right of the body by more than 1/10 of the vehicle's width.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0005"
+    ]
+  },
+  {
+    "id": "nf-0048",
+    "topic": "size-weight",
+    "context": "積載（高さ）",
+    "contextReading": "{積載|せきさい}（{高|たか}さ）",
+    "value": "3.8メートル",
+    "valueReading": "3.8メートル",
+    "text": "大型・中型・準中型・普通自動車の積載物の高さは、原則として地上3.8メートルまで。",
+    "reading": "{大型|おおがた}・{中型|ちゅうがた}・{準中型|じゅんちゅうがた}・{普通自動車|ふつうじどうしゃ}の{積載物|せきさいぶつ}の{高|たか}さは、{原則|げんそく}として{地上|ちじょう}3.8メートルまで。",
+    "en": "For large, medium, semi-medium and ordinary cars, the load height limit is, in principle, 3.8 m above the ground.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0016"
+    ]
+  },
+  {
+    "id": "nf-0049",
+    "topic": "size-weight",
+    "context": "積載（高さ・三輪と660cc以下）",
+    "contextReading": "{積載|せきさい}（{高|たか}さ・{三輪|さんりん}と660cc{以下|いか}）",
+    "value": "2.5メートル",
+    "valueReading": "2.5メートル",
+    "text": "三輪の普通自動車と総排気量660cc以下の普通自動車の積載物の高さは、地上2.5メートルまで。",
+    "reading": "{三輪|さんりん}の{普通自動車|ふつうじどうしゃ}と{総排気量|そうはいきりょう}660cc{以下|いか}の{普通自動車|ふつうじどうしゃ}の{積載物|せきさいぶつ}の{高|たか}さは、{地上|ちじょう}2.5メートルまで。",
+    "en": "For three-wheeled ordinary cars and ordinary cars of 660 cc or less, the load height limit is 2.5 m above the ground.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0003"
+    ]
+  },
+  {
+    "id": "nf-0050",
+    "topic": "size-weight",
+    "context": "積載（高さ・公安委員会が定める車）",
+    "contextReading": "{積載|せきさい}（{高|たか}さ・{公安委員会|こうあんいいんかい}が{定|さだ}める{車|くるま}）",
+    "value": "4.1メートル",
+    "valueReading": "4.1メートル",
+    "text": "公安委員会が定める自動車の積載物の高さは、地上3.8メートル以上4.1メートルを超えない範囲で公安委員会が定める高さまで。",
+    "reading": "{公安委員会|こうあんいいんかい}が{定|さだ}める{自動車|じどうしゃ}の{積載物|せきさいぶつ}の{高|たか}さは、{地上|ちじょう}3.8メートル{以上|いじょう}4.1メートルを{超|こ}えない{範囲|はんい}で{公安委員会|こうあんいいんかい}が{定|さだ}める{高|たか}さまで。",
+    "en": "For vehicles designated by the Public Safety Commission, the load height limit is a height it sets between 3.8 m and 4.1 m.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0017"
+    ]
+  },
+  {
+    "id": "nf-0051",
+    "topic": "size-weight",
+    "context": "積載重量（ミニカー）",
+    "contextReading": "{積載|せきさい}{重量|じゅうりょう}（ミニカー）",
+    "value": "90キログラム",
+    "valueReading": "90キログラム",
+    "text": "ミニカーの積載物の重量は90キログラムまで。",
+    "reading": "ミニカーの{積載物|せきさいぶつ}の{重量|じゅうりょう}は90キログラムまで。",
+    "en": "A minicar may carry up to 90 kg of load.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0019"
+    ]
+  },
+  {
+    "id": "nf-0052",
+    "topic": "size-weight",
+    "context": "積載重量（自動二輪車）",
+    "contextReading": "{積載|せきさい}{重量|じゅうりょう}（{自動二輪車|じどうにりんしゃ}）",
+    "value": "60キログラム",
+    "valueReading": "60キログラム",
+    "text": "大型・普通自動二輪車の積載物の重量は60キログラムまで。",
+    "reading": "{大型|おおがた}・{普通|ふつう}{自動二輪車|じどうにりんしゃ}の{積載物|せきさいぶつ}の{重量|じゅうりょう}は60キログラムまで。",
+    "en": "A large or ordinary motorcycle may carry up to 60 kg of load.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "fav-0009",
+      "loading-passengers-0020"
+    ]
+  },
+  {
+    "id": "nf-0053",
+    "topic": "size-weight",
+    "context": "積載重量（一般原付）",
+    "contextReading": "{積載|せきさい}{重量|じゅうりょう}（{一般原付|いっぱんげんつき}）",
+    "value": "30キログラム",
+    "valueReading": "30キログラム",
+    "text": "一般原動機付自転車の積載物の重量は30キログラムまで。",
+    "reading": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}の{重量|じゅうりょう}は30キログラムまで。",
+    "en": "A general motorised bicycle (moped) may carry up to 30 kg of load.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "fav-0009",
+      "loading-passengers-0020"
+    ]
+  },
+  {
+    "id": "nf-0054",
+    "topic": "size-weight",
+    "context": "積載（二輪・原付の長さ）",
+    "contextReading": "{積載|せきさい}（{二輪|にりん}・{原付|げんつき}の{長|なが}さ）",
+    "value": "＋0.3メートル",
+    "valueReading": "＋0.3メートル",
+    "text": "自動二輪車と一般原動機付自転車の積載物の長さは、積載装置（自動二輪車は乗車装置や積載装置）の長さ＋0.3メートルまで。",
+    "reading": "{自動二輪車|じどうにりんしゃ}と{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}の{長|なが}さは、{積載装置|せきさいそうち}（{自動二輪車|じどうにりんしゃ}は{乗車装置|じょうしゃそうち}や{積載装置|せきさいそうち}）の{長|なが}さ＋0.3メートルまで。",
+    "en": "On motorcycles and mopeds, the load may be as long as the carrier (for motorcycles, the seat or carrier) plus 0.3 m.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0055",
+    "topic": "size-weight",
+    "context": "積載（二輪・原付の幅）",
+    "contextReading": "{積載|せきさい}（{二輪|にりん}・{原付|げんつき}の{幅|はば}）",
+    "value": "＋0.3メートル",
+    "valueReading": "＋0.3メートル",
+    "text": "自動二輪車と一般原動機付自転車の積載物の幅は、積載装置（自動二輪車は乗車装置や積載装置）の幅＋0.3メートルまで。",
+    "reading": "{自動二輪車|じどうにりんしゃ}と{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}の{幅|はば}は、{積載装置|せきさいそうち}（{自動二輪車|じどうにりんしゃ}は{乗車装置|じょうしゃそうち}や{積載装置|せきさいそうち}）の{幅|はば}＋0.3メートルまで。",
+    "en": "On motorcycles and mopeds, the load may be as wide as the carrier (for motorcycles, the seat or carrier) plus 0.3 m.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "fav-0001"
+    ]
+  },
+  {
+    "id": "nf-0056",
+    "topic": "size-weight",
+    "context": "積載（二輪・原付の前後）",
+    "contextReading": "{積載|せきさい}（{二輪|にりん}・{原付|げんつき}の{前後|ぜんご}）",
+    "value": "0.3メートル",
+    "valueReading": "0.3メートル",
+    "text": "自動二輪車と一般原動機付自転車の積載物は、積載装置などの前後から0.3メートルを超えてはみ出してはいけない。",
+    "reading": "{自動二輪車|じどうにりんしゃ}と{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}は、{積載装置|せきさいそうち}などの{前後|ぜんご}から0.3メートルを{超|こ}えてはみ{出|だ}してはいけない。",
+    "en": "On motorcycles and mopeds, the load must not stick out more than 0.3 m from the front or rear of the carrier (or seat).",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0057",
+    "topic": "size-weight",
+    "context": "積載（二輪・原付の左右）",
+    "contextReading": "{積載|せきさい}（{二輪|にりん}・{原付|げんつき}の{左右|さゆう}）",
+    "value": "0.15メートル",
+    "valueReading": "0.15メートル",
+    "text": "自動二輪車と一般原動機付自転車の積載物は、積載装置などの左右から0.15メートルを超えてはみ出してはいけない。",
+    "reading": "{自動二輪車|じどうにりんしゃ}と{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}は、{積載装置|せきさいそうち}などの{左右|さゆう}から0.15メートルを{超|こ}えてはみ{出|だ}してはいけない。",
+    "en": "On motorcycles and mopeds, the load must not stick out more than 0.15 m to the left or right of the carrier (or seat).",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "fav-0001",
+      "fav-0061",
+      "loading-passengers-0022"
+    ]
+  },
+  {
+    "id": "nf-0058",
+    "topic": "size-weight",
+    "context": "積載（二輪・原付の高さ）",
+    "contextReading": "{積載|せきさい}（{二輪|にりん}・{原付|げんつき}の{高|たか}さ）",
+    "value": "2メートル",
+    "valueReading": "2メートル",
+    "text": "自動二輪車と一般原動機付自転車の積載物の高さは、地上2メートルまで。",
+    "reading": "{自動二輪車|じどうにりんしゃ}と{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{積載物|せきさいぶつ}の{高|たか}さは、{地上|ちじょう}2メートルまで。",
+    "en": "On motorcycles and mopeds, the load height limit is 2 m above the ground.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "fav-0065",
+      "loading-passengers-0021"
+    ]
+  },
+  {
+    "id": "nf-0059",
+    "topic": "size-weight",
+    "context": "けん引免許",
+    "contextReading": "けん{引|いん}{免許|めんきょ}",
+    "value": "750キログラム",
+    "valueReading": "750キログラム",
+    "text": "総重量750キログラム以下の車をけん引するときや、故障車をロープなどでけん引するときは、けん引免許はいらない。",
+    "reading": "{総重量|そうじゅうりょう}750キログラム{以下|いか}の{車|くるま}をけん{引|いん}するときや、{故障車|こしょうしゃ}をロープなどでけん{引|いん}するときは、けん{引|いん}{免許|めんきょ}はいらない。",
+    "en": "No towing licence is needed to tow a vehicle with a gross weight of 750 kg or less, or to tow a broken-down car with a rope etc.",
+    "source": "教則 第4章 第2節 3",
+    "questionIds": [
+      "licence-penalties-0012",
+      "licence-penalties-0013",
+      "licence-penalties-0020"
+    ]
+  },
+  {
+    "id": "nf-0060",
+    "topic": "size-weight",
+    "context": "けん引（高速道路の通行帯）",
+    "contextReading": "けん{引|いん}（{高速道路|こうそくどうろ}の{通行帯|つうこうたい}）",
+    "value": "750キログラム",
+    "valueReading": "750キログラム",
+    "text": "総重量750キログラムを超える車をけん引している自動車は、高速自動車国道の本線車道などでは、原則として最も左側の車両通行帯を通行する。",
+    "reading": "{総重量|そうじゅうりょう}750キログラムを{超|こ}える{車|くるま}をけん{引|いん}している{自動車|じどうしゃ}は、{高速自動車国道|こうそくじどうしゃこくどう}の{本線車道|ほんせんしゃどう}などでは、{原則|げんそく}として{最|もっと}も{左側|ひだりがわ}の{車両通行帯|しゃりょうつうこうたい}を{通行|つうこう}する。",
+    "en": "A vehicle towing another with a gross weight over 750 kg must, as a rule, use the leftmost lane on national expressway main lanes and similar roads.",
+    "source": "教則 第7章 第2節 3(7)",
+    "questionIds": [
+      "expressways-0025"
+    ]
+  },
+  {
+    "id": "nf-0061",
+    "topic": "size-weight",
+    "context": "故障車のけん引",
+    "contextReading": "{故障車|こしょうしゃ}のけん{引|いん}",
+    "value": "30センチメートル平方",
+    "valueReading": "30センチメートル{平方|へいほう}",
+    "text": "故障車をロープでけん引するときは、ロープに30センチメートル平方以上の白い布を付けなければならない。",
+    "reading": "{故障車|こしょうしゃ}をロープでけん{引|いん}するときは、ロープに30センチメートル{平方|へいほう}{以上|いじょう}の{白|しろ}い{布|ぬの}を{付|つ}けなければならない。",
+    "en": "When towing a broken-down car with a rope, a white cloth of at least 30 cm square must be tied to the rope.",
+    "source": "教則 第10章 第2節 4",
+    "questionIds": [
+      "accidents-duties-0015",
+      "fav-0070"
+    ]
+  },
+  {
+    "id": "nf-0062",
+    "topic": "size-weight",
+    "context": "略称「軽」",
+    "contextReading": "{略称|りゃくしょう}「{軽|けい}」",
+    "value": "3.40メートル以下",
+    "valueReading": "3.40メートル{以下|いか}",
+    "text": "略称「軽」に当たる普通自動車は、長さが3.40メートル以下のもの。",
+    "reading": "{略称|りゃくしょう}「{軽|けい}」に{当|あ}たる{普通自動車|ふつうじどうしゃ}は、{長|なが}さが3.40メートル{以下|いか}のもの。",
+    "en": "A \"kei\" car (abbreviation 軽) is an ordinary car no longer than 3.40 m.",
+    "source": "教則 付表4",
+    "questionIds": [
+      "licence-penalties-0017"
+    ]
+  },
+  {
+    "id": "nf-0063",
+    "topic": "size-weight",
+    "context": "略称「軽」",
+    "contextReading": "{略称|りゃくしょう}「{軽|けい}」",
+    "value": "1.48メートル以下",
+    "valueReading": "1.48メートル{以下|いか}",
+    "text": "略称「軽」に当たる普通自動車は、幅が1.48メートル以下のもの。",
+    "reading": "{略称|りゃくしょう}「{軽|けい}」に{当|あ}たる{普通自動車|ふつうじどうしゃ}は、{幅|はば}が1.48メートル{以下|いか}のもの。",
+    "en": "A \"kei\" car (abbreviation 軽) is an ordinary car no wider than 1.48 m.",
+    "source": "教則 付表4",
+    "questionIds": [
+      "licence-penalties-0017"
+    ]
+  },
+  {
+    "id": "nf-0064",
+    "topic": "size-weight",
+    "context": "略称「軽」",
+    "contextReading": "{略称|りゃくしょう}「{軽|けい}」",
+    "value": "2.0メートル以下",
+    "valueReading": "2.0メートル{以下|いか}",
+    "text": "略称「軽」に当たる普通自動車は、高さが2.0メートル以下のもの。",
+    "reading": "{略称|りゃくしょう}「{軽|けい}」に{当|あ}たる{普通自動車|ふつうじどうしゃ}は、{高|たか}さが2.0メートル{以下|いか}のもの。",
+    "en": "A \"kei\" car (abbreviation 軽) is an ordinary car no higher than 2.0 m.",
+    "source": "教則 付表4",
+    "questionIds": [
+      "licence-penalties-0017"
+    ]
+  },
+  {
+    "id": "nf-0065",
+    "topic": "size-weight",
+    "context": "略称「軽」",
+    "contextReading": "{略称|りゃくしょう}「{軽|けい}」",
+    "value": "660cc以下",
+    "valueReading": "660cc{以下|いか}",
+    "text": "内燃機関の普通自動車が略称「軽」に当たるのは、総排気量660cc以下のものに限る。",
+    "reading": "{内燃機関|ないねんきかん}の{普通自動車|ふつうじどうしゃ}が{略称|りゃくしょう}「{軽|けい}」に{当|あ}たるのは、{総排気量|そうはいきりょう}660cc{以下|いか}のものに{限|かぎ}る。",
+    "en": "A combustion-engine ordinary car counts as \"kei\" (軽) only if its engine is 660 cc or less.",
+    "source": "教則 付表4",
+    "questionIds": [
+      "licence-penalties-0018"
+    ]
+  },
+  {
+    "id": "nf-0066",
+    "topic": "size-weight",
+    "context": "一般原付",
+    "contextReading": "{一般原付|いっぱんげんつき}",
+    "value": "50cc以下",
+    "valueReading": "50cc{以下|いか}",
+    "text": "二輪の一般原動機付自転車は、原則として総排気量50cc以下のもの。",
+    "reading": "{二輪|にりん}の{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は、{原則|げんそく}として{総排気量|そうはいきりょう}50cc{以下|いか}のもの。",
+    "en": "A two-wheeled general motorised bicycle (moped) is, in principle, one with an engine of 50 cc or less.",
+    "source": "教則 用語のまとめ 注2",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0067",
+    "topic": "size-weight",
+    "context": "ミニカー",
+    "contextReading": "ミニカー",
+    "value": "50cc以下",
+    "valueReading": "50cc{以下|いか}",
+    "text": "ミニカーは、総排気量50cc以下（定格出力0.60キロワット以下）の原動機を有する普通自動車。",
+    "reading": "ミニカーは、{総排気量|そうはいきりょう}50cc{以下|いか}（{定格出力|ていかくしゅつりょく}0.60キロワット{以下|いか}）の{原動機|げんどうき}を{有|ゆう}する{普通自動車|ふつうじどうしゃ}。",
+    "en": "A minicar is an ordinary car with an engine of 50 cc or less (rated output 0.60 kW or less).",
+    "source": "教則 第4章 第5節 注6",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0068",
+    "topic": "size-weight",
+    "context": "一般原付（新基準）",
+    "contextReading": "{一般原付|いっぱんげんつき}（{新基準|しんきじゅん}）",
+    "value": "125cc以下",
+    "valueReading": "125cc{以下|いか}",
+    "text": "二輪で、構造上出すことができる最高出力が4.0キロワット以下の原動機のものは、総排気量125cc以下でも一般原動機付自転車に当たる。",
+    "reading": "{二輪|にりん}で、{構造上|こうぞうじょう}{出|だ}すことができる{最高出力|さいこうしゅつりょく}が4.0キロワット{以下|いか}の{原動機|げんどうき}のものは、{総排気量|そうはいきりょう}125cc{以下|いか}でも{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}に{当|あ}たる。",
+    "en": "A two-wheeler whose engine can produce at most 4.0 kW counts as a general motorised bicycle (moped) even up to 125 cc.",
+    "source": "教則 用語のまとめ 注2",
+    "questionIds": [
+      "licence-penalties-0021"
+    ]
+  },
+  {
+    "id": "nf-0069",
+    "topic": "size-weight",
+    "context": "小型二輪車",
+    "contextReading": "{小型二輪車|こがたにりんしゃ}",
+    "value": "125cc以下",
+    "valueReading": "125cc{以下|いか}",
+    "text": "総排気量125cc以下（定格出力1.00キロワット以下）の普通自動二輪車は小型二輪車で、高速道路を通行できない。",
+    "reading": "{総排気量|そうはいきりょう}125cc{以下|いか}（{定格出力|ていかくしゅつりょく}1.00キロワット{以下|いか}）の{普通|ふつう}{自動二輪車|じどうにりんしゃ}は{小型二輪車|こがたにりんしゃ}で、{高速道路|こうそくどうろ}を{通行|つうこう}できない。",
+    "en": "An ordinary motorcycle of 125 cc or less (rated output 1.00 kW or less) is a small motorcycle and may not use expressways.",
+    "source": "教則 第7章 注10",
+    "questionIds": [
+      "expressways-0002"
+    ]
+  },
+  {
+    "id": "nf-0070",
+    "topic": "size-weight",
+    "context": "特定小型原付（大きさ）",
+    "contextReading": "{特定小型原付|とくていこがたげんつき}（{大|おお}きさ）",
+    "value": "長さ190センチメートル・幅60センチメートル",
+    "valueReading": "{長|なが}さ190センチメートル・{幅|はば}60センチメートル",
+    "text": "特定小型原動機付自転車は、長さ190センチメートル、幅60センチメートルをそれぞれ超えないもの。",
+    "reading": "{特定小型原動機付自転車|とくていこがたげんどうきつきじてんしゃ}は、{長|なが}さ190センチメートル、{幅|はば}60センチメートルをそれぞれ{超|こ}えないもの。",
+    "en": "A specified small motorised bicycle must be no longer than 190 cm and no wider than 60 cm.",
+    "source": "教則 第3章 第1節 2",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0071",
+    "topic": "size-weight",
+    "context": "普通自転車（大きさ）",
+    "contextReading": "{普通自転車|ふつうじてんしゃ}（{大|おお}きさ）",
+    "value": "長さ190センチメートル・幅60センチメートル",
+    "valueReading": "{長|なが}さ190センチメートル・{幅|はば}60センチメートル",
+    "text": "普通自転車は、長さ190センチメートル、幅60センチメートルをそれぞれ超えない自転車。",
+    "reading": "{普通自転車|ふつうじてんしゃ}は、{長|なが}さ190センチメートル、{幅|はば}60センチメートルをそれぞれ{超|こ}えない{自転車|じてんしゃ}。",
+    "en": "An \"ordinary bicycle\" must be no longer than 190 cm and no wider than 60 cm.",
+    "source": "教則 第3章 第2節 3",
+    "questionIds": [
+      "pedestrians-cyclists-0025"
+    ]
+  },
+  {
+    "id": "nf-0072",
+    "topic": "size-weight",
+    "context": "日常点検（大きな車）",
+    "contextReading": "{日常点検|にちじょうてんけん}（{大|おお}きな{車|くるま}）",
+    "value": "8トン以上",
+    "valueReading": "8トン{以上|いじょう}",
+    "text": "車両総重量8トン以上又は乗車定員30人以上の自動車は、日常点検でディスク・ホイールの取付状態も点検する。",
+    "reading": "{車両総重量|しゃりょうそうじゅうりょう}8トン{以上|いじょう}{又|また}は{乗車定員|じょうしゃていいん}30{人|ひと}{以上|いじょう}の{自動車|じどうしゃ}は、{日常点検|にちじょうてんけん}でディスク・ホイールの{取付状態|とりつけじょうたい}も{点検|てんけん}する。",
+    "en": "Vehicles with a gross vehicle weight of 8 t or more, or a seating capacity of 30 or more, must also have their wheel mountings checked in the daily inspection.",
+    "source": "教則 第4章 第3節 1",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0073",
+    "topic": "time",
+    "context": "駐車と停車",
+    "contextReading": "{駐車|ちゅうしゃ}と{停車|ていしゃ}",
+    "value": "5分以内",
+    "valueReading": "5{分|ふん}{以内|いない}",
+    "text": "人の乗り降りや、5分以内の荷物の積卸しのための停止は、駐車にならない。",
+    "reading": "{人|ひと}の{乗|の}り{降|お}りや、5{分|ふん}{以内|いない}の{荷物|にもつ}の{積卸|つみおろ}しのための{停止|ていし}は、{駐車|ちゅうしゃ}にならない。",
+    "en": "Stopping to let people on or off, or to load/unload goods for 5 minutes or less, is not parking (it counts as stopping).",
+    "source": "教則 第5章 第8節 1",
+    "questionIds": [
+      "parking-stopping-0001",
+      "parking-stopping-0002",
+      "fav-0063"
+    ]
+  },
+  {
+    "id": "nf-0074",
+    "topic": "time",
+    "context": "合図（進路変更）",
+    "contextReading": "{合図|あいず}（{進路変更|しんろへんこう}）",
+    "value": "約3秒前",
+    "valueReading": "{約|やく}3{秒前|びょうまえ}",
+    "text": "同一方向に進行しながら進路を左右に変えるときの合図は、進路を変えようとする約3秒前に行う。",
+    "reading": "{同一方向|どういつほうこう}に{進行|しんこう}しながら{進路|しんろ}を{左右|さゆう}に{変|か}えるときの{合図|あいず}は、{進路|しんろ}を{変|か}えようとする{約|やく}3{秒前|びょうまえ}に{行|おこな}う。",
+    "en": "When changing course left or right while continuing in the same direction (e.g. a lane change), signal about 3 seconds before the change.",
+    "source": "教則 第5章 第5節 1(1)",
+    "questionIds": [
+      "lights-signalling-0003",
+      "lights-signalling-0020",
+      "scene-0015"
+    ]
+  },
+  {
+    "id": "nf-0075",
+    "topic": "time",
+    "context": "追越しの手順",
+    "contextReading": "{追越|おいこ}しの{手順|てじゅん}",
+    "value": "約3秒後",
+    "valueReading": "{約|やく}3{秒後|びょうご}",
+    "text": "追越しは、右側の方向指示器を出してから約3秒後に、最高速度の範囲内で加速しながら進路を緩やかに右にとる。",
+    "reading": "{追越|おいこ}しは、{右側|みぎがわ}の{方向指示器|ほうこうしじき}を{出|だ}してから{約|やく}3{秒後|びょうご}に、{最高速度|さいこうそくど}の{範囲内|はんいない}で{加速|かそく}しながら{進路|しんろ}を{緩|ゆる}やかに{右|みぎ}にとる。",
+    "en": "To overtake, about 3 seconds after switching on the right indicator, accelerate within the speed limit and move gently to the right.",
+    "source": "教則 第5章 第6節 3(4)",
+    "questionIds": [
+      "overtaking-0017"
+    ]
+  },
+  {
+    "id": "nf-0076",
+    "topic": "time",
+    "context": "休息",
+    "contextReading": "{休息|きゅうそく}",
+    "value": "2時間に1回",
+    "valueReading": "2{時間|じかん}に1{回|かい}",
+    "text": "長時間運転するときは、2時間に1回は休息をとるようにする。",
+    "reading": "{長時間|ちょうじかん}{運転|うんてん}するときは、2{時間|じかん}に1{回|かい}は{休息|きゅうそく}をとるようにする。",
+    "en": "On long drives, take a break at least once every 2 hours.",
+    "source": "教則 第4章 第1節 2",
+    "questionIds": [
+      "driver-basics-0003"
+    ]
+  },
+  {
+    "id": "nf-0077",
+    "topic": "time",
+    "context": "車庫代わりの駐車",
+    "contextReading": "{車庫代|しゃこが}わりの{駐車|ちゅうしゃ}",
+    "value": "12時間",
+    "valueReading": "12{時間|じかん}",
+    "text": "道路上の同じ場所に引き続き12時間以上駐車してはいけない（特定の村の区域内の道路を除く）。",
+    "reading": "{道路上|どうろじょう}の{同|おな}じ{場所|ばしょ}に{引|ひ}き{続|つづ}き12{時間|じかん}{以上|いじょう}{駐車|ちゅうしゃ}してはいけない（{特定|とくてい}の{村|むら}の{区域内|くいきない}の{道路|どうろ}を{除|のぞ}く）。",
+    "en": "Do not park in the same place on the road for 12 hours or more in a row (except on roads in certain villages).",
+    "source": "教則 第5章 第8節 9(2)",
+    "questionIds": [
+      "parking-stopping-0017"
+    ]
+  },
+  {
+    "id": "nf-0078",
+    "topic": "time",
+    "context": "車庫代わりの駐車",
+    "contextReading": "{車庫代|しゃこが}わりの{駐車|ちゅうしゃ}",
+    "value": "8時間（夜間）",
+    "valueReading": "8{時間|じかん}（{夜間|やかん}）",
+    "text": "夜間は、道路上の同じ場所に引き続き8時間以上駐車してはいけない。",
+    "reading": "{夜間|やかん}は、{道路上|どうろじょう}の{同|おな}じ{場所|ばしょ}に{引|ひ}き{続|つづ}き8{時間|じかん}{以上|いじょう}{駐車|ちゅうしゃ}してはいけない。",
+    "en": "At night, do not park in the same place on the road for 8 hours or more in a row.",
+    "source": "教則 第5章 第8節 9(2)",
+    "questionIds": [
+      "parking-stopping-0017"
+    ]
+  },
+  {
+    "id": "nf-0079",
+    "topic": "time",
+    "context": "初心者マーク",
+    "contextReading": "{初心者|しょしんしゃ}マーク",
+    "value": "1年",
+    "valueReading": "1{年|ねん}",
+    "text": "準中型免許又は普通免許を受けて1年を経過していない初心運転者が普通自動車を運転するときは、車の前と後ろに初心者マークを付けなければならない。",
+    "reading": "{準中型免許|じゅんちゅうがためんきょ}{又|また}は{普通免許|ふつうめんきょ}を{受|う}けて1{年|ねん}を{経過|けいか}していない{初心運転者|しょしんうんてんしゃ}が{普通自動車|ふつうじどうしゃ}を{運転|うんてん}するときは、{車|くるま}の{前|まえ}と{後|うし}ろに{初心者|しょしんしゃ}マークを{付|つ}けなければならない。",
+    "en": "A novice who has held a semi-medium or ordinary licence for less than 1 year must display beginner marks on the front and rear when driving an ordinary car.",
+    "source": "教則 第4章 第1節 1(1)",
+    "questionIds": [
+      "licence-penalties-0015",
+      "licence-penalties-0016"
+    ]
+  },
+  {
+    "id": "nf-0080",
+    "topic": "time",
+    "context": "二人乗り（自動二輪車）",
+    "contextReading": "{二人乗|ふたりの}り（{自動二輪車|じどうにりんしゃ}）",
+    "value": "1年",
+    "valueReading": "1{年|ねん}",
+    "text": "大型二輪免許や普通二輪免許を受けて1年を経過していない者は、自動二輪車で二人乗りをしてはいけない（大型二輪免許が1年未満でも、普通二輪免許を受けて1年を経過していればできる）。",
+    "reading": "{大型二輪免許|おおがたにりんめんきょ}や{普通二輪免許|ふつうにりんめんきょ}を{受|う}けて1{年|ねん}を{経過|けいか}していない{者|もの}は、{自動二輪車|じどうにりんしゃ}で{二人乗|ふたりの}りをしてはいけない（{大型二輪免許|おおがたにりんめんきょ}が1{年|ねん}{未満|みまん}でも、{普通二輪免許|ふつうにりんめんきょ}を{受|う}けて1{年|ねん}を{経過|けいか}していればできる）。",
+    "en": "A rider who has held a large or ordinary motorcycle licence for less than 1 year may not carry a passenger (a large-licence holder under 1 year may if they have held an ordinary motorcycle licence for 1 year).",
+    "source": "教則 第8章 第1節 4",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0081",
+    "topic": "time",
+    "context": "仮免許での練習",
+    "contextReading": "{仮免許|かりめんきょ}での{練習|れんしゅう}",
+    "value": "3年以上",
+    "valueReading": "3{年|ねん}{以上|いじょう}",
+    "text": "仮免許で練習するときは、その車を運転できる第一種免許を3年以上受けている者や第二種免許を受けている者などを横に乗せ、指導を受けながら運転する。",
+    "reading": "{仮免許|かりめんきょ}で{練習|れんしゅう}するときは、その{車|くるま}を{運転|うんてん}できる{第一種免許|だいいっしゅめんきょ}を3{年|ねん}{以上|いじょう}{受|う}けている{者|もの}や{第二種免許|だいにしゅめんきょ}を{受|う}けている{者|もの}などを{横|よこ}に{乗|の}せ、{指導|しどう}を{受|う}けながら{運転|うんてん}する。",
+    "en": "A learner with a provisional licence must drive with a supervisor beside them who has held a class-1 licence for that vehicle for 3 years or more, or holds a class-2 licence, etc.",
+    "source": "教則 第4章 第2節 1(3)",
+    "questionIds": [
+      "licence-penalties-0006",
+      "fav-0020"
+    ]
+  },
+  {
+    "id": "nf-0082",
+    "topic": "time",
+    "context": "二人乗り（高速道路）",
+    "contextReading": "{二人乗|ふたりの}り（{高速道路|こうそくどうろ}）",
+    "value": "3年以上",
+    "valueReading": "3{年|ねん}{以上|いじょう}",
+    "text": "高速道路で自動二輪車の二人乗りをするには、20歳以上で、かつ二輪の免許を受けていた期間が3年以上でなければならない。",
+    "reading": "{高速道路|こうそくどうろ}で{自動二輪車|じどうにりんしゃ}の{二人乗|ふたりの}りをするには、20{歳|さい}{以上|いじょう}で、かつ{二輪|にりん}の{免許|めんきょ}を{受|う}けていた{期間|きかん}が3{年|ねん}{以上|いじょう}でなければならない。",
+    "en": "To carry a passenger on a motorcycle on expressways, the rider must be 20 or older and have held a motorcycle licence for 3 years or more.",
+    "source": "教則 第8章 第1節 4",
+    "questionIds": [
+      "fav-0014"
+    ]
+  },
+  {
+    "id": "nf-0083",
+    "topic": "time",
+    "context": "日常点検",
+    "contextReading": "{日常点検|にちじょうてんけん}",
+    "value": "1日1回",
+    "valueReading": "1{日|にち}1{回|かい}",
+    "text": "事業用の自動車や、自家用の大型・中型自動車、準中型・普通貨物自動車、大型特殊自動車、レンタカーなどは、1日1回、運行する前に日常点検を行わなければならない。",
+    "reading": "{事業用|じぎょうよう}の{自動車|じどうしゃ}や、{自家用|じかよう}の{大型|おおがた}・{中型自動車|ちゅうがたじどうしゃ}、{準中型|じゅんちゅうがた}・{普通|ふつう}{貨物自動車|かもつじどうしゃ}、{大型特殊自動車|おおがたとくしゅじどうしゃ}、レンタカーなどは、1{日|にち}1{回|かい}、{運行|うんこう}する{前|まえ}に{日常点検|にちじょうてんけん}を{行|おこな}わなければならない。",
+    "en": "Commercial vehicles, private large/medium vehicles, semi-medium/ordinary trucks, large special vehicles, rental cars, etc. must have the daily inspection once a day before driving.",
+    "source": "教則 第4章 第3節 1",
+    "questionIds": [
+      "vehicle-checks-0001",
+      "vehicle-checks-0013"
+    ]
+  },
+  {
+    "id": "nf-0084",
+    "topic": "time",
+    "context": "定期点検",
+    "contextReading": "{定期点検|ていきてんけん}",
+    "value": "3か月ごと",
+    "valueReading": "3か{月|げつ}ごと",
+    "text": "事業用の自動車や、自家用の大型・中型自動車、準中型・普通貨物自動車などのレンタカーは、3か月ごとに定期点検を行う。",
+    "reading": "{事業用|じぎょうよう}の{自動車|じどうしゃ}や、{自家用|じかよう}の{大型|おおがた}・{中型自動車|ちゅうがたじどうしゃ}、{準中型|じゅんちゅうがた}・{普通|ふつう}{貨物自動車|かもつじどうしゃ}などのレンタカーは、3か{月|げつ}ごとに{定期点検|ていきてんけん}を{行|おこな}う。",
+    "en": "Commercial vehicles, private large/medium vehicles, and rental semi-medium/ordinary trucks need a periodic inspection every 3 months.",
+    "source": "教則 第4章 第3節 3",
+    "questionIds": [
+      "vehicle-checks-0014"
+    ]
+  },
+  {
+    "id": "nf-0085",
+    "topic": "time",
+    "context": "定期点検",
+    "contextReading": "{定期点検|ていきてんけん}",
+    "value": "6か月ごと",
+    "valueReading": "6か{月|げつ}ごと",
+    "text": "自家用の準中型・普通貨物自動車や、普通乗用自動車などのレンタカーは、6か月ごとに定期点検を行う。",
+    "reading": "{自家用|じかよう}の{準中型|じゅんちゅうがた}・{普通|ふつう}{貨物自動車|かもつじどうしゃ}や、{普通|ふつう}{乗用自動車|じょうようじどうしゃ}などのレンタカーは、6か{月|げつ}ごとに{定期点検|ていきてんけん}を{行|おこな}う。",
+    "en": "Private semi-medium/ordinary trucks and rental ordinary passenger cars need a periodic inspection every 6 months.",
+    "source": "教則 第4章 第3節 3",
+    "questionIds": [
+      "vehicle-checks-0015",
+      "vehicle-checks-0016"
+    ]
+  },
+  {
+    "id": "nf-0086",
+    "topic": "time",
+    "context": "定期点検",
+    "contextReading": "{定期点検|ていきてんけん}",
+    "value": "1年ごと",
+    "valueReading": "1{年|ねん}ごと",
+    "text": "自家用の普通乗用自動車などは、1年ごとに定期点検を行う。",
+    "reading": "{自家用|じかよう}の{普通|ふつう}{乗用自動車|じょうようじどうしゃ}などは、1{年|ねん}ごとに{定期点検|ていきてんけん}を{行|おこな}う。",
+    "en": "Private ordinary passenger cars need a periodic inspection every year.",
+    "source": "教則 第4章 第3節 3",
+    "questionIds": [
+      "vehicle-checks-0005"
+    ]
+  },
+  {
+    "id": "nf-0087",
+    "topic": "time",
+    "context": "安全運転管理者（酒気帯び確認）",
+    "contextReading": "{安全運転管理者|あんぜんうんてんかんりしゃ}（{酒気帯|しゅきお}び{確認|かくにん}）",
+    "value": "1年間",
+    "valueReading": "1{年間|ねんかん}",
+    "text": "安全運転管理者は、運転者の酒気帯びの有無をアルコール検知器を用いて確認し、その記録を1年間保存しなければならない。",
+    "reading": "{安全運転管理者|あんぜんうんてんかんりしゃ}は、{運転者|うんてんしゃ}の{酒気帯|しゅきお}びの{有無|うむ}をアルコール{検知器|けんちき}を{用|もち}いて{確認|かくにん}し、その{記録|きろく}を1{年間|ねんかん}{保存|ほぞん}しなければならない。",
+    "en": "A safe-driving manager must check drivers for alcohol with a detector and keep the records for 1 year.",
+    "source": "教則 第11章 第2節 2(3)",
+    "questionIds": [
+      "vehicle-checks-0012"
+    ]
+  },
+  {
+    "id": "nf-0088",
+    "topic": "time",
+    "context": "専用場所駐車標章",
+    "contextReading": "{専用場所駐車標章|せんようばしょちゅうしゃひょうしょう}",
+    "value": "8週間以内",
+    "valueReading": "8{週間|しゅうかん}{以内|いない}",
+    "text": "妊娠中又は出産後8週間以内の運転者は、公安委員会に申請して専用場所駐車標章の交付を受けることができる。",
+    "reading": "{妊娠中|にんしんちゅう}{又|また}は{出産後|しゅっさんご}8{週間|しゅうかん}{以内|いない}の{運転者|うんてんしゃ}は、{公安委員会|こうあんいいんかい}に{申請|しんせい}して{専用場所駐車標章|せんようばしょちゅうしゃひょうしょう}の{交付|こうふ}を{受|う}けることができる。",
+    "en": "A driver who is pregnant or within 8 weeks after giving birth can apply to the Public Safety Commission for a reserved-parking permit.",
+    "source": "教則 第5章 第8節 5(3)",
+    "questionIds": [
+      "parking-stopping-0030"
+    ]
+  },
+  {
+    "id": "nf-0089",
+    "topic": "time",
+    "context": "補助標識などの時間",
+    "contextReading": "{補助標識|ほじょひょうしき}などの{時間|じかん}",
+    "value": "8時から20時",
+    "valueReading": "8{時|じ}から20{時|じ}",
+    "text": "標識などに示される「8-20」は、その規制が行われる時間が8時から20時までであることを示す。",
+    "reading": "{標識|ひょうしき}などに{示|しめ}される「8-20」は、その{規制|きせい}が{行|おこな}われる{時間|じかん}が8{時|じ}から20{時|じ}までであることを{示|しめ}す。",
+    "en": "\"8-20\" shown with a sign or marking means the restriction applies from 8:00 to 20:00.",
+    "source": "教則 付表3",
+    "questionIds": [
+      "signs-markings-0010",
+      "signs-markings-0038"
+    ]
+  },
+  {
+    "id": "nf-0090",
+    "topic": "age",
+    "context": "高齢者マーク",
+    "contextReading": "{高齢者|こうれいしゃ}マーク",
+    "value": "70歳以上",
+    "valueReading": "70{歳|さい}{以上|いじょう}",
+    "text": "70歳以上の高齢運転者が普通自動車を運転するときは、車の前と後ろに高齢者マークを付けるようにする。",
+    "reading": "70{歳|さい}{以上|いじょう}の{高齢運転者|こうれいうんてんしゃ}が{普通自動車|ふつうじどうしゃ}を{運転|うんてん}するときは、{車|くるま}の{前|まえ}と{後|うし}ろに{高齢者|こうれいしゃ}マークを{付|つ}けるようにする。",
+    "en": "Drivers aged 70 or over should (not must) display senior-driver marks on the front and rear when driving an ordinary car.",
+    "source": "教則 第4章 第1節 1(2)",
+    "questionIds": [
+      "driver-basics-0006",
+      "driver-basics-0019"
+    ]
+  },
+  {
+    "id": "nf-0091",
+    "topic": "age",
+    "context": "幅寄せ・割込みの禁止",
+    "contextReading": "{幅寄|はばよ}せ・{割込|わりこ}みの{禁止|きんし}",
+    "value": "70歳以上",
+    "valueReading": "70{歳|さい}{以上|いじょう}",
+    "text": "70歳以上の高齢者が運転する高齢者マークを付けた普通自動車に対しては、危険を避けるためやむを得ない場合のほか、幅寄せや無理な割込みをしてはいけない。",
+    "reading": "70{歳|さい}{以上|いじょう}の{高齢者|こうれいしゃ}が{運転|うんてん}する{高齢者|こうれいしゃ}マークを{付|つ}けた{普通自動車|ふつうじどうしゃ}に{対|たい}しては、{危険|きけん}を{避|さ}けるためやむを{得|え}ない{場合|ばあい}のほか、{幅寄|はばよ}せや{無理|むり}な{割込|わりこ}みをしてはいけない。",
+    "en": "Unless unavoidable to avoid danger, do not crowd or cut in front of an ordinary car showing a senior-driver mark driven by someone aged 70 or over.",
+    "source": "教則 第5章 第3節 8(1)",
+    "questionIds": [
+      "fav-0052"
+    ]
+  },
+  {
+    "id": "nf-0092",
+    "topic": "age",
+    "context": "専用場所駐車標章",
+    "contextReading": "{専用場所駐車標章|せんようばしょちゅうしゃひょうしょう}",
+    "value": "70歳以上",
+    "valueReading": "70{歳|さい}{以上|いじょう}",
+    "text": "普通自動車を運転できる免許を受けた70歳以上の高齢運転者は、申請して専用場所駐車標章の交付を受けることができる。",
+    "reading": "{普通自動車|ふつうじどうしゃ}を{運転|うんてん}できる{免許|めんきょ}を{受|う}けた70{歳|さい}{以上|いじょう}の{高齢運転者|こうれいうんてんしゃ}は、{申請|しんせい}して{専用場所駐車標章|せんようばしょちゅうしゃひょうしょう}の{交付|こうふ}を{受|う}けることができる。",
+    "en": "Drivers aged 70 or over with a licence for ordinary cars can apply for a reserved-parking permit.",
+    "source": "教則 第5章 第8節 5(3)",
+    "questionIds": [
+      "parking-stopping-0029"
+    ]
+  },
+  {
+    "id": "nf-0093",
+    "topic": "age",
+    "context": "普通自転車の歩道通行",
+    "contextReading": "{普通自転車|ふつうじてんしゃ}の{歩道通行|ほどうつうこう}",
+    "value": "70歳以上",
+    "valueReading": "70{歳|さい}{以上|いじょう}",
+    "text": "70歳以上の高齢者が普通自転車を運転しているときは、標識がなくても歩道の車道寄りの部分を通行できる。",
+    "reading": "70{歳|さい}{以上|いじょう}の{高齢者|こうれいしゃ}が{普通自転車|ふつうじてんしゃ}を{運転|うんてん}しているときは、{標識|ひょうしき}がなくても{歩道|ほどう}の{車道寄|しゃどうよ}りの{部分|ぶぶん}を{通行|つうこう}できる。",
+    "en": "Cyclists aged 70 or over may ride an ordinary bicycle on the roadway side of the sidewalk even without a sign permitting it.",
+    "source": "教則 第3章 第3節 1(5)",
+    "questionIds": [
+      "pedestrians-cyclists-0024",
+      "pedestrians-cyclists-0021"
+    ]
+  },
+  {
+    "id": "nf-0094",
+    "topic": "age",
+    "context": "普通自転車の歩道通行",
+    "contextReading": "{普通自転車|ふつうじてんしゃ}の{歩道通行|ほどうつうこう}",
+    "value": "13歳未満",
+    "valueReading": "13{歳|さい}{未満|みまん}",
+    "text": "13歳未満の子供が普通自転車を運転しているときは、標識がなくても歩道の車道寄りの部分を通行できる。",
+    "reading": "13{歳|さい}{未満|みまん}の{子供|こども}が{普通自転車|ふつうじてんしゃ}を{運転|うんてん}しているときは、{標識|ひょうしき}がなくても{歩道|ほどう}の{車道寄|しゃどうよ}りの{部分|ぶぶん}を{通行|つうこう}できる。",
+    "en": "Children under 13 may ride an ordinary bicycle on the roadway side of the sidewalk even without a sign permitting it.",
+    "source": "教則 第3章 第3節 1(5)",
+    "questionIds": [
+      "pedestrians-cyclists-0023",
+      "pedestrians-cyclists-0021"
+    ]
+  },
+  {
+    "id": "nf-0095",
+    "topic": "age",
+    "context": "乗車定員の数え方",
+    "contextReading": "{乗車定員|じょうしゃていいん}の{数|かぞ}え{方|かた}",
+    "value": "12歳未満",
+    "valueReading": "12{歳|さい}{未満|みまん}",
+    "text": "乗車定員を計算するときは、12歳未満の子供は3人を大人2人として数える（乗車定員には運転者を含む）。",
+    "reading": "{乗車定員|じょうしゃていいん}を{計算|けいさん}するときは、12{歳|さい}{未満|みまん}の{子供|こども}は3{人|ひと}を{大人|おとな}{2人|ふたり}として{数|かぞ}える（{乗車定員|じょうしゃていいん}には{運転者|うんてんしゃ}を{含|ふく}む）。",
+    "en": "When counting passenger capacity, three children under 12 count as two adults (the capacity includes the driver).",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0006",
+      "loading-passengers-0024",
+      "fav-0047"
+    ]
+  },
+  {
+    "id": "nf-0096",
+    "topic": "age",
+    "context": "特定小型原付の貸与",
+    "contextReading": "{特定小型原付|とくていこがたげんつき}の{貸与|たいよ}",
+    "value": "16歳未満",
+    "valueReading": "16{歳|さい}{未満|みまん}",
+    "text": "16歳未満の人に、特定小型原動機付自転車を貸してはいけない。",
+    "reading": "16{歳|さい}{未満|みまん}の{人|ひと}に、{特定小型原動機付自転車|とくていこがたげんどうきつきじてんしゃ}を{貸|か}してはいけない。",
+    "en": "Do not lend a specified small motorised bicycle to anyone under 16.",
+    "source": "教則 第3章 第1節 1(4)",
+    "questionIds": [
+      "pedestrians-cyclists-0028"
+    ]
+  },
+  {
+    "id": "nf-0097",
+    "topic": "age",
+    "context": "二人乗り（高速道路）",
+    "contextReading": "{二人乗|ふたりの}り（{高速道路|こうそくどうろ}）",
+    "value": "20歳以上",
+    "valueReading": "20{歳|さい}{以上|いじょう}",
+    "text": "高速道路で自動二輪車の二人乗りができるのは、20歳以上で、かつ二輪の免許を受けていた期間が3年以上の者。",
+    "reading": "{高速道路|こうそくどうろ}で{自動二輪車|じどうにりんしゃ}の{二人乗|ふたりの}りができるのは、20{歳|さい}{以上|いじょう}で、かつ{二輪|にりん}の{免許|めんきょ}を{受|う}けていた{期間|きかん}が3{年|ねん}{以上|いじょう}の{者|もの}。",
+    "en": "Only riders aged 20 or over who have held a motorcycle licence for 3 years or more may carry a passenger on expressways.",
+    "source": "教則 第8章 第1節 4",
+    "questionIds": [
+      "expressways-0018"
+    ]
+  },
+  {
+    "id": "nf-0098",
+    "topic": "count",
+    "context": "乗車定員（ミニカー）",
+    "contextReading": "{乗車定員|じょうしゃていいん}（ミニカー）",
+    "value": "1人",
+    "valueReading": "{1人|ひとり}",
+    "text": "ミニカーの乗車定員は1人（運転者だけ）。",
+    "reading": "ミニカーの{乗車定員|じょうしゃていいん}は{1人|ひとり}（{運転者|うんてんしゃ}だけ）。",
+    "en": "A minicar seats 1 person (the driver only).",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0007"
+    ]
+  },
+  {
+    "id": "nf-0099",
+    "topic": "count",
+    "context": "乗車定員（一般原付）",
+    "contextReading": "{乗車定員|じょうしゃていいん}（{一般原付|いっぱんげんつき}）",
+    "value": "1人",
+    "valueReading": "{1人|ひとり}",
+    "text": "一般原動機付自転車の乗車定員は1人で、二人乗りをしてはいけない。",
+    "reading": "{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}の{乗車定員|じょうしゃていいん}は{1人|ひとり}で、{二人乗|ふたりの}りをしてはいけない。",
+    "en": "A general motorised bicycle (moped) seats 1 person; carrying a passenger is not allowed.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": [
+      "loading-passengers-0023"
+    ]
+  },
+  {
+    "id": "nf-0100",
+    "topic": "count",
+    "context": "乗車定員（自動二輪車）",
+    "contextReading": "{乗車定員|じょうしゃていいん}（{自動二輪車|じどうにりんしゃ}）",
+    "value": "1人（後部座席があれば2人）",
+    "valueReading": "{1人|ひとり}（{後部座席|こうぶざせき}があれば{2人|ふたり}）",
+    "text": "大型・普通自動二輪車の乗車定員は1人で、運転者用以外の座席があるものは2人。",
+    "reading": "{大型|おおがた}・{普通|ふつう}{自動二輪車|じどうにりんしゃ}の{乗車定員|じょうしゃていいん}は{1人|ひとり}で、{運転者|うんてんしゃ}{用|もち}{以外|いがい}の{座席|ざせき}があるものは{2人|ふたり}。",
+    "en": "A large or ordinary motorcycle seats 1 person, or 2 if it has a seat other than the rider's.",
+    "source": "教則 第4章 第4節 1",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0101",
+    "topic": "count",
+    "context": "略称「大型バス」",
+    "contextReading": "{略称|りゃくしょう}「{大型バス|おおがたバス}」",
+    "value": "30人以上",
+    "valueReading": "30{人|ひと}{以上|いじょう}",
+    "text": "略称「大型バス」は、乗車定員30人以上の大型乗用自動車。",
+    "reading": "{略称|りゃくしょう}「{大型バス|おおがたバス}」は、{乗車定員|じょうしゃていいん}30{人|ひと}{以上|いじょう}の{大型乗用自動車|おおがたじょうようじどうしゃ}。",
+    "en": "The abbreviation 大型バス (large bus) means a large passenger vehicle with a capacity of 30 or more.",
+    "source": "教則 付表4",
+    "questionIds": [
+      "licence-penalties-0019"
+    ]
+  },
+  {
+    "id": "nf-0102",
+    "topic": "count",
+    "context": "安全運転管理者",
+    "contextReading": "{安全運転管理者|あんぜんうんてんかんりしゃ}",
+    "value": "1台（定員11人以上）",
+    "valueReading": "1{台|だい}（{定員|ていいん}11{人|ひと}{以上|いじょう}）",
+    "text": "乗車定員11人以上の自動車を1台以上使用する事業所には、安全運転管理者を置かなければならない。",
+    "reading": "{乗車定員|じょうしゃていいん}11{人|ひと}{以上|いじょう}の{自動車|じどうしゃ}を1{台|だい}{以上|いじょう}{使用|しよう}する{事業所|じぎょうしょ}には、{安全運転管理者|あんぜんうんてんかんりしゃ}を{置|お}かなければならない。",
+    "en": "A workplace using at least 1 vehicle with a capacity of 11 or more must appoint a safe-driving manager.",
+    "source": "教則 第11章 第2節 2(1)",
+    "questionIds": [
+      "vehicle-checks-0011"
+    ]
+  },
+  {
+    "id": "nf-0103",
+    "topic": "count",
+    "context": "安全運転管理者",
+    "contextReading": "{安全運転管理者|あんぜんうんてんかんりしゃ}",
+    "value": "5台",
+    "valueReading": "5{台|だい}",
+    "text": "その他の自動車（乗車定員10人以下）は、5台以上使用する事業所に安全運転管理者を置かなければならない。",
+    "reading": "その{他|ほか}の{自動車|じどうしゃ}（{乗車定員|じょうしゃていいん}10{人|ひと}{以下|いか}）は、5{台|だい}{以上|いじょう}{使用|しよう}する{事業所|じぎょうしょ}に{安全運転管理者|あんぜんうんてんかんりしゃ}を{置|お}かなければならない。",
+    "en": "For other vehicles (capacity 10 or less), a workplace using 5 or more must appoint a safe-driving manager.",
+    "source": "教則 第11章 第2節 2(1)",
+    "questionIds": [
+      "vehicle-checks-0017"
+    ]
+  },
+  {
+    "id": "nf-0104",
+    "topic": "count",
+    "context": "安全運転管理者（二輪の数え方）",
+    "contextReading": "{安全運転管理者|あんぜんうんてんかんりしゃ}（{二輪|にりん}の{数|かぞ}え{方|かた}）",
+    "value": "0.5台",
+    "valueReading": "0.5{台|だい}",
+    "text": "安全運転管理者などを置く台数を数えるときは、大型自動二輪車と普通自動二輪車はそれぞれ0.5台として計算する。",
+    "reading": "{安全運転管理者|あんぜんうんてんかんりしゃ}などを{置|お}く{台数|だいすう}を{数|かぞ}えるときは、{大型|おおがた}{自動二輪車|じどうにりんしゃ}と{普通|ふつう}{自動二輪車|じどうにりんしゃ}はそれぞれ0.5{台|だい}として{計算|けいさん}する。",
+    "en": "When counting vehicles for the safe-driving manager rules, each large or ordinary motorcycle counts as 0.5.",
+    "source": "教則 第11章 第2節 2(1)",
+    "questionIds": [
+      "vehicle-checks-0018"
+    ]
+  },
+  {
+    "id": "nf-0105",
+    "topic": "count",
+    "context": "副安全運転管理者",
+    "contextReading": "{副安全運転管理者|ふくあんぜんうんてんかんりしゃ}",
+    "value": "20台以上",
+    "valueReading": "20{台|だい}{以上|いじょう}",
+    "text": "20台以上の自動車を使用する事業所には、台数に応じて副安全運転管理者を置かなければならない。",
+    "reading": "20{台|だい}{以上|いじょう}の{自動車|じどうしゃ}を{使用|しよう}する{事業所|じぎょうしょ}には、{台数|だいすう}に{応|おう}じて{副安全運転管理者|ふくあんぜんうんてんかんりしゃ}を{置|お}かなければならない。",
+    "en": "A workplace using 20 or more vehicles must also appoint deputy safe-driving managers according to the number of vehicles.",
+    "source": "教則 第11章 第2節 2(2)",
+    "questionIds": [
+      "vehicle-checks-0019"
+    ]
+  },
+  {
+    "id": "nf-0106",
+    "topic": "count",
+    "context": "車両通行帯（2つ）",
+    "contextReading": "{車両通行帯|しゃりょうつうこうたい}（2つ）",
+    "value": "2つ",
+    "valueReading": "2つ",
+    "text": "同一方向に2つの車両通行帯があるときは、左側の車両通行帯を通行しなければならない。",
+    "reading": "{同一方向|どういつほうこう}に2つの{車両通行帯|しゃりょうつうこうたい}があるときは、{左側|ひだりがわ}の{車両通行帯|しゃりょうつうこうたい}を{通行|つうこう}しなければならない。",
+    "en": "Where there are 2 lanes in the same direction, you must drive in the left lane.",
+    "source": "教則 第5章 第2節 2(2)",
+    "questionIds": [
+      "where-to-drive-0023"
+    ]
+  },
+  {
+    "id": "nf-0107",
+    "topic": "count",
+    "context": "車両通行帯（3つ以上）",
+    "contextReading": "{車両通行帯|しゃりょうつうこうたい}（3つ{以上|いじょう}）",
+    "value": "3つ以上",
+    "valueReading": "3つ{以上|いじょう}",
+    "text": "同一方向に3つ以上の車両通行帯があるときは、最も右側の車両通行帯は追越しのために空けておき、それ以外を通行できる。",
+    "reading": "{同一方向|どういつほうこう}に3つ{以上|いじょう}の{車両通行帯|しゃりょうつうこうたい}があるときは、{最|もっと}も{右側|みぎがわ}の{車両通行帯|しゃりょうつうこうたい}は{追越|おいこ}しのために{空|あ}けておき、それ{以外|いがい}を{通行|つうこう}できる。",
+    "en": "Where there are 3 or more lanes in the same direction, keep the rightmost lane free for overtaking and use any of the others.",
+    "source": "教則 第5章 第2節 2(2)",
+    "questionIds": [
+      "where-to-drive-0005"
+    ]
+  },
+  {
+    "id": "nf-0108",
+    "topic": "count",
+    "context": "一般原付の二段階右折",
+    "contextReading": "{一般原付|いっぱんげんつき}の{二段階右折|にだんかいうせつ}",
+    "value": "3以上",
+    "valueReading": "3{以上|いじょう}",
+    "text": "信号機などのある交差点で、二段階の標識がある道路や、車両通行帯が3以上ある道路（小回りの標識がある道路を除く）では、一般原動機付自転車は二段階の方法で右折しなければならない。",
+    "reading": "{信号機|しんごうき}などのある{交差点|こうさてん}で、{二段階|にだんかい}の{標識|ひょうしき}がある{道路|どうろ}や、{車両通行帯|しゃりょうつうこうたい}が3{以上|いじょう}ある{道路|どうろ}（{小回|こまわ}りの{標識|ひょうしき}がある{道路|どうろ}を{除|のぞ}く）では、{一般原動機付自転車|いっぱんげんどうきつきじてんしゃ}は{二段階|にだんかい}の{方法|ほうほう}で{右折|うせつ}しなければならない。",
+    "en": "At signal-controlled intersections, a moped must make a two-stage right turn where a two-stage sign is posted or the road has 3 or more lanes (unless a small-turn sign is posted).",
+    "source": "教則 第8章 第3節 3(2)",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0109",
+    "topic": "count",
+    "context": "車線境界線",
+    "contextReading": "{車線境界線|しゃせんきょうかいせん}",
+    "value": "4車線以上",
+    "valueReading": "4{車線|しゃせん}{以上|いじょう}",
+    "text": "車線境界線は、4車線以上の道路の区間内の車線の境界を示す指示標示である。",
+    "reading": "{車線境界線|しゃせんきょうかいせん}は、4{車線|しゃせん}{以上|いじょう}の{道路|どうろ}の{区間内|くかんない}の{車線|しゃせん}の{境界|きょうかい}を{示|しめ}す{指示標示|しじひょうじ}である。",
+    "en": "A lane boundary line is an instruction marking showing the boundary between lanes on sections of roads with 4 or more lanes.",
+    "source": "教則 付表3",
+    "questionIds": [
+      "signs-markings-0037"
+    ]
+  },
+  {
+    "id": "nf-0110",
+    "topic": "count",
+    "context": "並進可",
+    "contextReading": "{並進可|へいしんか}",
+    "value": "2台",
+    "valueReading": "2{台|だい}",
+    "text": "「並進可」の標識がある道路では、普通自転車は2台まで並んで進むことができる。",
+    "reading": "「{並進可|へいしんか}」の{標識|ひょうしき}がある{道路|どうろ}では、{普通自転車|ふつうじてんしゃ}は2{台|だい}まで{並|なら}んで{進|すす}むことができる。",
+    "en": "Where a \"riding side by side permitted\" sign is posted, ordinary bicycles may ride 2 abreast.",
+    "source": "教則 付表3",
+    "questionIds": [
+      "signs-markings-0036"
+    ]
+  },
+  {
+    "id": "nf-0111",
+    "topic": "count",
+    "context": "路側帯（白の2本線）",
+    "contextReading": "{路側帯|ろそくたい}（{白|しろ}の2{本線|ほんせん}）",
+    "value": "2本線",
+    "valueReading": "2{本線|ほんせん}",
+    "text": "白の2本線の路側帯（歩行者用路側帯）では、幅が広くても中に入って駐停車してはいけない。",
+    "reading": "{白|しろ}の2{本線|ほんせん}の{路側帯|ろそくたい}（{歩行者用路側帯|ほこうしゃようろそくたい}）では、{幅|はば}が{広|ひろ}くても{中|なか}に{入|はい}って{駐停車|ちゅうていしゃ}してはいけない。",
+    "en": "You may not enter a roadside strip marked with 2 solid white lines (pedestrian-only strip) to park or stop, even if it is wide.",
+    "source": "教則 第5章 第8節 3(3)",
+    "questionIds": [
+      "parking-stopping-0019",
+      "signs-markings-0026"
+    ]
+  },
+  {
+    "id": "nf-0112",
+    "topic": "count",
+    "context": "速度と制動距離など",
+    "contextReading": "{速度|そくど}と{制動距離|せいどうきょり}など",
+    "value": "4倍",
+    "valueReading": "4{倍|ばい}",
+    "text": "制動距離、遠心力、衝撃力は速度の2乗に比例するので、速度が2倍になると4倍になる。",
+    "reading": "{制動距離|せいどうきょり}、{遠心力|えんしんりょく}、{衝撃力|しょうげきりょく}は{速度|そくど}の2{乗|の}に{比例|ひれい}するので、{速度|そくど}が2{倍|ばい}になると4{倍|ばい}になる。",
+    "en": "Braking distance, centrifugal force and impact force grow with the square of speed, so doubling the speed makes them 4 times larger.",
+    "source": "教則 第4章 第5節 2(4)",
+    "questionIds": [
+      "driver-basics-0009",
+      "fav-0018",
+      "fav-0046"
+    ]
+  },
+  {
+    "id": "nf-0113",
+    "topic": "count",
+    "context": "停止距離（雨とすり減ったタイヤ）",
+    "contextReading": "{停止距離|ていしきょり}（{雨|あめ}とすり{減|へ}ったタイヤ）",
+    "value": "2倍程度",
+    "valueReading": "2{倍|ばい}{程度|ていど}",
+    "text": "路面が雨にぬれ、タイヤがすり減っているときの停止距離は、乾燥した路面でタイヤの状態が良いときの2倍程度に延びることがある。",
+    "reading": "{路面|ろめん}が{雨|あめ}にぬれ、タイヤがすり{減|へ}っているときの{停止距離|ていしきょり}は、{乾燥|かんそう}した{路面|ろめん}でタイヤの{状態|じょうたい}が{良|よ}いときの2{倍|ばい}{程度|ていど}に{延|の}びることがある。",
+    "en": "On a wet road with worn tyres, stopping distance can be about 2 times that on a dry road with good tyres.",
+    "source": "教則 第5章 第4節 2(3)",
+    "questionIds": [
+      "speed-distance-0011"
+    ]
+  },
+  {
+    "id": "nf-0114",
+    "topic": "count",
+    "context": "車間距離（雨の高速道路）",
+    "contextReading": "{車間距離|しゃかんきょり}（{雨|あめ}の{高速道路|こうそくどうろ}）",
+    "value": "約2倍",
+    "valueReading": "{約|やく}2{倍|ばい}",
+    "text": "高速道路で路面が雨にぬれ、タイヤが減っているときは、乾燥時の約2倍程度の車間距離が必要となることがある。",
+    "reading": "{高速道路|こうそくどうろ}で{路面|ろめん}が{雨|あめ}にぬれ、タイヤが{減|へ}っているときは、{乾燥時|かんそうじ}の{約|やく}2{倍|ばい}{程度|ていど}の{車間距離|しゃかんきょり}が{必要|ひつよう}となることがある。",
+    "en": "On an expressway with a wet road and worn tyres, you may need about 2 times the dry-road following distance.",
+    "source": "教則 第7章 第2節 2(4)",
+    "questionIds": [
+      "expressways-0024"
+    ]
+  },
+  {
+    "id": "nf-0115",
+    "topic": "count",
+    "context": "聴覚障害者マーク",
+    "contextReading": "{聴覚障害者|ちょうかくしょうがいしゃ}マーク",
+    "value": "90デシベル",
+    "valueReading": "90デシベル",
+    "text": "両耳の聴力が補聴器を用いても10メートルの距離で90デシベルの警音器の音が聞こえない程度の聴覚障害を理由に免許に条件が付いた運転者は、普通自動車などに聴覚障害者マークを付けなければならない。",
+    "reading": "{両耳|りょうみみ}の{聴力|ちょうりょく}が{補聴器|ほちょうき}を{用|もち}いても10メートルの{距離|きょり}で90デシベルの{警音器|けいおんき}の{音|おと}が{聞|き}こえない{程度|ていど}の{聴覚障害|ちょうかくしょうがい}を{理由|りゆう}に{免許|めんきょ}に{条件|じょうけん}が{付|つ}いた{運転者|うんてんしゃ}は、{普通自動車|ふつうじどうしゃ}などに{聴覚障害者|ちょうかくしょうがいしゃ}マークを{付|つ}けなければならない。",
+    "en": "A driver whose licence is conditioned on hearing loss (cannot hear a 90 dB horn at 10 m even with hearing aids) must display the hearing-impaired mark when driving an ordinary car etc.",
+    "source": "教則 第4章 第1節 1(1)",
+    "questionIds": [
+      "driver-basics-0020"
+    ]
+  },
+  {
+    "id": "nf-0116",
+    "topic": "count",
+    "context": "緊急地震速報",
+    "contextReading": "{緊急地震速報|きんきゅうじしんそくほう}",
+    "value": "震度5弱以上",
+    "valueReading": "{震度|しんど}5{弱|じゃく}{以上|いじょう}",
+    "text": "緊急地震速報は、予想される揺れがおおむね震度5弱以上の場合などに、震度4以上が予想される区域などに、揺れが来る前に発表される。",
+    "reading": "{緊急地震速報|きんきゅうじしんそくほう}は、{予想|よそう}される{揺|ゆ}れがおおむね{震度|しんど}5{弱|じゃく}{以上|いじょう}の{場合|ばあい}などに、{震度|しんど}4{以上|いじょう}が{予想|よそう}される{区域|くいき}などに、{揺|ゆ}れが{来|く}る{前|まえ}に{発表|はっぴょう}される。",
+    "en": "An earthquake early warning is issued, before the shaking arrives, when shaking of roughly seismic intensity 5-lower or more is expected, for areas expected to get intensity 4 or more.",
+    "source": "教則 第10章 第3節 2",
+    "questionIds": [
+      "accidents-duties-0016"
+    ]
+  },
+  {
+    "id": "nf-0117",
+    "topic": "count",
+    "context": "標識の種類",
+    "contextReading": "{標識|ひょうしき}の{種類|しゅるい}",
+    "value": "4種類",
+    "valueReading": "4{種類|しゅるい}",
+    "text": "本標識には、規制標識、指示標識、警戒標識、案内標識の4種類がある。",
+    "reading": "{本標識|ほんひょうしき}には、{規制標識|きせいひょうしき}、{指示標識|しじひょうしき}、{警戒標識|けいかいひょうしき}、{案内標識|あんないひょうしき}の4{種類|しゅるい}がある。",
+    "en": "There are 4 kinds of main signs: regulatory, instruction, warning and guide signs.",
+    "source": "教則 第1章 第2節 2(1)",
+    "questionIds": []
+  },
+  {
+    "id": "nf-0118",
+    "topic": "count",
+    "context": "標示の種類",
+    "contextReading": "{標示|ひょうじ}の{種類|しゅるい}",
+    "value": "2種類",
+    "valueReading": "2{種類|しゅるい}",
+    "text": "標示には、規制標示と指示標示の2種類がある。",
+    "reading": "{標示|ひょうじ}には、{規制標示|きせいひょうじ}と{指示標示|しじひょうじ}の2{種類|しゅるい}がある。",
+    "en": "There are 2 kinds of road markings: regulatory markings and instruction markings.",
+    "source": "教則 第1章 第2節 3(1)",
+    "questionIds": [
+      "signs-markings-0030"
+    ]
+  }
+]

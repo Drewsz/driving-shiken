@@ -10,7 +10,8 @@
     "validate": "tsx scripts/validate.ts",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "icons": "tsx scripts/make-icons.ts"
+    "icons": "tsx scripts/make-icons.ts",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",

@@ -5,6 +5,7 @@
 
 import { createStore, get, set, setMany, clear, type UseStore } from 'idb-keyval';
 import type { Question } from '../data/schema';
+import { sanitizeBackupState, type BackupState } from './backup';
 import { emptyProgress, type Box, type CardProgress, type ProgressMap } from './scheduler';
 import { isIllustrationChoice, type CategoryScore, type Choice } from './scoring';
 
@@ -22,6 +23,8 @@ export interface Settings {
   sessionSize: SessionSize;
   /** 50-minute countdown on by default in the mock exam. */
   mockTimer: boolean;
+  /** The user's exam day, "YYYY-MM-DD" (Home shows a countdown and a daily target); null = not set. */
+  examDate: string | null;
   /** Schema version of the saved settings, for one-time migrations (see `migrateSettings`). */
   version: number;
 }
@@ -33,7 +36,7 @@ export interface Settings {
  */
 export const SETTINGS_VERSION = 2;
 
-export const DEFAULT_SETTINGS: Settings = { furigana: true, english: false, sessionSize: 20, mockTimer: false, version: SETTINGS_VERSION };
+export const DEFAULT_SETTINGS: Settings = { furigana: true, english: false, sessionSize: 20, mockTimer: false, examDate: null, version: SETTINGS_VERSION };
 
 export const MOCK_DURATION_MS = 50 * 60 * 1000;
 
@@ -144,6 +147,7 @@ export function migrateSettings(v: unknown): { settings: Settings; migrated: boo
   if (typeof v.english === 'boolean') s.english = v.english;
   if (SESSION_SIZES.includes(v.sessionSize as SessionSize)) s.sessionSize = v.sessionSize as SessionSize;
   if (typeof v.mockTimer === 'boolean') s.mockTimer = v.mockTimer;
+  if (isDay(v.examDate)) s.examDate = v.examDate;
   const from = isNonNegInt(v.version) && v.version > 0 ? v.version : 1;
   // v1 → v2: furigana became the default; turn it on once for settings saved before.
   if (from < 2) s.furigana = true;
@@ -408,7 +412,9 @@ export function setFlag(progress: ProgressMap, id: string, note: string | null, 
 // IndexedDB layer (browser only). A dedicated database name keeps this app's data apart from other
 // apps on the same origin (e.g. several GitHub Pages projects under one user.github.io).
 
-const KEYS = { progress: 'progress', mockHistory: 'mockHistory', mockSession: 'mockSession', settings: 'settings' } as const;
+// `backup` (last export / reminder snooze) is device bookkeeping: kept apart from AppData, so it is neither exported
+// nor replaced by an import.
+const KEYS = { progress: 'progress', mockHistory: 'mockHistory', mockSession: 'mockSession', settings: 'settings', backup: 'backup' } as const;
 
 let store: UseStore | null = null;
 function db(): UseStore {
@@ -438,6 +444,8 @@ export const saveProgress = (p: ProgressMap) => set(KEYS.progress, p, db());
 export const saveMockHistory = (h: MockHistoryEntry[]) => set(KEYS.mockHistory, h, db());
 export const saveMockSession = (s: MockSession | null) => set(KEYS.mockSession, s, db());
 export const saveSettings = (s: Settings) => set(KEYS.settings, s, db());
+export const loadBackupState = async (): Promise<BackupState> => sanitizeBackupState(await get(KEYS.backup, db()));
+export const saveBackupState = (s: BackupState) => set(KEYS.backup, s, db());
 
 export async function replaceAppData(d: AppData): Promise<void> {
   await setMany(

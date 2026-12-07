@@ -10,6 +10,7 @@
   --border: #d9dee5;
   --accent: #1f4fa3;
   --accent-soft: #e3ebfa;
+  --accent-mid: #8eaadf; /* stats bars: answered but not mastered */
   --on-strong: #ffffff; /* text on accent / right / wrong fills */
   --right: #1a7f37;
   --right-soft: #e2f4e7;
@@ -39,6 +40,7 @@
     --border: #2e3540;
     --accent: #7ea6f6;
     --accent-soft: #1c2944;
+    --accent-mid: #3f5f99;
     --on-strong: #0f1216;
     --right: #4cc46f;
     --right-soft: #142f1d;
@@ -233,6 +235,10 @@ html.furigana
   :is(.muted, .hint, .notice, .empty, .rules li, .modal-title, .modal-body p, .resume-detail, .pause-box p, .result-banner .en-sub, .toggle-row > span, .explanation-source):has(
     ruby
   ) {
+  line-height: 1.95;
+}
+
+html.furigana :is(.fact-text, .fact-source, .srow-foot, .date-note, .backup-text, .trend-caption, .status-row > span:first-child):has(ruby) {
   line-height: 1.95;
 }
 
@@ -914,6 +920,610 @@ html.furigana .modal-title:has(ruby) {
   margin: 0;
 }
 
+/* Exam countdown spans the row on exam day. */
+.stat--wide {
+  grid-column: 1 / -1;
+}
+
+.stat-of {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Thin progress meter (today's target). */
+.meter {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.meter > span.is-done {
+  background: var(--right);
+}
+
+.backup-banner {
+  padding: 12px 14px;
+}
+
+.backup-text {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.backup-actions > .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.backup-actions .btn-ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* Weakest areas (Home): three tappable rows → category drill. */
+.weak-card {
+  padding: 10px 12px 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.weak-card .section-label {
+  margin: 0 0 4px;
+}
+
+.weak-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.weak-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.weak-row:active {
+  background: var(--surface-2);
+}
+
+.weak-name {
+  font-weight: 700;
+}
+
+.weak-acc {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--wrong);
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  flex-shrink: 0;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* The cheat sheet is reference material, not a quiz set. */
+.btn-sheet {
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.btn-sheet-link {
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Stats */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mini-value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mini-of {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.mini-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend b {
+  color: var(--text);
+}
+
+.en-inline {
+  font-size: 11.5px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+
+.swatch--mastered {
+  background: var(--accent);
+}
+
+.swatch--answered {
+  background: var(--accent-mid);
+}
+
+.stats-section {
+  margin-bottom: 10px;
+}
+
+.srows {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.srow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.srow-name {
+  min-width: 0;
+  font-size: 15px;
+}
+
+.srow-name .en-sub {
+  display: inline;
+  margin-left: 6px;
+}
+
+.srow-acc {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin: 4px 0 2px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.seg {
+  display: block;
+  height: 100%;
+}
+
+.seg--mastered {
+  background: var(--accent);
+}
+
+.seg--answered {
+  background: var(--accent-mid);
+}
+
+.srow-foot {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trend {
+  margin: 0 0 14px;
+  padding: 14px 12px 8px 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.trend-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 96px;
+  border-bottom: 1px solid var(--border);
+}
+
+.trend-col {
+  flex: 1 1 0;
+  max-width: 28px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.trend-bar {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--right);
+}
+
+.trend-bar.is-fail {
+  background: var(--wrong);
+}
+
+.trend-pass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  border-top: 1.5px dashed var(--text);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.trend-pass-label {
+  position: absolute;
+  left: -24px;
+  top: -9px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-caption {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mock-side {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-score {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.mock-verdict {
+  min-width: 3.2em;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   数字まとめ (numbers cheat sheet) */
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 18px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 4px 12px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.chip:active {
+  background: var(--surface-2);
+}
+
+.chip-count {
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic {
+  margin-bottom: 22px;
+  scroll-margin-top: 8px;
+}
+
+.topic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--accent);
+}
+
+.topic-title {
+  min-width: 0;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.topic-drill {
+  flex-shrink: 0;
+  min-width: 96px;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fact {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.fact-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fact-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fact-context {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.fact-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+html.furigana .fact-value:has(ruby) {
+  margin-top: 4px;
+  line-height: 1.75;
+}
+
+.fact-value--btn {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.fact-value--btn.is-blank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 150px;
+  margin: 2px 0;
+  padding: 4px 12px;
+  border: 1.5px dashed var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.fact-blank {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.fact-tap {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.fact-drill {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fact-drill small {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.fact-text {
+  margin: 6px 0 4px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.fact-en {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.fact-source {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toggle-row--footer {
+  margin: 0;
+  min-height: 56px;
+}
+
+/* --------------------------------------------------------------------------
+   Settings: exam date, storage protection */
+
+.date-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.date-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+}
+
+.date-row .btn-small {
+  flex-shrink: 0;
+  min-width: 72px;
+}
+
+.date-note {
+  margin: 8px 0 0;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.status-pill {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.status-pill small {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.status-pill.is-on {
+  background: var(--right-soft);
+  color: var(--right);
+}
+
 /* --------------------------------------------------------------------------
    Notices, lists, forms */
 
@@ -1547,6 +2157,24 @@ html.furigana .modal-title:has(ruby) {
     padding-left: 8px;
     padding-right: 8px;
     font-size: 15px;
+  }
+}
+
+/* Narrow phones: topic chips in two even columns (fewer rows than wrapping). */
+@media (max-width: 359px) {
+  .topic-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chip {
+    justify-content: center;
+    padding: 4px 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  /* The section headers show the counts too. */
+  .chip-count {
+    display: none;
   }
 }
 

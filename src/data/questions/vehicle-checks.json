@@ -206,7 +206,7 @@
     "explanation": "レンタカーなどの使用者やこれらの自動車を運行しようとする者は、1日1回、運行する前に日常点検を行わなければなりません。自家用の普通乗用自動車の場合とは異なります。",
     "explanationReading": "レンタカーなどの{使用者|しようしゃ}やこれらの{自動車|じどうしゃ}を{運行|うんこう}しようとする{者|もの}は、1{日|にち}1{回|かい}、{運行|うんこう}する{前|まえ}に{日常点検|にちじょうてんけん}を{行|おこな}わなければなりません。{自家用|じかよう}の{普通乗用自動車|ふつうじょうようじどうしゃ}の{場合|ばあい}とは{異|こと}なります。",
     "explanationEn": "The user of a rental car or similar vehicle, or the person about to drive it, must carry out the daily inspection once a day before driving. This differs from a private ordinary passenger car.",
-    "trap": "number",
+    "trap": "exception",
     "source": "教則 第4章 第3節 1",
     "image": null,
     "verified": false

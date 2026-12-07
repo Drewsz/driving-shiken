@@ -1,19 +1,27 @@
-// App-wide state: progress, settings, mock history and the in-progress mock session.
+// App-wide state: progress, settings, mock history and the in-progress mock session, plus device bookkeeping
+// (last export / backup reminder, persistent-storage status).
 // Every change is written straight through to IndexedDB.
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { QUESTION_BY_ID } from './data/bank';
+import { APP_VERSION, DATA_VERSION, QUESTION_BY_ID } from './data/bank';
 import type { Question } from './data/schema';
+import { EMPTY_BACKUP_STATE, markExported, snoozeBackup as snoozePure, type BackupState } from './lib/backup';
+import { saveJsonFile, type SaveOutcome } from './lib/files';
+import { isPersisted, persistSupported, requestPersist as requestPersistApi } from './lib/persist';
 import { applyAnswer } from './lib/scheduler';
 import { isCorrect, type Choice } from './lib/scoring';
 import {
+  buildProgressExport,
   clearAppData,
   emptyAppData,
+  exportFileName,
   loadAppData,
+  loadBackupState,
   reconcileMockSession,
   replaceAppData,
   saveMockHistory,
   saveMockSession,
+  saveBackupState,
   saveProgress,
   saveSettings,
   setBookmark,
@@ -41,7 +49,20 @@ interface Store {
   addMockResult: (entry: MockHistoryEntry) => void;
   replaceAll: (d: AppData) => Promise<void>;
   resetAll: () => Promise<void>;
+  /** Last export and backup-reminder snooze (not part of AppData: never exported or imported). */
+  backup: BackupState;
+  /** Save a progress export file; a completed export is recorded in `backup`. */
+  exportProgress: () => Promise<SaveOutcome>;
+  /** Hide the backup reminder for a week. */
+  snoozeBackupReminder: () => void;
+  /** Persistent storage granted? null = unknown / not supported. */
+  persisted: boolean | null;
+  persistSupported: boolean;
+  /** Ask the browser for persistent storage (call from a tap). */
+  requestPersist: () => Promise<boolean | null>;
 }
+
+const EXPORT_META = { appVersion: APP_VERSION, dataVersion: DATA_VERSION };
 
 const Ctx = createContext<Store | null>(null);
 
@@ -57,6 +78,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const ref = useRef<AppData>(data);
+  const [backup, setBackup] = useState<BackupState>(EMPTY_BACKUP_STATE);
+  const backupRef = useRef<BackupState>(backup);
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  const persistedRef = useRef<boolean | null>(null);
+  const persistAsked = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,12 +98,38 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         if (!cancelled) setLoadError(String(e));
       })
       .finally(() => !cancelled && setReady(true));
-    // Ask the browser not to evict our storage (helps on some platforms; iOS may still clear it).
-    navigator.storage?.persist?.().catch(() => {});
+    loadBackupState().then(
+      (b) => {
+        if (cancelled) return;
+        backupRef.current = b;
+        setBackup(b);
+      },
+      (e: unknown) => console.warn('could not load backup state', e),
+    );
+    // Only check here; asking happens on a tap (first answer, or Settings), where browsers grant or prompt.
+    isPersisted().then((p) => {
+      if (cancelled) return;
+      persistedRef.current = p;
+      setPersisted(p);
+    });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  const requestPersist = useCallback(async () => {
+    persistAsked.current = true;
+    const p = await requestPersistApi();
+    persistedRef.current = p;
+    setPersisted(p);
+    return p;
+  }, []);
+
+  /** After the user's first answer of this run (a tap), ask for persistent storage once if not granted yet. */
+  const askPersistOnce = useCallback(() => {
+    if (persistAsked.current || persistedRef.current === true || !persistSupported()) return;
+    void requestPersist();
+  }, [requestPersist]);
 
   const guard = useCallback((p: Promise<unknown>) => {
     p.then(
@@ -101,9 +153,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const progress = { ...cur.progress, [q.id]: applyAnswer(cur.progress[q.id], correct, choice) };
       commit({ ...cur, progress });
       guard(saveProgress(progress));
+      askPersistOnce();
       return correct;
     },
-    [commit, guard],
+    [commit, guard, askPersistOnce],
   );
 
   const recordAnswers = useCallback(
@@ -114,8 +167,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       for (const { q, choice } of items) progress[q.id] = applyAnswer(progress[q.id], isCorrect(q, choice), choice, now);
       commit({ ...cur, progress });
       guard(saveProgress(progress));
+      askPersistOnce();
     },
-    [commit, guard],
+    [commit, guard, askPersistOnce],
   );
 
   const toggleBookmark = useCallback(
@@ -181,8 +235,27 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     await clearAppData();
     const next = { ...emptyAppData(), settings: keepSettings };
     await replaceAppData(next);
+    // The export record is about files on the user's side, so it survives a reset.
+    await saveBackupState(backupRef.current).catch((e: unknown) => console.warn('could not save backup state', e));
     commit(next);
   }, [commit]);
+
+  const setBackupState = useCallback(
+    (b: BackupState) => {
+      backupRef.current = b;
+      setBackup(b);
+      guard(saveBackupState(b));
+    },
+    [guard],
+  );
+
+  const exportProgress = useCallback(async () => {
+    const r = await saveJsonFile(exportFileName('honmen-progress'), buildProgressExport(ref.current, EXPORT_META));
+    if (r !== 'cancelled') setBackupState(markExported());
+    return r;
+  }, [setBackupState]);
+
+  const snoozeBackupReminder = useCallback(() => setBackupState(snoozePure(backupRef.current)), [setBackupState]);
 
   const value = useMemo<Store>(
     () => ({
@@ -199,8 +272,33 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addMockResult,
       replaceAll,
       resetAll,
+      backup,
+      exportProgress,
+      snoozeBackupReminder,
+      persisted,
+      persistSupported: persistSupported(),
+      requestPersist,
     }),
-    [ready, loadError, saveError, data, recordAnswer, recordAnswers, toggleBookmark, setFlag, updateSettings, setMockSession, addMockResult, replaceAll, resetAll],
+    [
+      ready,
+      loadError,
+      saveError,
+      data,
+      recordAnswer,
+      recordAnswers,
+      toggleBookmark,
+      setFlag,
+      updateSettings,
+      setMockSession,
+      addMockResult,
+      replaceAll,
+      resetAll,
+      backup,
+      exportProgress,
+      snoozeBackupReminder,
+      persisted,
+      requestPersist,
+    ],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -2,15 +2,21 @@
 
 import { createContext, useContext } from 'react';
 import type { CategoryId } from './data/categories';
+import type { NumberTopicId } from './data/numberFacts';
 import type { QuestionSetId } from './data/sets';
 import type { AppUpdate } from './lib/pwa';
 
-export type StudyMode = 'daily' | 'category' | 'mistakes' | 'set';
+/** 'facts' = the questions behind 数字まとめ facts (one topic, or one fact). */
+export type StudyMode = 'daily' | 'category' | 'mistakes' | 'set' | 'facts';
 
-/** What to study within a mode: the category for 'category', the question set for 'set'. */
+/** What to study within a mode: the category for 'category', the question set for 'set', a topic or fact for 'facts'. */
 export interface StudyTarget {
   category?: CategoryId;
   set?: QuestionSetId;
+  /** 'facts': the cheat-sheet topic (also where to return to). */
+  topic?: NumberTopicId;
+  /** 'facts': a single fact id (`nf-NNNN`); takes precedence over `topic`. */
+  fact?: string;
 }
 
 export interface StudySession extends StudyTarget {
@@ -26,9 +32,13 @@ export type Route =
   | { name: 'study'; session: StudySession }
   | { name: 'mock-intro' }
   | { name: 'mock' }
-  | { name: 'results'; entryId: string }
+  /** `from: 'stats'` = opened from the stats screen (← goes back there). */
+  | { name: 'results'; entryId: string; from?: 'stats' }
   | { name: 'review' }
-  | { name: 'settings' };
+  | { name: 'settings' }
+  | { name: 'stats' }
+  /** 数字まとめ; `topic` scrolls to that section (e.g. back from a drill). */
+  | { name: 'numbers'; topic?: NumberTopicId };
 
 export interface Nav {
   go: (r: Route) => void;

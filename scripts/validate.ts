@@ -10,6 +10,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateQuestion, type Question } from '../src/data/schema';
 import { CATEGORY_IDS } from '../src/data/categories';
+import { validateNumberFact } from '../src/data/numberFacts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const qDir = join(root, 'src/data/questions');
@@ -84,6 +85,24 @@ const illCount = all.filter((q) => q.type === 'illustration').length;
 const ill = all.filter((q) => q.type === 'illustration');
 const illO = ill.flatMap((q) => (q.type === 'illustration' ? q.statements : [])).filter((s) => s.answer).length;
 console.log(`\nfiles: ${files.length}   text: ${textCount} (favourites ${favCount})   illustration: ${illCount} (statements ○ ${illO} / ${illCount * 3})\n`);
+
+// 数字まとめ cheat sheet (src/data/number-facts.json), validated when the full bank is checked
+const factsPath = join(root, 'src/data/number-facts.json');
+if (filters.length === 0 && existsSync(factsPath)) {
+  try {
+    const facts = JSON.parse(readFileSync(factsPath, 'utf8')) as unknown[];
+    const ids = new Set<string>();
+    for (const f of facts) {
+      errors.push(...validateNumberFact(f, (id) => seenIds.has(id)).map((x) => `number-facts.json: ${x}`));
+      const id = (f as { id?: string }).id ?? '';
+      if (ids.has(id)) errors.push(`number-facts.json: duplicate id ${id}`);
+      ids.add(id);
+    }
+    console.log(`number facts: ${facts.length}`);
+  } catch (err) {
+    errors.push(`number-facts.json: invalid JSON: ${(err as Error).message}`);
+  }
+}
 
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
