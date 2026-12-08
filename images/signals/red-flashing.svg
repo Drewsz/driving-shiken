@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <!-- Horizontal vehicle signal (green, yellow, red from left to right); only the red lamp is lit and flashing -->
+  <rect x="12" y="24" width="216" height="52" rx="9" fill="#2b2f34" stroke="#16181b" stroke-width="2"/>
+  <!-- visors -->
+  <g fill="none" stroke="#454b53" stroke-width="4" stroke-linecap="round">
+    <path d="M31 48 A21 21 0 0 1 73 48"/>
+    <path d="M99 48 A21 21 0 0 1 141 48"/>
+    <path d="M167 48 A21 21 0 0 1 209 48"/>
+  </g>
+  <!-- green (off) -->
+  <circle cx="52" cy="50" r="17" fill="#111315"/>
+  <circle cx="52" cy="50" r="14" fill="#1d4a42"/>
+  <ellipse cx="47" cy="45" rx="5" ry="3.5" fill="#2f6358" opacity="0.8"/>
+  <!-- yellow (off) -->
+  <circle cx="120" cy="50" r="17" fill="#111315"/>
+  <circle cx="120" cy="50" r="14" fill="#5a4a16"/>
+  <ellipse cx="115" cy="45" rx="5" ry="3.5" fill="#75632a" opacity="0.8"/>
+  <!-- red (lit) -->
+  <circle cx="188" cy="50" r="21" fill="#ff3b2f" opacity="0.35"/>
+  <circle cx="188" cy="50" r="17" fill="#111315"/>
+  <circle cx="188" cy="50" r="14" fill="#ff2d1f"/>
+  <circle cx="188" cy="50" r="8" fill="#ff7a6b" opacity="0.6"/>
+  <ellipse cx="183" cy="45" rx="5" ry="3.5" fill="#ffd0c8" opacity="0.9"/>
+  <!-- flashing marks -->
+  <g stroke="#ff3b2f" stroke-width="3.5" stroke-linecap="round">
+    <line x1="213" y1="50" x2="223" y2="50"/>
+    <line x1="163" y1="50" x2="153" y2="50"/>
+    <line x1="188" y1="25" x2="188" y2="14"/>
+    <line x1="188" y1="75" x2="188" y2="86"/>
+    <line x1="205.7" y1="32.3" x2="213.4" y2="24.6"/>
+    <line x1="170.3" y1="32.3" x2="162.6" y2="24.6"/>
+    <line x1="205.7" y1="67.7" x2="213.4" y2="75.4"/>
+    <line x1="170.3" y1="67.7" x2="162.6" y2="75.4"/>
+  </g>
+</svg>
