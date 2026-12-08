@@ -115,7 +115,7 @@ function progressWith(entries: Record<string, Partial<CardProgress>>): ProgressM
 describe('buildDailySession', () => {
   const bank: Question[] = textBank('signals', 30);
 
-  it('puts due cards first (most overdue first), then new cards, up to the size', () => {
+  it('picks due cards first, then new cards, up to the size', () => {
     const progress = progressWith({
       'signals-0005': { box: 2, due: '2026-12-07' },
       'signals-0006': { box: 1, due: '2026-12-01' },
@@ -124,10 +124,28 @@ describe('buildDailySession', () => {
     });
     const ids = buildDailySession(bank, progress, { size: 10, today: TODAY, seed: 1 });
     expect(ids).toHaveLength(10);
-    expect(ids.slice(0, 3)).toEqual(['signals-0006', 'signals-0005', 'signals-0008']);
+    for (const id of ['signals-0006', 'signals-0005', 'signals-0008']) expect(ids).toContain(id);
     expect(ids).not.toContain('signals-0007');
     // the rest are unseen
-    for (const id of ids.slice(3)) expect(progress[id]).toBeUndefined();
+    expect(ids.filter((id) => progress[id] === undefined)).toHaveLength(7);
+  });
+
+  it('keeps the most overdue cards when more are due than fit', () => {
+    const progress = progressWith({
+      'signals-0001': { box: 1, due: '2026-12-01' },
+      'signals-0002': { box: 2, due: '2026-12-03' },
+      'signals-0003': { box: 1, due: '2026-12-07' },
+      'signals-0004': { box: 3, due: '2026-12-07' },
+    });
+    const ids = buildDailySession(bank, progress, { size: 3, today: TODAY, seed: 5 });
+    expect([...ids].sort()).toEqual(['signals-0001', 'signals-0002', 'signals-0003']);
+  });
+
+  it('shows the cards in random order, so reopening starts on a different card', () => {
+    const progress = progressWith({ 'signals-0006': { box: 1, due: '2026-12-01' } }); // most overdue
+    const sessions = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => buildDailySession(bank, progress, { size: 10, today: TODAY, seed }));
+    for (const s of sessions) expect(s).toContain('signals-0006');
+    expect(new Set(sessions.map((s) => s[0])).size).toBeGreaterThan(1);
   });
 
   it('caps at the session size even when many cards are due', () => {
@@ -153,7 +171,7 @@ describe('buildDailySession', () => {
 });
 
 describe('buildCategorySession', () => {
-  it('includes every card of the category, weakest first', () => {
+  it('includes every card of the category, in random order', () => {
     const bank = [...textBank('signals', 6), ...textBank('expressways', 3)];
     const progress = progressWith({
       'signals-0001': { box: 5, seen: 5, correct: 5 },
@@ -162,12 +180,10 @@ describe('buildCategorySession', () => {
       'signals-0004': { box: 2, seen: 4, correct: 3 },
     });
     const ids = buildCategorySession(bank, progress, 'signals', 7);
-    expect(ids).toHaveLength(6);
-    expect(ids[0]).toBe('signals-0002'); // in Mistakes
-    // unseen (count as box 1) before box 2
-    expect(new Set(ids.slice(1, 3))).toEqual(new Set(['signals-0005', 'signals-0006']));
-    expect(ids.slice(3)).toEqual(['signals-0003', 'signals-0004', 'signals-0001']);
-    expect(ids.every((id) => id.startsWith('signals-'))).toBe(true);
+    expect([...ids].sort()).toEqual(bank.slice(0, 6).map((q) => q.id));
+    const firsts = new Set([1, 2, 3, 4, 5, 6, 7, 8].map((seed) => buildCategorySession(bank, progress, 'signals', seed)[0]));
+    expect(firsts.size).toBeGreaterThan(1);
+    expect(buildCategorySession(bank, progress, 'signals', 7)).toEqual(ids); // same seed, same order
   });
 });
 
@@ -287,7 +303,7 @@ describe('buildSetSession (favourites / often missed / numbers)', () => {
     expect(buildSetSession(many, {}, isNumberQuestion, { size: 0, seed: 3 })).toEqual([]);
   });
 
-  it('orders weakest first: mistakes / last wrong, then shaky, then unseen, then well known', () => {
+  it('picks weakest first when capped: mistakes / last wrong, then shaky, then unseen, then well known', () => {
     const qs = textBank('speed-distance', 8).map((q) => ({ ...q, trap: 'number' as const }));
     const id = (n: number) => qs[n - 1].id;
     const progress: ProgressMap = {};
@@ -299,13 +315,21 @@ describe('buildSetSession (favourites / often missed / numbers)', () => {
     progress[id(5)] = p({ box: 3, correct: 2, streak: 1, lastCorrect: false }); // last answered wrong
     progress[id(6)] = p({ box: 4, correct: 4, streak: 4 }); // well known, lower box than #1
     // 7 and 8 unseen
-    const order = buildSetSession(qs, progress, isNumberQuestion, { size: 20, seed: 9 });
-    expect(order.slice(0, 2)).toEqual([id(3), id(5)]); // tier 0, lower box first
-    expect(order.slice(2, 4)).toEqual([id(4), id(2)]); // shaky: box 2, then box 4 (75%)
-    expect(order.slice(4, 6).sort()).toEqual([id(7), id(8)].sort()); // unseen
-    expect(order.slice(6)).toEqual([id(6), id(1)]); // well known: box 4, then box 5
-    // With a cap, the weakest are the ones kept.
-    expect(buildSetSession(qs, progress, isNumberQuestion, { size: 3, seed: 9 })).toEqual([id(3), id(5), id(4)]);
+    const pick = (size: number) => buildSetSession(qs, progress, isNumberQuestion, { size, seed: 9 }).sort();
+    expect(pick(2)).toEqual([id(3), id(5)].sort()); // tier 0
+    expect(pick(3)).toEqual([id(3), id(5), id(4)].sort()); // then shaky box 2
+    expect(pick(4)).toEqual([id(3), id(5), id(4), id(2)].sort()); // then shaky 75%
+    expect(pick(6)).toEqual([id(3), id(5), id(4), id(2), id(7), id(8)].sort()); // then unseen
+    expect(pick(7)).toEqual([id(3), id(5), id(4), id(2), id(7), id(8), id(6)].sort()); // then well known, lower box first
+    expect(pick(20)).toHaveLength(8);
+  });
+
+  it('shows the picked cards in random order, so the weakest card is not always first', () => {
+    const qs = textBank('speed-distance', 10).map((q) => ({ ...q, trap: 'number' as const }));
+    const progress: ProgressMap = { [qs[0].id]: { ...emptyProgress(), seen: 2, correct: 0, box: 1, lastCorrect: false, inMistakes: true } };
+    const sessions = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) => buildSetSession(qs, progress, isNumberQuestion, { size: 5, seed }));
+    for (const s of sessions) expect(s).toContain(qs[0].id);
+    expect(new Set(sessions.map((s) => s[0])).size).toBeGreaterThan(1);
   });
 
   it('breaks ties randomly, so repeated sessions vary', () => {

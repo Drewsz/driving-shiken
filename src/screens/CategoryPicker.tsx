@@ -42,7 +42,7 @@ export function CategoryPicker() {
       }
     >
       <p className="muted hint">
-        <Ja r="{苦手|にがて}な{問題|もんだい}から{順|じゅん}に{出題|しゅつだい}します。" /> · Weakest cards first.
+        <Ja r="{分野|ぶんや}の{全問|ぜんもん}をランダムな{順番|じゅんばん}で{出題|しゅつだい}します。" /> · Every card in the category, in random order.
       </p>
       <ul className="list">
         {rows.map((r) => {

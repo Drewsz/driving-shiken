@@ -9,9 +9,10 @@ Live site: <https://drewsz.github.io/driving-shiken/>
 ## Features
 
 - **Daily study**: due cards first (Leitner boxes 1–5, due after 0/1/3/7/14 days), then new cards; 10/20/30 per session.
-- **Category drill** (weakest cards first) and **Mistakes** (a card leaves after two correct answers in a row).
+- Every study session is shown in random order (the mock exam too), so reopening one starts on a different card.
+- **Category drill** (every card in the category, random order) and **Mistakes** (a card leaves after two correct answers in a row).
 - **Question sets** across categories (`src/data/sets.ts`): お気に入り問題 (the owner's favourites), よく間違える問題
-  (often missed) and 数字の問題 (numbers); session size from Settings, weakest cards first.
+  (often missed) and 数字の問題 (numbers); session size from Settings; the weakest cards are picked first.
 - **Mock exam**: 90 text + 5 illustration questions, back/forward, answers changeable until you submit, optional
   50-minute timer, pause/resume (saved after every answer), score out of 100, pass at 90. Illustration questions score
   2 points only when all three statements are right.
@@ -26,7 +27,7 @@ Live site: <https://drewsz.github.io/driving-shiken/>
   = ceil(cards not yet mastered ÷ days left), clamped to 10–150, with the cards answered today (`src/lib/plan.ts`).
 - **数字まとめ / Numbers cheat sheet** (`src/data/number-facts.json`, loaded so a missing or half-written file only
   hides facts): every number by topic, a 数字をかくす / Hide numbers self-test (tap a blank to reveal), and drills of
-  the questions behind a topic or a single fact (weakest first, session size from Settings). Linked from Home and the
+  the questions behind a topic or a single fact (weakest picked first, session size from Settings). Linked from Home and the
   数字の問題 session summary.
 - Export / import progress as JSON, export flagged questions, reset. Home shows a gentle **backup reminder** a week
   after the last export (or, before the first export, once there are 20 answers); あとで / Later snoozes it for a week

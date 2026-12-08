@@ -106,6 +106,8 @@ export function accuracy(p: CardProgress | undefined): number | null {
 
 // ---------------------------------------------------------------------------
 // Session builders. Each returns question ids in the order they should be shown.
+// Priority (due, weakest first) decides which cards go into a capped session; the order they are shown in is
+// always shuffled, so reopening a session never starts on the same card.
 
 export interface DailyOptions {
   size: number;
@@ -113,7 +115,7 @@ export interface DailyOptions {
   seed: number;
 }
 
-/** Due cards first (most overdue, then lowest box), then new cards, up to `size`. */
+/** Up to `size` cards: due cards first (most overdue, then lowest box), then new cards; shown in random order. */
 export function buildDailySession(questions: readonly Question[], progress: ProgressMap, opts: DailyOptions): string[] {
   const rand = mulberry32(opts.seed);
   const due = shuffle(
@@ -128,37 +130,14 @@ export function buildDailySession(questions: readonly Question[], progress: Prog
     questions.filter((q) => isNew(progress[q.id])),
     rand,
   );
-  return [...due, ...fresh].slice(0, Math.max(0, opts.size)).map((q) => q.id);
+  return shuffle([...due, ...fresh].slice(0, Math.max(0, opts.size)), rand).map((q) => q.id);
 }
 
-/**
- * Weakest-first ordering: cards on the Mistakes list, then by box (unseen cards count as box 1 but come after
- * seen box-1 cards), then by accuracy. Ties are shuffled.
- */
-export function weakestFirst(questions: readonly Question[], progress: ProgressMap, seed: number): Question[] {
-  const rand = mulberry32(seed);
-  const key = (q: Question) => {
-    const p = progress[q.id];
-    const seen = !!p && p.seen > 0;
-    return {
-      mistake: p?.inMistakes ? 0 : 1,
-      box: p?.box ?? 1,
-      acc: seen ? p!.correct / p!.seen : 1,
-      unseen: seen ? 0 : 1,
-    };
-  };
-  return shuffle(questions, rand)
-    .map((q) => ({ q, k: key(q) }))
-    .sort((a, b) => a.k.mistake - b.k.mistake || a.k.box - b.k.box || a.k.unseen - b.k.unseen || a.k.acc - b.k.acc)
-    .map((x) => x.q);
-}
-
-/** All cards in one category, weakest first. */
-export function buildCategorySession(questions: readonly Question[], progress: ProgressMap, category: CategoryId, seed: number): string[] {
-  return weakestFirst(
+/** Every card in one category, in random order. */
+export function buildCategorySession(questions: readonly Question[], _progress: ProgressMap, category: CategoryId, seed: number): string[] {
+  return shuffle(
     questions.filter((q) => q.category === category),
-    progress,
-    seed,
+    mulberry32(seed),
   ).map((q) => q.id);
 }
 
@@ -167,15 +146,14 @@ export const SHAKY_ACCURACY = 0.8;
 export const SHAKY_MAX_BOX = 2;
 
 /**
- * Order for the cross-category sets (よく間違える問題, 数字の問題), weakest first:
+ * Priority for the cross-category sets (よく間違える問題, 数字の問題, お気に入り), weakest first:
  *  1. on the Mistakes list or last answered wrong,
  *  2. seen but shaky (box ≤ 2 or accuracy < 80%),
  *  3. never answered,
  *  4. everything else (well known).
- * Within a tier: lower box first, then lower accuracy. Remaining ties are shuffled, so repeated sessions vary.
+ * Within a tier: lower box first, then lower accuracy. Remaining ties are shuffled.
  */
-export function setOrder(questions: readonly Question[], progress: ProgressMap, seed: number): Question[] {
-  const rand = mulberry32(seed);
+export function setOrder(questions: readonly Question[], progress: ProgressMap, rand: () => number): Question[] {
   const key = (q: Question) => {
     const p = progress[q.id];
     if (!p || p.seen === 0) return { tier: 2, box: 1, acc: 0 };
@@ -194,14 +172,14 @@ export interface SetOptions {
   seed: number;
 }
 
-/** Up to `size` cards from the set (`inSet` = the set's test, e.g. isNumberQuestion), weakest first. */
+/** Up to `size` cards from the set (`inSet` = the set's test, e.g. isNumberQuestion): the weakest, in random order. */
 export function buildSetSession(questions: readonly Question[], progress: ProgressMap, inSet: (q: Question) => boolean, opts: SetOptions): string[] {
-  return setOrder(questions.filter(inSet), progress, opts.seed)
-    .slice(0, Math.max(0, opts.size))
-    .map((q) => q.id);
+  const rand = mulberry32(opts.seed);
+  const picked = setOrder(questions.filter(inSet), progress, rand).slice(0, Math.max(0, opts.size));
+  return shuffle(picked, rand).map((q) => q.id);
 }
 
-/** Up to `size` of the given cards (e.g. a 数字まとめ topic's questions), weakest first like a set. Unknown ids are ignored. */
+/** Up to `size` of the given cards (e.g. a 数字まとめ topic's questions), picked weakest first like a set. Unknown ids are ignored. */
 export function buildIdsSession(questions: readonly Question[], progress: ProgressMap, ids: readonly string[], opts: SetOptions): string[] {
   const wanted = new Set(ids);
   return buildSetSession(questions, progress, (q) => wanted.has(q.id), opts);

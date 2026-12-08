@@ -67,7 +67,7 @@ describe('grouping and drill selection', () => {
     expect(drillQuestionIds(selectFacts(facts, { fact: 'nf-0003' }), inBank)).toEqual([]);
   });
 
-  it('the session is weakest first and capped at the session size', () => {
+  it('the session keeps the weakest cards and is capped at the session size', () => {
     const wanted = drillQuestionIds(facts, inBank); // ids 0–3
     const progress: ProgressMap = {
       [ids[0]]: { ...emptyProgress(), seen: 3, correct: 3, box: 4, lastCorrect: true },
@@ -75,7 +75,7 @@ describe('grouping and drill selection', () => {
     };
     const s = buildIdsSession(bank, progress, wanted, { size: 3, seed: 7 });
     expect(s).toHaveLength(3);
-    expect(s[0]).toBe(ids[3]); // missed last time
+    expect(s).toContain(ids[3]); // missed last time
     expect(s).not.toContain(ids[0]); // well known, cut by the cap
     expect(s.every((id) => wanted.includes(id))).toBe(true);
     expect(buildIdsSession(bank, progress, [...wanted, 'gone-0001'], { size: 20, seed: 7 })).toHaveLength(4);
